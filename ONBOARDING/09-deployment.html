@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>09. Деплой · Onboarding</title>
+  <link rel="stylesheet" href="onboarding.css">
+</head>
+<body>
+
+<header class="top">
+  <button class="burger" aria-label="Menu" onclick="document.querySelector('.sidebar').classList.toggle('open')">☰</button>
+  <a class="logo" href="index.html">Onboarding<span class="dot">.</span></a>
+  <span class="meta">09 · Деплой</span>
+</header>
+
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="sec-label">Базовое</div>
+    <ol>
+      <li><a href="00-overview.html"><span class="num">00</span>Обзор студии</a></li>
+      <li><a href="01-machine-setup.html"><span class="num">01</span>Подготовка компьютера</a></li>
+      <li><a href="02-folder-structure.html"><span class="num">02</span>Карта папок</a></li>
+      <li><a href="03-tools.html"><span class="num">03</span>Инструменты + git</a></li>
+    </ol>
+    <div class="sec-label">Конвейер</div>
+    <ol>
+      <li><a href="04-pipeline-overview.html"><span class="num">04</span>Gate 0 → Gate 4</a></li>
+      <li><a href="05-new-site-walkthrough.html"><span class="num">05</span>Запуск нового сайта</a></li>
+      <li><a href="06-page-creation-deepdive.html"><span class="num">06</span>Создание страницы</a></li>
+      <li><a href="07-design-workflow.html"><span class="num">07</span>Дизайн-workflow</a></li>
+    </ol>
+    <div class="sec-label">Инфраструктура</div>
+    <ol>
+      <li><a href="08-knowledge-base.html"><span class="num">08</span>База знаний (olw)</a></li>
+      <li><a class="current" href="09-deployment.html"><span class="num">09</span>Деплой</a></li>
+      <li><a href="10-troubleshooting.html"><span class="num">10</span>Troubleshooting</a></li>
+    </ol>
+    <div class="sec-label">Справочники</div>
+    <ol>
+      <li><a href="11-glossary.html"><span class="num">11</span>Словарь терминов</a></li>
+      <li><a href="12-daily-checklist.html"><span class="num">12</span>Ежедневный чеклист</a></li>
+      <li><a href="13-rules-index.html"><span class="num">13</span>Индекс правил</a></li>
+    </ol>
+    <div class="sec-label">Форматы</div>
+    <ol>
+      <li><a href="index.html"><span class="num">H</span>Hub</a></li>
+      <li><a href="onboarding-full.html"><span class="num">F</span>Full single-file</a></li>
+    </ol>
+  </aside>
+
+  <main>
+
+    <nav class="breadcrumbs">
+      <a href="index.html">Onboarding</a> <span class="sep">/</span> 09. Деплой
+    </nav>
+
+    <article>
+
+      <h1>09. Деплой: Cloudflare Pages + GitHub Actions</h1>
+
+      <p>Каноническое правило — <code>RULE-DEPLOYMENT.md</code> + <code>RULE-AUTOMATION.md</code> + <code>RULE-COMMON-PITFALLS.md §6–8</code> + <code>NEW-SITE-CHECKLIST.md §1–3</code>.</p>
+      <p>Этот файл — объяснение "что происходит от <code>git push</code> до live URL" для нового сотрудника.</p>
+
+      <h2>Архитектура деплоя</h2>
+
+      <div class="mermaid">
+flowchart LR
+  classDef dev fill:#1c2030,stroke:#39405a,color:#8b92a5
+  classDef ci fill:#facc1522,stroke:#facc15,color:#e6e8ee
+  classDef cf fill:#6ea8ff22,stroke:#6ea8ff,color:#e6e8ee
+  classDef live fill:#4ade8022,stroke:#4ade80,color:#e6e8ee
+
+  D[git push origin main]:::dev
+  G[GitHub Repo]:::ci
+  A[GitHub Actions<br/>secrets: CLOUDFLARE_*]:::ci
+  P[build-partials<br/>add_schema<br/>generate_sitemap<br/>generate_redirects<br/>seo-checklist-audit]:::ci
+  W[wrangler pages deploy]:::ci
+  CF["Cloudflare Pages<br/>&lt;project&gt;.pages.dev"]:::cf
+  DN["custom-domain.com"]:::live
+
+  D --> G --> A --> P --> W --> CF --> DN
+      </div>
+
+      <p>Ключевой момент: <strong>Cloudflare Pages не билдит ничего</strong> для pure HTML проектов. Всё что надо — уже собрано в <code>output/</code>. CF просто заливает файлы + включает свой CDN.</p>
+
+      <h2>Что готовит каждый push</h2>
+      <p>Порядок запуска скриптов (в <code>package.json</code> — <code>npm run deploy</code>):</p>
+<pre><code>node scripts/build-partials.js        # 1. inline partials в каждый HTML
+node scripts/add_schema.js            # 2. inject JSON-LD @graph в &lt;head&gt;
+node scripts/generate_sitemap.js      # 3. rebuild output/sitemap.xml
+node scripts/generate_redirects.js    # 4. rebuild output/_redirects
+node scripts/seo-checklist-audit.js   # 5. pre-deploy gate — 11 critical
+npx wrangler pages deploy output \     # 6. upload to CF Pages
+  --project-name=$CF_PROJECT --branch=main</code></pre>
+      <div class="card danger"><strong>Никогда не skip'ать и не reorder.</strong> Без <code>build-partials.js</code> в прод уйдут устаревшие header/footer. Без <code>seo-checklist-audit.js</code> незаметно просочится битая page.</div>
+
+      <h2>Что делает каждый скрипт</h2>
+
+      <h3>0. <code>build-partials.js</code> — shared HTML fragments</h3>
+      <p>Читает <code>partials/*.html</code> (header, footer, svg-sprite, head-assets) → inline в каждую production HTML-страницу между парами маркеров:</p>
+<pre><code>&lt;!-- partial:header --&gt;
+&lt;!-- ... текущий header inline ... --&gt;
+&lt;!-- /partial:header --&gt;</code></pre>
+      <p>Каждый запуск — idempotent. Меняешь <code>partials/header.html</code> → следующий <code>build-partials.js</code> обновит header во всех страницах.</p>
+
+      <h3>1. <code>add_schema.js</code> — JSON-LD</h3>
+      <p>Через <code>cheerio</code> парсит каждый HTML, определяет тип страницы (homepage / service / blog / FAQ / contact), генерит соответствующий schema (<code>Organization</code>, <code>Service</code>, <code>Article</code>, <code>FAQPage</code>), inject'ит в <code>&lt;head&gt;</code> как <code>&lt;script type="application/ld+json"&gt;</code>.</p>
+
+      <h3>2. <code>generate_sitemap.js</code></h3>
+      <p>Рекурсивно сканирует <code>output/</code> на <code>index.html</code> файлы, строит <code>output/sitemap.xml</code> с <code>&lt;loc&gt;</code>, <code>&lt;lastmod&gt;</code>, <code>&lt;changefreq&gt;</code>, <code>&lt;priority&gt;</code>. Homepage priority=1.0, services=0.9, blog=0.6, legal=excluded.</p>
+
+      <h3>3. <code>generate_redirects.js</code></h3>
+      <p>Строит <code>output/_redirects</code>. Начинается с <code>www → apex</code>, <code>http → https</code>, trailing slash. Добавляет custom redirects из <code>redirect-map.json</code> (если есть).</p>
+
+      <h3>4. <code>seo-checklist-audit.js</code> — Pre-deploy gate</h3>
+      <p>Критичный скрипт. На каждую HTML-страницу проверяет:</p>
+      <ul>
+        <li>ровно 1 canonical + ровно 1 <code>&lt;h1&gt;</code></li>
+        <li>title 50–60ch, meta description 140–160ch</li>
+        <li><code>&lt;img&gt;</code> с alt + width + height</li>
+        <li>external links с <code>rel="nofollow noopener"</code></li>
+        <li>FAQPage JSON-LD question count == HTML <code>&lt;details class="faq"&gt;</code> count</li>
+        <li>Organization schema с обязательными полями</li>
+        <li>НЕТ inline <code>&lt;style&gt;</code></li>
+        <li>НЕТ inline <code>style="..."</code> attrs</li>
+        <li>НЕТ inline <code>&lt;script&gt;</code> (кроме JSON-LD)</li>
+        <li>НЕТ em-dashes в body content</li>
+      </ul>
+      <p>Cross-file: hash каждой partial marker region — fail если >1 варианта одного partial'a в разных страницах (<code>build-partials.js</code> не отработал где-то).</p>
+      <p><strong>Exit code != 0 если хоть одна проблема.</strong> GitHub Actions падает, деплой не происходит.</p>
+
+      <h3>5. <code>wrangler pages deploy</code></h3>
+      <p>Uploads <code>output/*</code> на Cloudflare Pages под <code>--project-name</code> в <code>--branch</code> (main / dev / preview). Возвращает URL: <code>&lt;project&gt;.pages.dev</code> (production) или <code>&lt;hash&gt;.&lt;project&gt;.pages.dev</code> (preview).</p>
+
+      <h2>GitHub Actions workflow</h2>
+      <p>Типовой <code>.github/workflows/deploy.yml</code>:</p>
+<pre><code>name: Deploy to Cloudflare Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: npm ci
+      - run: npm run deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CF_PROJECT: &lt;project-slug&gt;</code></pre>
+      <p>Где <code>npm run deploy</code> — скрипт из <code>package.json</code>:</p>
+<pre><code>{
+  "scripts": {
+    "deploy": "node scripts/build-partials.js && node scripts/add_schema.js && node scripts/generate_sitemap.js && node scripts/generate_redirects.js && node scripts/seo-checklist-audit.js && wrangler pages deploy output --project-name=$CF_PROJECT --branch=main"
+  }
+}</code></pre>
+
+      <h2>Cloudflare Secrets</h2>
+      <p>Каждый сайт = <strong>свой Cloudflare API Token</strong>. Не переиспользуем между проектами.</p>
+
+      <h3>Для bootstrap (создание зоны, DNS, Email Routing)</h3>
+      <p>Расширенный токен со scopes:</p>
+      <ul>
+        <li>Account — Cloudflare Pages — Edit</li>
+        <li>Account — Zone — Edit</li>
+        <li>Zone — DNS — Edit</li>
+        <li>Zone — Email Routing Rules — Edit</li>
+        <li>Account — Email Routing Addresses — Edit</li>
+        <li>Zone Resources: All zones</li>
+      </ul>
+      <p>После bootstrap — <strong>ротируем на минимальный Pages-only токен для CI</strong>.</p>
+
+      <h3>Для GitHub Actions CI</h3>
+      <p>Минимальный scope:</p>
+      <ul>
+        <li>Account — Cloudflare Pages — Edit</li>
+        <li>Account Resources: этот аккаунт</li>
+      </ul>
+      <p>Установка:</p>
+<pre><code>gh secret set CLOUDFLARE_API_TOKEN --body '&lt;minimal-token&gt;' --repo &lt;org&gt;/&lt;repo&gt;
+gh secret set CLOUDFLARE_ACCOUNT_ID --body '&lt;account-id&gt;' --repo &lt;org&gt;/&lt;repo&gt;</code></pre>
+      <p>Проверить: <code>gh secret list --repo &lt;org&gt;/&lt;repo&gt;</code>.</p>
+
+      <h2>DNS + NS flow (новый домен)</h2>
+      <div class="card warn"><strong>Порядок критичен.</strong> Нарушение — Pages custom domain застрянет в <code>initializing</code> навсегда.</div>
+      <ol class="steps">
+        <li><strong>Создать зону</strong> в CF account (нужен Account-level Zone:Edit в токене).</li>
+        <li><strong>Прочитать nameserver-пару</strong>, которую CF выдал (уникальна per-zone).</li>
+        <li><strong>Клиент меняет NS</strong> у registrar (Namecheap / GoDaddy / REG.ru) на выданные CF пары.</li>
+        <li><strong>Ждём propagation</strong> (минуты — 24 часа).</li>
+        <li>Зона <code>pending</code> → <strong><code>active</code></strong>.</li>
+        <li>Pages custom domain <code>initializing</code> → <strong><code>active</code></strong> + TLS certificate issued автоматически.</li>
+      </ol>
+      <div class="card danger"><strong>Не пропускать шаг 2→3.</strong> NS — уникальные.</div>
+
+      <h2>Email Routing</h2>
+      <p>В CF Dashboard → Email → Email Routing:</p>
+      <ol>
+        <li><strong>Destination addresses</strong> → Add destination → <code>info@&lt;studio-email&gt;</code>.</li>
+        <li>Дождаться email-верификации (человек должен нажать ссылку).</li>
+        <li><strong>Routing rules</strong> → Add catch-all → destination = verified <code>info@&lt;studio-email&gt;</code>.</li>
+        <li>Теперь все <code>*@&lt;client-domain&gt;</code> летят на <code>info@&lt;studio-email&gt;</code>.</li>
+      </ol>
+      <p><strong>Verification не bypass'ится через API</strong> — человек обязан кликнуть ссылку.</p>
+
+      <h2>Resend domain verification (для формы)</h2>
+      <p>В Resend Dashboard:</p>
+      <ol>
+        <li>Domains → Add <code>&lt;client-domain&gt;</code>.</li>
+        <li>Resend выдаст 3 записи:
+          <ul>
+            <li>DKIM (<code>resend._domainkey</code>)</li>
+            <li>MX (<code>send.&lt;client-domain&gt;</code>)</li>
+            <li>SPF (<code>send.&lt;client-domain&gt;</code> TXT)</li>
+          </ul>
+        </li>
+        <li>Добавить все три в Cloudflare DNS для зоны клиента.</li>
+        <li>Resend → Verify → статус <code>verified</code> обычно через 1–5 минут.</li>
+        <li>Контрольная отправка:
+<pre><code>curl -X POST 'https://api.resend.com/emails' \
+  -H 'Authorization: Bearer &lt;RESEND_API_KEY&gt;' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "from": "info@&lt;client-domain&gt;",
+    "to": "&lt;studio-email&gt;",
+    "subject": "Deploy test",
+    "text": "Domain verified OK"
+  }'</code></pre>
+          → ожидаем <code>id</code> + <code>last_event: delivered</code>.</li>
+      </ol>
+      <p>Теперь <code>functions/api/contact.ts</code> может отправлять письма <code>from: info@&lt;client-domain&gt;</code>.</p>
+
+      <h2>Откат (rollback)</h2>
+      <p>Cloudflare Pages сохраняет историю деплоев.</p>
+<pre><code>CF Dashboard → Pages → &lt;project&gt; → Deployments
+→ Найти нужный предыдущий deployment
+→ Rollback to this deploy</code></pre>
+      <p><strong>Никогда не удаляем старые deployments вручную</strong> — они нужны для rollback.</p>
+
+      <h2>Pre-deploy чеклист (перед первым production deploy)</h2>
+      <div class="card ok">
+        <ul>
+          <li>[ ] Все HTML valid (no broken tags)</li>
+          <li>[ ] Все internal links не битые (нет 404)</li>
+          <li>[ ] <code>sitemap.xml</code> актуален</li>
+          <li>[ ] <code>_redirects</code> актуален</li>
+          <li>[ ] <code>robots.txt</code> корректен</li>
+          <li>[ ] <code>404.html</code> стилизован и информативен</li>
+          <li>[ ] Все images optimized (&lt;200 KB)</li>
+          <li>[ ] Формы протестированы (Turnstile, honeypot, reply)</li>
+          <li>[ ] Schema валидна (Google Rich Results Test)</li>
+          <li>[ ] OG tags на всех страницах</li>
+          <li>[ ] Favicon set complete</li>
+          <li>[ ] <code>grep -c '—' output/**/*.html</code> == 0</li>
+        </ul>
+      </div>
+
+      <h2>Staging (protected preview)</h2>
+      <p>Иногда нужен protected preview для client review до production push.</p>
+      <p>Типовая настройка:</p>
+      <ul>
+        <li>Subdomain <code>staging.&lt;client-domain&gt;</code> → CNAME → <code>&lt;project&gt;.pages.dev</code></li>
+        <li><code>functions/_middleware.ts</code> даёт <code>401</code> на staging host + <code>X-Robots-Tag: noindex</code></li>
+        <li>Basic auth credentials в env-variables Pages project (preview scope)</li>
+        <li>После client approval → <code>git merge --ff-only dev</code> → main → production</li>
+      </ul>
+
+      <h2>NEVER</h2>
+      <div class="card danger">
+        <ul>
+          <li><strong>Никогда</strong> не коммитим <code>.env</code> или credentials.</li>
+          <li><strong>Никогда</strong> не пушим <code>--force</code> в production branch.</li>
+          <li><strong>Никогда</strong> не переиспользуем Cloudflare API Token между проектами.</li>
+          <li><strong>Никогда</strong> не деплоим без <code>seo-checklist-audit.js</code> green.</li>
+          <li><strong>Никогда</strong> не деплоим без <code>sitemap.xml</code> и <code>404.html</code>.</li>
+          <li><strong>Никогда</strong> не редактируем <code>sitemap.xml</code> вручную — всегда regenerate.</li>
+          <li><strong>Никогда</strong> не кладём <code>&lt;script&gt;</code> с executable JS внутри <code>&lt;head&gt;</code> без <code>async</code>/<code>defer</code>.</li>
+        </ul>
+      </div>
+
+    </article>
+
+    <nav class="prev-next">
+      <a class="prev" href="08-knowledge-base.html"><span class="label">← Prev</span><span class="title">08. База знаний (olw)</span></a>
+      <a class="next" href="10-troubleshooting.html"><span class="label">Next →</span><span class="title">10. Troubleshooting</span></a>
+    </nav>
+
+  </main>
+</div>
+
+<script src="onboarding.js"></script>
+</body>
+</html>

@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>08. База знаний (olw) · Onboarding</title>
+  <link rel="stylesheet" href="onboarding.css">
+</head>
+<body>
+
+<header class="top">
+  <button class="burger" aria-label="Menu" onclick="document.querySelector('.sidebar').classList.toggle('open')">☰</button>
+  <a class="logo" href="index.html">Onboarding<span class="dot">.</span></a>
+  <span class="meta">08 · База знаний (olw)</span>
+</header>
+
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="sec-label">Базовое</div>
+    <ol>
+      <li><a href="00-overview.html"><span class="num">00</span>Обзор студии</a></li>
+      <li><a href="01-machine-setup.html"><span class="num">01</span>Подготовка компьютера</a></li>
+      <li><a href="02-folder-structure.html"><span class="num">02</span>Карта папок</a></li>
+      <li><a href="03-tools.html"><span class="num">03</span>Инструменты + git</a></li>
+    </ol>
+    <div class="sec-label">Конвейер</div>
+    <ol>
+      <li><a href="04-pipeline-overview.html"><span class="num">04</span>Gate 0 → Gate 4</a></li>
+      <li><a href="05-new-site-walkthrough.html"><span class="num">05</span>Запуск нового сайта</a></li>
+      <li><a href="06-page-creation-deepdive.html"><span class="num">06</span>Создание страницы</a></li>
+      <li><a href="07-design-workflow.html"><span class="num">07</span>Дизайн-workflow</a></li>
+    </ol>
+    <div class="sec-label">Инфраструктура</div>
+    <ol>
+      <li><a class="current" href="08-knowledge-base.html"><span class="num">08</span>База знаний (olw)</a></li>
+      <li><a href="09-deployment.html"><span class="num">09</span>Деплой</a></li>
+      <li><a href="10-troubleshooting.html"><span class="num">10</span>Troubleshooting</a></li>
+    </ol>
+    <div class="sec-label">Справочники</div>
+    <ol>
+      <li><a href="11-glossary.html"><span class="num">11</span>Словарь терминов</a></li>
+      <li><a href="12-daily-checklist.html"><span class="num">12</span>Ежедневный чеклист</a></li>
+      <li><a href="13-rules-index.html"><span class="num">13</span>Индекс правил</a></li>
+    </ol>
+    <div class="sec-label">Форматы</div>
+    <ol>
+      <li><a href="index.html"><span class="num">H</span>Hub</a></li>
+      <li><a href="onboarding-full.html"><span class="num">F</span>Full single-file</a></li>
+    </ol>
+  </aside>
+
+  <main>
+
+    <nav class="breadcrumbs">
+      <a href="index.html">Onboarding</a> <span class="sep">/</span> 08. База знаний (olw)
+    </nav>
+
+    <article>
+
+      <h1>08. База знаний: olw + wiki</h1>
+
+      <p>В студии есть <strong>общая база знаний</strong> (shared vault), которая живёт в:</p>
+<pre><code>C:\Users\{user}\.claude\seomachine\knowledge-base\</code></pre>
+      <p>Одна копия на всю студию. Не копируется в проекты. Используется всеми активными проектами для research-контекста.</p>
+      <p>Каноническое правило — <code>RULE-KNOWLEDGE-BASE.md</code>. Инструмент — <code>obsidian-llm-wiki</code> (olw).</p>
+
+      <h2>Зачем общая wiki</h2>
+      <p>Если мы ведём несколько проектов в одной нише, <strong>факты о предметной области одинаковы для всех клиентов</strong>. Regulator — тот же. Законы — те же. Пороги — те же.</p>
+      <p>Без общей wiki каждый проект делает <strong>тот же research заново</strong>. С общей wiki:</p>
+      <ul>
+        <li>Один раз собираем факты (PDF, брифы, гос-порталы) → кладём в <code>raw/&lt;topic&gt;/</code>.</li>
+        <li><code>olw run</code> компилирует raw → cross-linked wiki-статьи в <code>wiki/&lt;Concept&gt;.md</code>.</li>
+        <li>Следующий проект в той же нише получает готовый контекст: читает <code>wiki/&lt;Concept&gt;.md</code> вместо заново искать в Google.</li>
+      </ul>
+      <p><strong>Compounding effect</strong> — каждый новый raw-материал делает wiki умнее. Rejection feedback закрепляется в <code>.olw/state.db</code> — если один раз отклонили draft, в следующий раз модель учтёт это.</p>
+
+      <h2>Структура vault</h2>
+<div class="tree"><span class="dir">knowledge-base/</span>
+├── <span class="dir">raw/</span>                       <span class="cmt">ИСХОДНИКИ (куда класть файлы)</span>
+│   ├── <span class="dir">&lt;topic-or-client&gt;/</span>       <span class="cmt">одна подпапка на тему или клиента</span>
+│   │   ├── regulator-handbook.md
+│   │   ├── tax-authority-briefing.md
+│   │   └── industry-report-2025.md
+│   └── …
+│
+├── <span class="dir">wiki/</span>                      <span class="cmt">AUTO-GENERATED: готовые статьи</span>
+│   ├── &lt;Concept&gt;.md           <span class="cmt">финальные wiki с [[wikilinks]]</span>
+│   ├── <span class="dir">.drafts/</span>               <span class="cmt">черновики на review</span>
+│   ├── <span class="dir">sources/</span>               <span class="cmt">summary-страницы raw-исходников</span>
+│   └── <span class="dir">queries/</span>               <span class="cmt">сохранённые ответы olw query</span>
+│
+├── <span class="dir">.olw/</span>
+│   └── state.db                <span class="cmt">SQLite: трекинг, rejection feedback</span>
+│
+├── wiki.toml                  <span class="cmt">конфиг (модель, провайдер, pipeline)</span>
+└── README.md                  <span class="cmt">текущий статус vault'а</span></div>
+
+      <h2>Подключение LLM (первый раз)</h2>
+      <p>olw нужна LLM для семантического анализа. Два пути.</p>
+
+      <h3>Путь A — Ollama (офлайн, локальная LLM)</h3>
+      <ol>
+        <li>Установить Ollama: <a href="https://ollama.com/download/windows">ollama.com/download/windows</a></li>
+        <li>Скачать модели (~19 GB):
+<pre><code>ollama pull gemma3:4b
+ollama pull qwen2.5:14b</code></pre>
+        </li>
+        <li>В <code>wiki.toml</code> раскомментировать секцию <code>[ollama]</code>, закомментировать / удалить <code>[provider]</code>.</li>
+      </ol>
+      <p><strong>Плюс:</strong> нет зависимости от облачного API, работает без интернета.<br>
+      <strong>Минус:</strong> 19 GB места, модели медленнее cloud.</p>
+
+      <h3>Путь B — Groq API (облако, бесплатный tier)</h3>
+      <ol>
+        <li>Регистрация: <a href="https://console.groq.com">console.groq.com</a></li>
+        <li>Получить API key.</li>
+        <li>Запустить <code>olw setup</code> и пройти визард, либо вручную в <code>%APPDATA%\olw\config.toml</code>:
+<pre><code>[groq]
+api_key = "gsk_..."</code></pre>
+        </li>
+        <li><code>wiki.toml</code> уже настроен на Groq — дополнительных правок не нужно.</li>
+      </ol>
+      <p><strong>Плюс:</strong> быстро, никаких локальных загрузок.<br>
+      <strong>Минус:</strong> лимит free tier (60 req/min, достаточно для нашей нагрузки).</p>
+
+      <h2>Базовый workflow</h2>
+
+      <h3>Когда клиент прислал PDF / бриф / research pack</h3>
+      <ol>
+        <li><strong>Создать подпапку</strong> в <code>knowledge-base/raw/&lt;topic-or-client&gt;/</code>.</li>
+        <li><strong>Сконвертировать в markdown</strong> если это PDF (olw читает только <code>.md</code>):
+          <ul>
+            <li>Маленькие — через <code>Read</code> tool прямо в Claude.</li>
+            <li>Большие — <code>pdftotext file.pdf file.md</code> или <code>pandoc file.pdf -o file.md</code>.</li>
+          </ul>
+        </li>
+        <li><strong>Положить <code>.md</code> в нужную подпапку.</strong></li>
+        <li><strong>Проверить, что модели настроены</strong> (см. <code>wiki.toml</code>).</li>
+        <li><strong>Запустить pipeline:</strong>
+<pre><code>olw run --vault "C:/Users/{user}/.claude/seomachine/knowledge-base"</code></pre>
+        Эта команда делает: ingest raw файлов → extract концепты → compile в <code>wiki/</code> (как draft в <code>wiki/.drafts/</code>) → lint.</li>
+        <li><strong>Ревью draft'ов:</strong>
+<pre><code>olw review --vault "C:/Users/{user}/.claude/seomachine/knowledge-base"</code></pre></li>
+        <li><strong>Approve:</strong> <code>olw approve --all --vault &lt;path&gt;</code> или в review-режиме.</li>
+        <li><strong>Reject с feedback:</strong> если draft плохой — <code>olw reject &lt;file&gt; --feedback "reason" --vault &lt;path&gt;</code>. Следующий <code>olw run</code> учтёт feedback.</li>
+      </ol>
+
+      <h3>Когда нужен факт из wiki в процессе проекта</h3>
+<pre><code>olw query "какой capital threshold для &lt;licence type&gt; в &lt;jurisdiction&gt;" \
+  --vault "C:/Users/{user}/.claude/seomachine/knowledge-base"</code></pre>
+      <p>Либо читать статью напрямую — в Claude Code: <em>"Прочитай wiki/&lt;Concept&gt;.md из shared knowledge-base"</em>.</p>
+
+      <h3>При старте каждой новой страницы в проекте</h3>
+      <p><strong>Обязательно</strong> перед WebFetch — проверяем wiki. Это экономит credits на DeerFlow / Firecrawl и ускоряет research.</p>
+      <p>В Claude Code при Gate 1:</p>
+<pre><code>Для страницы &lt;slug&gt;: сначала проверь knowledge-base/wiki/ на наличие:
+- &lt;Concept 1&gt;
+- &lt;Concept 2&gt;
+- &lt;Concept 3&gt;
+
+Если статьи есть — используй как первичный контекст.
+Верифицируй ключевые цифры через WebFetch первоисточника.
+Если статей нет — делай Gate 1 как обычно.</code></pre>
+
+      <h2>Для контент-subagent'ов (Phase 6 / Stage C)</h2>
+      <div class="card warn">
+        <strong>Обязательное обновление:</strong> каждый content subagent <strong>ДОЛЖЕН получать knowledge-base как input</strong> наряду со structure + facts + design system.
+      </div>
+      <ul>
+        <li>Template <code>content-subagent-prompt.md</code> включает <code>knowledge-base/wiki/</code> и <code>knowledge-base/raw/&lt;topic&gt;/</code> в список mandatory inputs.</li>
+        <li>Content subagents в своей prose ссылаются на конкретные wiki-статьи через HTML-комментарии:
+<pre><code>&lt;!-- KB: wiki/Financial Institutions Act (FinIA).md --&gt;
+&lt;p&gt;The minimum paid-up capital for a portfolio manager under FinIA is ...&lt;/p&gt;</code></pre>
+        </li>
+        <li><strong>Любой <code>[VERIFY]</code> флаг в prose = провал discipline.</strong> Правильное поведение:
+          <ol>
+            <li>Сначала посмотреть в <code>wiki/</code> и <code>raw/</code>.</li>
+            <li>Только если факта реально нет — hedge-фразой с явной пометкой в структуре.</li>
+          </ol>
+        </li>
+        <li><strong>Never:</strong> soft-phrase БЕЗ предварительной проверки KB.</li>
+      </ul>
+
+      <h2>Output DeerFlow → olw pipeline</h2>
+      <p>Когда DeerFlow сделал research-отчёт:</p>
+<pre><code>DeerFlow agent →
+  C:\...\knowledge-base\raw\&lt;topic&gt;\deerflow-&lt;YYYY-MM-DD&gt;.md →
+    olw run →
+      wiki/.drafts/&lt;Concept&gt;.md →
+        approve/reject →
+          wiki/&lt;Concept&gt;.md → доступно всем будущим проектам</code></pre>
+      <p>Это <strong>канонический путь</strong> для нового клиента / домена:</p>
+      <ol>
+        <li><code>brainstorming</code> (Claude) — уточнить what to research.</li>
+        <li>DeerFlow собирает raw-отчёт → сохраняет в <code>raw/client-&lt;slug&gt;/</code>.</li>
+        <li><code>olw run</code> компилирует в wiki-drafts.</li>
+        <li>Вы апрувите drafts.</li>
+        <li><code>Gate 1 Research</code> в проекте клиента использует wiki как первичный контекст.</li>
+      </ol>
+
+      <h2>Quick reference</h2>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Действие</th><th>Команда</th></tr></thead>
+          <tbody>
+            <tr><td>Полный прогон</td><td><code>olw run --vault C:/Users/{user}/.claude/seomachine/knowledge-base</code></td></tr>
+            <tr><td>Один файл</td><td><code>olw ingest &lt;file&gt; --vault &lt;path&gt;</code></td></tr>
+            <tr><td>Только compile</td><td><code>olw compile --vault &lt;path&gt;</code></td></tr>
+            <tr><td>Interactive review</td><td><code>olw review --vault &lt;path&gt;</code></td></tr>
+            <tr><td>Approve all</td><td><code>olw approve --all --vault &lt;path&gt;</code></td></tr>
+            <tr><td>Reject с feedback</td><td><code>olw reject &lt;file&gt; --feedback "..." --vault &lt;path&gt;</code></td></tr>
+            <tr><td>Query wiki</td><td><code>olw query "..." --vault &lt;path&gt;</code></td></tr>
+            <tr><td>Lint (orphans, broken)</td><td><code>olw lint --vault &lt;path&gt;</code></td></tr>
+            <tr><td>Auto-fix</td><td><code>olw maintain --fix --vault &lt;path&gt;</code></td></tr>
+            <tr><td>Watch-режим</td><td><code>olw watch --vault &lt;path&gt;</code></td></tr>
+            <tr><td>Undo последнего</td><td><code>olw undo --vault &lt;path&gt;</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Переменная <code>OLW_VAULT=&lt;path&gt;</code> заменяет флаг <code>--vault</code>.</p>
+
+      <h2>Когда НЕ использовать shared vault</h2>
+      <p>Для <strong>NDA-клиентов</strong> с конфиденциальными документами (внутренние договоры, финотчёты, коммерческие тайны) — создаём <strong>отдельный приватный vault</strong> внутри клиентского проекта:</p>
+<pre><code>&lt;client-project&gt;/
+├── CLAUDE.md
+├── master.md
+└── knowledge-base/         ← приватный vault этого клиента
+    └── raw/</code></pre>
+      <p>Shared vault локально (не пушим в публичный git). Приватный vault клиента — тоже локально (<code>knowledge-base/</code> в <code>.gitignore</code>).</p>
+
+      <h2>Что shared vault НЕ заменяет</h2>
+      <ul>
+        <li><strong>Не заменяет research-шаг</strong> в <code>RULE-PAGE-CREATION-PIPELINE</code>. Wiki — это <strong>кеш</strong> для research. SERP top-10 + PAA + competitor scrape на Gate 1 всё равно нужны.</li>
+        <li><strong>Не заменяет <code>CLAUDE.md</code>.</strong> CLAUDE.md описывает проект; wiki описывает домен.</li>
+        <li><strong>Не заменяет auto-memory Claude Code.</strong> Memory — о пользователе и проекте; wiki — о фактах домена.</li>
+      </ul>
+
+      <h2>Ссылки</h2>
+      <ul>
+        <li>Официальный репо olw: <a href="https://github.com/kytmanov/obsidian-llm-wiki-local">github.com/kytmanov/obsidian-llm-wiki-local</a></li>
+        <li>Концепт "LLM Wiki" от Karpathy: <a href="https://karpathy.ai/llmwiki">karpathy.ai/llmwiki</a></li>
+      </ul>
+
+    </article>
+
+    <nav class="prev-next">
+      <a class="prev" href="07-design-workflow.html"><span class="label">← Prev</span><span class="title">07. Дизайн-workflow</span></a>
+      <a class="next" href="09-deployment.html"><span class="label">Next →</span><span class="title">09. Деплой</span></a>
+    </nav>
+
+  </main>
+</div>
+
+<script src="onboarding.js"></script>
+</body>
+</html>

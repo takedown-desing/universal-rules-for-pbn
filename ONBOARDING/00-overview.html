@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>00. Обзор · Onboarding</title>
+  <link rel="stylesheet" href="onboarding.css">
+</head>
+<body>
+
+<header class="top">
+  <button class="burger" aria-label="Menu" onclick="document.querySelector('.sidebar').classList.toggle('open')">☰</button>
+  <a class="logo" href="index.html">Onboarding<span class="dot">.</span></a>
+  <span class="meta">00 · Обзор студии</span>
+</header>
+
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="sec-label">Базовое</div>
+    <ol>
+      <li><a class="current" href="00-overview.html"><span class="num">00</span>Обзор студии</a></li>
+      <li><a href="01-machine-setup.html"><span class="num">01</span>Подготовка компьютера</a></li>
+      <li><a href="02-folder-structure.html"><span class="num">02</span>Карта папок</a></li>
+      <li><a href="03-tools.html"><span class="num">03</span>Инструменты + git</a></li>
+    </ol>
+    <div class="sec-label">Конвейер</div>
+    <ol>
+      <li><a href="04-pipeline-overview.html"><span class="num">04</span>Gate 0 → Gate 4</a></li>
+      <li><a href="05-new-site-walkthrough.html"><span class="num">05</span>Запуск нового сайта</a></li>
+      <li><a href="06-page-creation-deepdive.html"><span class="num">06</span>Создание страницы</a></li>
+      <li><a href="07-design-workflow.html"><span class="num">07</span>Дизайн-workflow</a></li>
+    </ol>
+    <div class="sec-label">Инфраструктура</div>
+    <ol>
+      <li><a href="08-knowledge-base.html"><span class="num">08</span>База знаний (olw)</a></li>
+      <li><a href="09-deployment.html"><span class="num">09</span>Деплой</a></li>
+      <li><a href="10-troubleshooting.html"><span class="num">10</span>Troubleshooting</a></li>
+    </ol>
+    <div class="sec-label">Справочники</div>
+    <ol>
+      <li><a href="11-glossary.html"><span class="num">11</span>Словарь терминов</a></li>
+      <li><a href="12-daily-checklist.html"><span class="num">12</span>Ежедневный чеклист</a></li>
+      <li><a href="13-rules-index.html"><span class="num">13</span>Индекс правил</a></li>
+    </ol>
+    <div class="sec-label">Форматы</div>
+    <ol>
+      <li><a href="index.html"><span class="num">H</span>Hub (этот саммари)</a></li>
+      <li><a href="onboarding-full.html"><span class="num">F</span>Full single-file</a></li>
+    </ol>
+  </aside>
+
+  <main>
+
+    <nav class="breadcrumbs">
+      <a href="index.html">Onboarding</a> <span class="sep">/</span> 00. Обзор студии
+    </nav>
+
+    <article>
+
+      <h1>00. Обзор: что за студия и что мы делаем</h1>
+
+      <h2>Коротко</h2>
+      <p>Мы студия, которая собирает <strong>SEO-оптимизированные статические сайты</strong> для клиентов. На выходе каждого проекта — живой сайт на собственном домене, который ранжируется в Google по целевым запросам и конвертирует посетителей в заявки через форму.</p>
+
+      <p>Сайты:</p>
+      <ul>
+        <li><strong>статические</strong> (HTML + CSS + немного vanilla JS — без React/Vue/Angular по умолчанию);</li>
+        <li><strong>размещены на Cloudflare Pages</strong>;</li>
+        <li><strong>исходники в приватных GitHub-репозиториях</strong> (один сайт = один репозиторий);</li>
+        <li><strong>обновляются через git push</strong> → GitHub Actions → автоматический деплой на Cloudflare;</li>
+        <li><strong>содержат 20–60 страниц</strong> типа "услуга", "подуслуга", "регион", "гайд", "о нас", "контакты";</li>
+        <li><strong>имеют Schema.org JSON-LD</strong> на каждой странице (для Rich Results в Google);</li>
+        <li><strong>включают форму обратной связи</strong>, отправляющую заявки одновременно на e-mail и в Telegram.</li>
+      </ul>
+
+      <h2>Почему именно такой стек</h2>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Выбор</th><th>Причина</th></tr></thead>
+          <tbody>
+            <tr><td>Статический HTML, не фреймворк</td><td>Быстро грузится, отлично индексируется, не ломается от обновлений</td></tr>
+            <tr><td>Cloudflare Pages</td><td>Бесплатный CDN с HTTPS, автодеплой, глобальная скорость</td></tr>
+            <tr><td>GitHub Actions</td><td>Нативная интеграция с CF Pages, secrets хранятся в Actions</td></tr>
+            <tr><td>JSON-LD <code>@graph</code></td><td>Google понимает контент лучше, Rich Results активируются, AI-поисковики (Perplexity, ChatGPT) цитируют такие страницы охотнее</td></tr>
+            <tr><td>Forms → e-mail + Telegram</td><td>Моментальная реакция на заявку, даже если почту редко проверяют</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Как мы собираем контент</h2>
+      <p>Мы <strong>не пишем тексты "по памяти"</strong>. Каждая страница проходит 4–5 строго последовательных этапов (называем их "Gate"):</p>
+      <ol>
+        <li><strong>Gate 0 — Кластеризация.</strong> Мы выясняем, какие поисковые запросы реально ищут люди, группируем их по смыслу ("кластер"), и каждому кластеру соответствует <strong>одна страница</strong>.</li>
+        <li><strong>Gate 1 — Research.</strong> Мы собираем факты по теме страницы из <strong>первоисточников</strong> (официальные регуляторы, законы, gov-порталы, налоговые службы), не из блогов конкурентов.</li>
+        <li><strong>Gate 2 — Brief.</strong> Мы записываем все факты в файл <code>drafts/briefs/{slug}.md</code>. Это единственный источник правды для текста страницы.</li>
+        <li><strong>Gate 2.5 — Design reconnaissance</strong> (опционально, если клиент дал референсы). Извлекаем дизайн-язык конкурентов (цвета, типографика, ритм) и синтезируем единый <code>DESIGN.md</code>.</li>
+        <li><strong>Gate 3 — Структура.</strong> Проектируем H1/H2/H3, FAQ, JSON-LD, внутренние ссылки, картинки, meta-теги <strong>до того, как написать хоть одно предложение</strong>.</li>
+        <li><strong>Gate 4 — Вёрстка и контент.</strong> Собираем страницу в HTML по утверждённой структуре, опираясь строго на факты из брифа.</li>
+      </ol>
+      <p>Между этими этапами <strong>нельзя перескакивать</strong>. Gate 3 не стартует, пока не закрыт Gate 2. Это защищает от типичной болезни AI-контента: красивая структура без реальных фактов или наоборот — кучи фактов без читабельной структуры.</p>
+      <div class="card notice">Подробнее в <a href="04-pipeline-overview.html">04-pipeline-overview</a> и <a href="06-page-creation-deepdive.html">06-page-creation-deepdive</a>.</div>
+
+      <h2>Роль AI в процессе</h2>
+      <p>Мы используем <strong>Claude Code</strong> (CLI от Anthropic) как основной инструмент. Claude Code делает большую часть работы: читает правила, пишет код, создаёт файлы, деплоит. Но он работает <strong>по нашим правилам</strong>, которые живут в <code>universal-rules\</code>.</p>
+      <p>Поверх Claude Code стоят:</p>
+      <ul>
+        <li><strong>Superpowers plugin</strong> — методологические "скиллы", которые заставляют Claude работать дисциплинированно (brainstorming перед кодом, TDD, verification перед объявлением готовности, parallel subagents для массового production).</li>
+        <li><strong>DeerFlow</strong> — автономный агент для глубокого веб-research. Запускается локально, делает глубокий поиск по теме, пишет структурированный отчёт.</li>
+        <li><strong>ai-website-cloner</strong> — extract дизайн-языка с сайтов конкурентов (палитра, типографика, компоненты).</li>
+        <li><strong>olw (obsidian-llm-wiki)</strong> — автоматическая компиляция raw-материалов клиента (PDF, брифы) в кросс-связанную wiki.</li>
+        <li><strong>DataForSEO</strong> — SERP-data, keywords, volumes, CPC (API).</li>
+      </ul>
+      <p>Всё остальное — ваши руки, знание правил и проверка каждого факта.</p>
+
+      <h2>Кто пользуется сайтом на выходе</h2>
+      <p>Аудитория наших сайтов — <strong>бизнес-люди</strong>. Юристы, compliance-директора, C-level, предприниматели-иностранцы, владельцы капитала. Они <strong>моментально узнают AI-генерёжку</strong> и закрывают вкладку.</p>
+
+      <p>Поэтому у нас есть жёсткие правила:</p>
+      <ul>
+        <li><strong>никаких em-dashes <code>—</code></strong> (это главный AI-signal);</li>
+        <li><strong>никаких слов-маркеров</strong> типа "comprehensive", "robust", "seamless", "leverage", "utilize", "delve into", "cutting-edge";</li>
+        <li><strong>конкретные цифры вместо общих фраз</strong>: не "licences cost a lot", а "paid-up capital USD 250,000 plus legal spend USD 80–180k";</li>
+        <li><strong>practitioner voice</strong>, не marketing: "в нашей практике...", "typical pitfall is...", а не "мы предоставляем решения, которые позволяют...".</li>
+      </ul>
+      <p>Полный список — в <code>RULE-NEVER-DO.md</code>.</p>
+
+      <h2>Что ждёт клиент на выходе</h2>
+      <ol>
+        <li>Живой сайт на его домене с HTTPS.</li>
+        <li>Приватный GitHub-репозиторий с исходниками (если клиент захочет — передаём).</li>
+        <li>Настроенный Cloudflare аккаунт с Email Routing и всеми DNS-записями.</li>
+        <li>Работающая форма, заявки с которой падают клиенту на почту и в Telegram одновременно.</li>
+        <li>Sitemap.xml, robots.txt, 404-страница, правильные редиректы.</li>
+        <li>Правильная микроразметка Schema.org, подтверждённая валидатором Google.</li>
+      </ol>
+      <p>Типовой цикл запуска сайта "с нуля до production" — <strong>от 1 до 4 недель</strong> в зависимости от объёма (30 страниц vs 60, один язык vs многоязычный, есть ли дизайн-референсы).</p>
+
+      <div class="card notice">
+        Дальше — <a href="01-machine-setup.html">01. Подготовка компьютера</a>. Подготовьте рабочую машину.
+      </div>
+
+    </article>
+
+    <nav class="prev-next">
+      <a class="prev disabled" href="#"><span class="label">← Prev</span><span class="title">—</span></a>
+      <a class="next" href="01-machine-setup.html"><span class="label">Next →</span><span class="title">01. Подготовка компьютера</span></a>
+    </nav>
+
+  </main>
+</div>
+
+<script src="onboarding.js"></script>
+</body>
+</html>

@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>13. Индекс правил · Onboarding</title>
+  <link rel="stylesheet" href="onboarding.css">
+</head>
+<body>
+
+<header class="top">
+  <button class="burger" aria-label="Menu" onclick="document.querySelector('.sidebar').classList.toggle('open')">☰</button>
+  <a class="logo" href="index.html">Onboarding<span class="dot">.</span></a>
+  <span class="meta">13 · Индекс правил</span>
+</header>
+
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="sec-label">Базовое</div>
+    <ol>
+      <li><a href="00-overview.html"><span class="num">00</span>Обзор студии</a></li>
+      <li><a href="01-machine-setup.html"><span class="num">01</span>Подготовка компьютера</a></li>
+      <li><a href="02-folder-structure.html"><span class="num">02</span>Карта папок</a></li>
+      <li><a href="03-tools.html"><span class="num">03</span>Инструменты + git</a></li>
+    </ol>
+    <div class="sec-label">Конвейер</div>
+    <ol>
+      <li><a href="04-pipeline-overview.html"><span class="num">04</span>Gate 0 → Gate 4</a></li>
+      <li><a href="05-new-site-walkthrough.html"><span class="num">05</span>Запуск нового сайта</a></li>
+      <li><a href="06-page-creation-deepdive.html"><span class="num">06</span>Создание страницы</a></li>
+      <li><a href="07-design-workflow.html"><span class="num">07</span>Дизайн-workflow</a></li>
+    </ol>
+    <div class="sec-label">Инфраструктура</div>
+    <ol>
+      <li><a href="08-knowledge-base.html"><span class="num">08</span>База знаний (olw)</a></li>
+      <li><a href="09-deployment.html"><span class="num">09</span>Деплой</a></li>
+      <li><a href="10-troubleshooting.html"><span class="num">10</span>Troubleshooting</a></li>
+    </ol>
+    <div class="sec-label">Справочники</div>
+    <ol>
+      <li><a href="11-glossary.html"><span class="num">11</span>Словарь терминов</a></li>
+      <li><a href="12-daily-checklist.html"><span class="num">12</span>Ежедневный чеклист</a></li>
+      <li><a class="current" href="13-rules-index.html"><span class="num">13</span>Индекс правил</a></li>
+    </ol>
+    <div class="sec-label">Форматы</div>
+    <ol>
+      <li><a href="index.html"><span class="num">H</span>Hub</a></li>
+      <li><a href="onboarding-full.html"><span class="num">F</span>Full single-file</a></li>
+    </ol>
+  </aside>
+
+  <main>
+
+    <nav class="breadcrumbs">
+      <a href="index.html">Onboarding</a> <span class="sep">/</span> 13. Индекс правил
+    </nav>
+
+    <article>
+
+      <h1>13. Индекс всех правил</h1>
+
+      <p>Полный список <code>RULE-*.md</code> + служебных файлов из <code>universal-rules\</code>. Для каждого — краткое описание и "когда открыть".</p>
+      <p>Основной master-файл — <code>RULE-PAGE-CREATION-PIPELINE.md</code>. В нём есть "ИНТЕГРАЦИЯ С ОСТАЛЬНЫМИ ПРАВИЛАМИ" table, которая раскидывает все правила по фазам.</p>
+
+      <h2>Группа 1 — Bootstrap (при создании нового проекта)</h2>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Правило</th><th>Что описывает</th><th>Когда читать</th></tr></thead>
+          <tbody>
+            <tr><td><code>RULE-PROJECT-INIT.md</code></td><td>Структура каталогов нового проекта, <code>package.json</code>, deploy dir</td><td>Самый старт</td></tr>
+            <tr><td><code>RULE-CLAUDE-MD.md</code></td><td>Как писать <code>CLAUDE.md</code> per-project (terse, &lt;2500 tokens, <code>@imports</code>)</td><td>При создании <code>CLAUDE.md</code></td></tr>
+            <tr><td><code>RULE-DESIGN-MD.md</code></td><td>Как создавать <code>DESIGN.md</code>, Step 0 inspiration + harvest</td><td>Когда делаете дизайн-систему</td></tr>
+            <tr><td><code>RULE-DESIGN-DIVERSITY.md</code></td><td>Escape templated look: custom SVG logo, 5+ section types, ≥3 sources</td><td>Одновременно с DESIGN.md</td></tr>
+            <tr><td><code>RULE-THEMATIC-DESIGN.md</code></td><td>Flag palette + country-themed imagery для geo-anchored проектов</td><td>Если проект привязан к стране</td></tr>
+            <tr><td><code>RULE-URL-STRUCTURE.md</code></td><td>Canonical URL strategy: depth ≤3, kebab-case, trailing slash</td><td>До первой публикации</td></tr>
+            <tr><td><code>RULE-INDEXING-CONTROL.md</code></td><td>noindex strategy, X-Robots-Tag, robots.txt, crawl budget</td><td>robots.txt / staging setup</td></tr>
+            <tr><td><code>RULE-INTERNATIONAL-SEO.md</code></td><td>hreflang, ccTLD vs subdir vs subdomain, language switcher</td><td>Только multilang</td></tr>
+            <tr><td><code>RULE-LOCAL-SEO.md</code></td><td>NAP consistency, Google Business Profile, local citations</td><td>Только physical biz</td></tr>
+            <tr><td><code>RULE-ACCESSIBILITY.md</code></td><td>WCAG 2.2 AA: semantic landmarks, ARIA, focus, contrast</td><td>Пишете компоненты</td></tr>
+            <tr><td><code>NEW-SITE-CHECKLIST.md</code></td><td>CF + GitHub + Secrets + Actions setup</td><td>Bootstrap нового сайта</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Группа 2 — Strategic foundation (после keyword research)</h2>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Правило</th><th>Что описывает</th><th>Когда читать</th></tr></thead>
+          <tbody>
+            <tr><td><code>RULE-KEYWORD-CLUSTERING.md</code></td><td><strong>Gate 0</strong>. SERP-overlap clustering → CLUSTERS.md</td><td>Gate 0</td></tr>
+            <tr><td><code>RULE-COMPETITOR-ANALYSIS.md</code></td><td>COMPETITORS.md из SERP top-10, differentiation map</td><td>После cluster'ов</td></tr>
+            <tr><td><code>RULE-AUTHORITY-SOURCES.md</code></td><td>Whitelist outbound, 4-tier vetting</td><td>До Gate 1 research</td></tr>
+            <tr><td><code>RULE-PERSONAS.md</code></td><td><code>PERSONAS.md</code> template + universal-forbidden credentials</td><td>При создании авторов</td></tr>
+            <tr><td><code>RULE-AUTHORS.md</code></td><td><code>AUTHORS-MAP.md</code> topic↔author↔reviewer matrix</td><td>Вместе с PERSONAS</td></tr>
+            <tr><td><code>RULE-INTERNAL-LINKING.md</code></td><td><code>INTERLINKING.md</code>: pillar-supporting silos, anchor diversity</td><td>При проектировании sitemap</td></tr>
+            <tr><td><code>RULE-CONTENT-CALENDAR.md</code></td><td>Staggered launch, refresh queue, freshness triggers</td><td>Большой контент-план</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Группа 3 — Per-page (каждая страница)</h2>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Правило</th><th>Что описывает</th><th>Когда читать</th></tr></thead>
+          <tbody>
+            <tr><td><code>RULE-PAGE-CREATION-PIPELINE.md</code></td><td><strong>MANDATORY</strong>. 4 gate: research → brief → structure → page</td><td>При любой новой странице</td></tr>
+            <tr><td><code>RULE-SERP-DRIVEN-CONTENT.md</code></td><td>SERP top-10 + competitor scrape + PAA + gap report</td><td>Gate 1 и Gate 3</td></tr>
+            <tr><td><code>RULE-SCHEMA-DECISION.md</code></td><td>Page type → schema type, @graph attribution</td><td>Gate 3 при JSON-LD</td></tr>
+            <tr><td><code>RULE-TITLE-META.md</code></td><td>Title 50–60ch, meta 140–160ch, OG 1200×630, Twitter</td><td>Gate 3</td></tr>
+            <tr><td><code>RULE-FEATURED-SNIPPETS.md</code></td><td>Definition / list / table / steps форматы</td><td>Gate 3</td></tr>
+            <tr><td><code>RULE-AI-CITABILITY.md</code></td><td>GEO: definition blocks, comparison tables, inline citations, llms.txt</td><td>Gate 3</td></tr>
+            <tr><td><code>RULE-EEAT.md</code></td><td>Experience/Expertise/Authority/Trust как on-page HTML+schema</td><td>Gate 3</td></tr>
+            <tr><td><code>RULE-IMAGE-BRIEFS.md</code></td><td>AI пишет briefs (subject/composition/mood/palette/style/negatives)</td><td>Gate 3</td></tr>
+            <tr><td><code>RULE-VIDEO-SEO.md</code></td><td>VideoObject schema, embed, transcripts</td><td>Только если есть видео</td></tr>
+            <tr><td><code>RULE-PAGINATION.md</code></td><td>Self-canonical pagination, view-all, infinite scroll</td><td>Если есть listing</td></tr>
+            <tr><td><code>RULE-SITE-SEARCH.md</code></td><td>SearchAction schema, noindex search results</td><td>Если есть search</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Группа 4 — Implementation (Gate 4 вёрстка)</h2>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Правило</th><th>Что описывает</th><th>Когда читать</th></tr></thead>
+          <tbody>
+            <tr><td><code>RULE-HTML-STRUCTURE.md</code></td><td>Head, meta, semantic landmarks, nav, footer</td><td>При вёрстке</td></tr>
+            <tr><td><code>RULE-PARTIALS.md</code></td><td>Shared HTML fragments, <code>build-partials.js</code> marker pairs</td><td>При настройке partials</td></tr>
+            <tr><td><code>RULE-CSS-DESIGN.md</code></td><td>CSS variables, typography, responsive, external-only</td><td>Вёрстка стилей</td></tr>
+            <tr><td><code>RULE-JAVASCRIPT.md</code></td><td>Vanilla JS patterns, external files only</td><td>JS-компоненты</td></tr>
+            <tr><td><code>RULE-FORMS.md</code></td><td>Form + email + Telegram + Turnstile + honeypot</td><td>Когда делаете <code>/contact/</code></td></tr>
+            <tr><td><code>RULE-IMAGES.md</code></td><td>Tech specs: formats, dimensions, alt, lazy/eager</td><td>Вёрстка с картинками</td></tr>
+            <tr><td><code>RULE-SEO.md</code></td><td>Базовая SEO разметка: canonical, sitemap, robots, OG core</td><td>Первая страница</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Группа 5 — Deploy & Post-deploy</h2>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Правило</th><th>Что описывает</th><th>Когда читать</th></tr></thead>
+          <tbody>
+            <tr><td><code>RULE-AUTOMATION.md</code></td><td><code>build-partials → add_schema → sitemap → redirects → audit → wrangler</code></td><td>Настройка <code>scripts/</code></td></tr>
+            <tr><td><code>RULE-DEPLOYMENT.md</code></td><td>Cloudflare Pages + GitHub Actions</td><td>Первый deploy</td></tr>
+            <tr><td><code>RULE-404-REDIRECTS.md</code></td><td>Error pages, <code>_redirects</code> structure</td><td>Настройка URL миграций</td></tr>
+            <tr><td><code>RULE-REDIRECT-TESTING.md</code></td><td>Smoke test (per deploy) + weekly link checker + quarterly audit</td><td>После каждого deploy</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Группа 6 — Cross-cutting (всегда активны)</h2>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Правило</th><th>Что описывает</th></tr></thead>
+          <tbody>
+            <tr><td><code>RULE-NEVER-DO.md</code></td><td>Anti-patterns, forbidden practices</td></tr>
+            <tr><td><code>RULE-COMMON-PITFALLS.md</code></td><td>Known bugs + working fixes</td></tr>
+            <tr><td><code>RULE-KNOWLEDGE-BASE.md</code></td><td>Shared domain wiki (olw)</td></tr>
+            <tr><td><code>RULE-DEEP-RESEARCH.md</code></td><td>DeerFlow: autonomous research agent</td></tr>
+            <tr><td><code>RULE-WEBSITE-CLONER.md</code></td><td>ai-website-cloner: design reconnaissance</td></tr>
+            <tr><td><code>RULE-SUPERPOWERS.md</code></td><td>Superpowers plugin: 14 скиллов дисциплины</td></tr>
+            <tr><td><code>RULE-PAPERCLIP.md</code></td><td>Paperclip оркестратор (не установлен по умолчанию)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Audit / Checklist файлы</h2>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Файл</th><th>Purpose</th><th>Частота</th></tr></thead>
+          <tbody>
+            <tr><td><code>SEO-CHECKLIST.md</code></td><td>Per-page pre-deploy QA (11 critical blockers)</td><td>Перед каждым deploy</td></tr>
+            <tr><td><code>seo_audit_checklist_drmax_2026.md</code></td><td>Full-site T.E.E.A. аудит (автоматизируемый)</td><td>Раз в месяц</td></tr>
+            <tr><td><code>seo_audit_checklist_drmax_2026_v1_manual.md</code></td><td>Full-site T.E.E.A. (ручной)</td><td>Вручную специалистом</td></tr>
+            <tr><td><code>seo_competitor_analysis.py</code></td><td>Competitor keyword ranking / BOFU+MOFU gap</td><td>Раз в квартал</td></tr>
+            <tr><td>Чек лист на технический, SEO аудит</td><td>Технический SEO + индексация (RU)</td><td>Раз в квартал</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Templates (<code>universal-rules\templates\</code>)</h2>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Файл</th><th>Что</th></tr></thead>
+          <tbody>
+            <tr><td><code>CLAUDE-template.md</code></td><td>Шаблон <code>CLAUDE.md</code> для нового проекта</td></tr>
+            <tr><td><code>master-template.md</code></td><td>Шаблон <code>master.md</code> для нового проекта</td></tr>
+            <tr><td><code>subagent-context-template.md</code></td><td>Skeleton для <code>research/_subagent-context.md</code></td></tr>
+            <tr><td><code>deep-research-subagent-prompt.md</code></td><td>Stage A (research)</td></tr>
+            <tr><td><code>structure-subagent-prompt.md</code></td><td>Stage B (структура страницы)</td></tr>
+            <tr><td><code>content-subagent-prompt.md</code></td><td>Stage C (финальный HTML)</td></tr>
+            <tr><td><code>audit-subagent-prompt.md</code></td><td>Site-wide SEO audit (Track 1)</td></tr>
+            <tr><td><code>author-bio-subagent-prompt.md</code></td><td>Author bios (Track 4)</td></tr>
+            <tr><td><code>translation-subagent-prompt.md</code></td><td>Multilang translation (Track 3)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Scripts (<code>universal-rules\scripts\</code>)</h2>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Файл</th><th>Что</th></tr></thead>
+          <tbody>
+            <tr><td><code>scripts/deep-research/README.md</code></td><td>Обзор batch research pipeline</td></tr>
+            <tr><td><code>stage-a-manifest.py</code></td><td>Строит TSV manifest из <code>research/briefs/</code></td></tr>
+            <tr><td><code>stage-a-run.sh</code></td><td>Одна страница, v1 open-SERP prompt</td></tr>
+            <tr><td><code>stage-a-run-v2.sh</code></td><td>Одна страница, v2 prescribed-peer prompt</td></tr>
+            <tr><td><code>stage-a-batch.sh</code></td><td>Sequential orchestrator (v1)</td></tr>
+            <tr><td><code>stage-a-batch-v2.sh</code></td><td>Sequential orchestrator (v2)</td></tr>
+            <tr><td><code>stage-a-meta-pages.py</code></td><td>Meta-pages (brand/about/contact/legal/team) без DeerFlow</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Promts (<code>universal-rules\promts\</code>)</h2>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Файл</th><th>Что</th></tr></thead>
+          <tbody>
+            <tr><td><strong><code>Промт для разработки структуры страницы.md</code></strong></td><td>Авторский промт SEO-стратега для Gate 3 — <strong>передаётся subagent'у литерально, не пересказом</strong></td></tr>
+            <tr><td><code>Базис таксономии сайта.md</code></td><td>Промт для построения TAXONOMY.md с нуля</td></tr>
+            <tr><td><code>Базис таксономии и дерево сайта в один промт.md</code></td><td>Расширенный вариант</td></tr>
+            <tr><td><code>Структура сайта aka Дерево сайта.md</code></td><td>Детали архитектуры sitemap</td></tr>
+            <tr><td><code>prompt-01-gsc-yandex-data-analysis.md</code></td><td>Анализ GSC / Яндекс-данных</td></tr>
+            <tr><td><code>prompt-02-semantic-html-audit.md</code></td><td>Семантический HTML аудит</td></tr>
+            <tr><td><code>prompt-03-product-led-content.md</code></td><td>Product-led content копирайтинг</td></tr>
+            <tr><td><code>prompt-04-city-page-localization.md</code></td><td>Локализация city-pages</td></tr>
+            <tr><td><code>prompt-05-ai-price-content-correction.md</code></td><td>Корректировка AI-генерированного прайсинг-контента</td></tr>
+            <tr><td><code>prompt-06-eeat-factual-accuracy.md</code></td><td>EEAT / factual accuracy проверка</td></tr>
+            <tr><td><code>prompt-07-serm-reviews-analysis.md</code></td><td>SERM / отзывов analysis</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Как использовать этот индекс</h2>
+      <p><strong>При старте новой задачи:</strong></p>
+      <ol>
+        <li>Определите, в какой группе вопрос (Bootstrap / Strategic / Per-page / Implementation / Deploy / Cross-cutting).</li>
+        <li>Откройте соответствующее правило.</li>
+        <li>Если из правила идут cross-refs на другие — откройте нужные по ссылкам.</li>
+      </ol>
+      <p><strong>Master-правило:</strong> <code>RULE-PAGE-CREATION-PIPELINE.md</code> — у него внутри есть "ИНТЕГРАЦИЯ С ОСТАЛЬНЫМИ ПРАВИЛАМИ" table.</p>
+      <p><strong>Master-checklist:</strong> <code>SEO-CHECKLIST.md</code> — пройти перед каждым deploy.</p>
+      <p><strong>Master-NEVER list:</strong> <code>RULE-NEVER-DO.md</code> — всегда держите в уме.</p>
+
+    </article>
+
+    <nav class="prev-next">
+      <a class="prev" href="12-daily-checklist.html"><span class="label">← Prev</span><span class="title">12. Ежедневный чеклист</span></a>
+      <a class="next disabled" href="#"><span class="label">Next →</span><span class="title">—</span></a>
+    </nav>
+
+  </main>
+</div>
+
+<script src="onboarding.js"></script>
+</body>
+</html>

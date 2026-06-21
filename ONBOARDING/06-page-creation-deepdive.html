@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>06. Создание страницы · Onboarding</title>
+  <link rel="stylesheet" href="onboarding.css">
+</head>
+<body>
+
+<header class="top">
+  <button class="burger" aria-label="Menu" onclick="document.querySelector('.sidebar').classList.toggle('open')">☰</button>
+  <a class="logo" href="index.html">Onboarding<span class="dot">.</span></a>
+  <span class="meta">06 · Создание страницы</span>
+</header>
+
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="sec-label">Базовое</div>
+    <ol>
+      <li><a href="00-overview.html"><span class="num">00</span>Обзор студии</a></li>
+      <li><a href="01-machine-setup.html"><span class="num">01</span>Подготовка компьютера</a></li>
+      <li><a href="02-folder-structure.html"><span class="num">02</span>Карта папок</a></li>
+      <li><a href="03-tools.html"><span class="num">03</span>Инструменты + git</a></li>
+    </ol>
+    <div class="sec-label">Конвейер</div>
+    <ol>
+      <li><a href="04-pipeline-overview.html"><span class="num">04</span>Gate 0 → Gate 4</a></li>
+      <li><a href="05-new-site-walkthrough.html"><span class="num">05</span>Запуск нового сайта</a></li>
+      <li><a class="current" href="06-page-creation-deepdive.html"><span class="num">06</span>Создание страницы</a></li>
+      <li><a href="07-design-workflow.html"><span class="num">07</span>Дизайн-workflow</a></li>
+    </ol>
+    <div class="sec-label">Инфраструктура</div>
+    <ol>
+      <li><a href="08-knowledge-base.html"><span class="num">08</span>База знаний (olw)</a></li>
+      <li><a href="09-deployment.html"><span class="num">09</span>Деплой</a></li>
+      <li><a href="10-troubleshooting.html"><span class="num">10</span>Troubleshooting</a></li>
+    </ol>
+    <div class="sec-label">Справочники</div>
+    <ol>
+      <li><a href="11-glossary.html"><span class="num">11</span>Словарь терминов</a></li>
+      <li><a href="12-daily-checklist.html"><span class="num">12</span>Ежедневный чеклист</a></li>
+      <li><a href="13-rules-index.html"><span class="num">13</span>Индекс правил</a></li>
+    </ol>
+    <div class="sec-label">Форматы</div>
+    <ol>
+      <li><a href="index.html"><span class="num">H</span>Hub</a></li>
+      <li><a href="onboarding-full.html"><span class="num">F</span>Full single-file</a></li>
+    </ol>
+  </aside>
+
+  <main>
+
+    <nav class="breadcrumbs">
+      <a href="index.html">Onboarding</a> <span class="sep">/</span> 06. Создание страницы
+    </nav>
+
+    <article>
+
+      <h1>06. Создание одной страницы: deep-dive</h1>
+
+      <p>В файле <a href="04-pipeline-overview.html">04-pipeline-overview</a> — обзор 4 gate. Здесь — с <strong>деталями</strong>: что именно делает каждый subagent, какие артефакты на выходе каждого шага, как защищаемся от типовых ошибок.</p>
+
+      <h2>Концепт: каждая страница = контракт</h2>
+      <p>Страница, которая ранжируется, собирается из трёх независимых контрактов:</p>
+      <ol>
+        <li><strong>Контракт с поисковиком:</strong> H1 правильный, schema валидная, canonical свой, sitemap знает о странице.</li>
+        <li><strong>Контракт с пользователем:</strong> контент покрывает интент, цифры конкретные, ссылки не битые, форма работает.</li>
+        <li><strong>Контракт с процессом студии:</strong> факт в тексте → трассируется к строке брифа → трассируется к URL первоисточника.</li>
+      </ol>
+
+      <h2>Gate 0 — Кластер страницы</h2>
+      <p>У каждой страницы есть <strong>уникальный cluster_id</strong> в <code>research/clusters/CLUSTERS.md</code>:</p>
+<pre><code>| cluster_id | primary_kw           | intent     | page_type  | url_slug              | status        |
+|------------|----------------------|------------|------------|-----------------------|---------------|
+| 0042       | company formation X  | commercial | supporting | /services/formation-x | brief-pending |</code></pre>
+      <div class="card warn"><strong>Никогда не создаём страницу без записи в CLUSTERS.md.</strong> Если нашли "хорошую тему" в процессе работы — сначала возвращаемся на Gate 0, добавляем строку, потом пишем.</div>
+      <p><strong>Антипаттерн:</strong> назначать URL вручную. Если нужно сменить URL — правим <code>url_slug</code> в CLUSTERS.md.</p>
+
+      <h2>Gate 1 — Research для одной страницы</h2>
+
+      <h3>Шаг 1.1. Проверить shared wiki</h3>
+<pre><code>olw query "что такое &lt;concept&gt;" --vault "C:/Users/{user}/.claude/seomachine/knowledge-base"</code></pre>
+      <p>Или прочитать <code>knowledge-base/wiki/&lt;Concept&gt;.md</code>. Если wiki покрывает тему — используем её как первичный контекст, но верифицируем ключевые цифры свежим WebFetch.</p>
+
+      <h3>Шаг 1.2. Определить первоисточники</h3>
+      <p>Типичный список для B2B-сайтов:</p>
+      <ul>
+        <li>Регулятор ниши (отраслевая комиссия / надзор).</li>
+        <li>Закон / статут (gov-портал, не блог).</li>
+        <li>Налоговая служба.</li>
+        <li>Реестр (Handelsregister, Trade Register, Companies House).</li>
+        <li>Статистическое ведомство (если нужны рыночные цифры).</li>
+      </ul>
+
+      <h3>Шаг 1.3. WebFetch первоисточников</h3>
+      <p>В Claude Code: <em>"Сделай WebFetch на &lt;regulator URL&gt;, выпиши артикулы / статьи, которые касаются &lt;topic&gt;, с точными номерами и датами"</em>.</p>
+      <p>Собираем: URL + дата доступа, точные article/section numbers, ключевые цифры (капитал, сроки, пороги).</p>
+
+      <h3>Шаг 1.4. DataForSEO — keyword snapshot</h3>
+      <ul>
+        <li>Primary keyword + SV + CPC + competition</li>
+        <li>3–5 secondary keywords + SV</li>
+        <li>SERP top-10 + featured snippet + People Also Ask</li>
+      </ul>
+
+      <h3>Шаг 1.5. Known unknowns</h3>
+      <p>Что не удалось вытянуть — <strong>задокументировать</strong>. В брифе будет секция <code>Known unknowns</code> с меткой "Best available estimate — PRIMARY SOURCE NOT ACCESSIBLE".</p>
+
+      <h2>Gate 2 — Brief</h2>
+      <p>Файл: <code>drafts/briefs/{slug}.md</code>.</p>
+<pre><code># Brief — {slug}
+**Created:** YYYY-MM-DD · **Source keyword:** {primary keyword}
+
+## Regulator
+- Name, URL, scope
+
+## Statute / Regulation
+- Name, date, number, URL, ключевые статьи (с one-line summary)
+
+## Licence / Service class
+- Type, мин-капитал, security deposit, substance requirements
+
+## Timeline
+- Pre-application, regulator review, post-licensing ramp, total
+
+## Tax
+- Corporate tax rate, concessions, sector-specific rules
+
+## Compliance
+- AML/CFT regime, Travel Rule threshold, STR deadlines, MLRO qualifications
+
+## Key events / timeline
+
+## Recent market data
+
+## Sources
+1. {regulator URL} — accessed YYYY-MM-DD
+2. {statute URL}
+
+## Known unknowns
+- {fact} — primary source {URL} returned 403</code></pre>
+      <div class="card warn"><strong>Золотое правило:</strong> ничего, что не подкреплено ссылкой в <code>## Sources</code>, не должно попадать в бриф.</div>
+
+      <h2>Gate 3 — Структура страницы</h2>
+
+      <h3>Входы на gate</h3>
+      <ul>
+        <li><code>drafts/briefs/{slug}.md</code> (факты)</li>
+        <li><code>DESIGN.md</code> (визуальный язык)</li>
+        <li><code>TAXONOMY.md</code> (URL-структура сайта)</li>
+        <li><code>INTERLINKING.md</code> (карта внутренних ссылок)</li>
+        <li><code>PERSONAS.md</code> (автор страницы для EEAT)</li>
+        <li><code>research/deep/{slug}.md</code> (deep-research от DeerFlow)</li>
+        <li>SERP top-10 + PAA</li>
+      </ul>
+
+      <h3>13 обязательных элементов структуры</h3>
+      <p>Каждый subagent, который делает Gate 3, обязан выдать все 13:</p>
+      <ol>
+        <li><strong>Search intent coverage</strong> — какой интент, какие подинтенты SERP top-5 покрыты.</li>
+        <li><strong>H2-карта</strong> — список H2 с 1-строчным описанием. ≥8 для commercial, ≥10 для YMYL. Последняя = FAQ.</li>
+        <li><strong>FAQ 10–15 пар</strong> — вопросы из PAA + SERP featured snippets + типовые. Ответы 40–60 слов.</li>
+        <li><strong>Schema plan</strong> — JSON-LD <code>@graph</code>: type-specific (Article/Service/Product) + WebPage + BreadcrumbList + FAQPage + Person.</li>
+        <li><strong>EEAT closure:</strong>
+          <ul>
+            <li>Experience: "From our practice" блок с кумулятивными числами.</li>
+            <li>Expertise: visible byline + reviewed-by.</li>
+            <li>Authority: 6–12 outbound auth-links из whitelist.</li>
+            <li>Trust: footer, canonical, HTTPS, last-updated.</li>
+          </ul>
+        </li>
+        <li><strong>Internal linking plan</strong> — inbound (откуда + anchors) + outbound (target + anchors) — минимум 5 inline internal links с anchor diversity.</li>
+        <li><strong>Images plan</strong> — hero (1200×520), inline (380×480), portrait, OG (1200×630). Каждое = 6 полей брифа + alt + filename.</li>
+        <li><strong>Title + meta + OG</strong> — title 50–60ch, meta 140–160ch, OG image 1200×630.</li>
+        <li><strong>AI extraction patterns</strong> — ≥3 из 6 (definition block, comparison table, step list, data points с citations, FAQ, source attribution).</li>
+        <li><strong>Featured snippet targets</strong> — если в SERP есть snippet: paragraph (40–60), list (4–8), table (2–6×3–10).</li>
+        <li><strong>Accessibility plan</strong> — один H1, иерархия H2/H3, semantic landmarks, <code>&lt;label&gt;</code>, focus-visible, alt.</li>
+        <li><strong>Word count target</strong> — среднее топ-3 SERP + 10–20%. ≥1500 commercial, 2500+ YMYL.</li>
+        <li><strong>Special-case checks</strong> — pagination / search / multilang / local — если применимо.</li>
+      </ol>
+
+      <h3>Как это делается технически</h3>
+      <p><strong>Для одной страницы:</strong> Claude Code открывает <code>promts/Промт для разработки структуры страницы.md</code> + входы и выдаёт структуру.</p>
+      <p><strong>Для массового производства:</strong> через <code>superpowers:dispatching-parallel-agents</code>, батч 4–6 subagents, <strong>один subagent = одна страница</strong>. Каждый получает:</p>
+      <ul>
+        <li><code>research/_subagent-context.md</code> (project-specific context pack)</li>
+        <li>Полный (неурезанный) текст промта — не пересказ, литерально</li>
+        <li>Бриф + deep-research + CLUSTERS row + facts-pack</li>
+      </ul>
+      <p>Выход: <code>research/structures/{slug}.md</code>, 400–900 строк.</p>
+
+      <div class="card danger">
+        <h4>Антипаттерны Gate 3</h4>
+        <ul>
+          <li>"Давай я выдам тебе все 20 структур в одном ответе" — гарантированно обрежутся.</li>
+          <li>Сокращать текст промта под context limit — subagent не выполнит все 7 шагов.</li>
+          <li>Пересказывать промт вместо передачи литерально.</li>
+          <li>Один subagent на несколько страниц — смешение контекстов.</li>
+        </ul>
+      </div>
+
+      <h2>Gate 4 — Вёрстка и контент</h2>
+      <p>Файл: <code>output/{slug}/index.html</code>.</p>
+
+      <h3>Правила вёрстки</h3>
+      <p>Каждое правило — отдельный <code>RULE-*.md</code>. Коротко:</p>
+
+      <p><strong>HTML-костяк</strong> (<code>RULE-HTML-STRUCTURE.md</code>):</p>
+      <ul>
+        <li><code>&lt;!DOCTYPE html&gt;</code> + <code>&lt;html lang="en"&gt;</code></li>
+        <li><code>&lt;meta charset="UTF-8"&gt;</code> + <code>&lt;meta name="viewport"&gt;</code> + <code>&lt;link rel="canonical"&gt;</code></li>
+        <li><code>&lt;header&gt;</code> → <code>&lt;main&gt;</code> → <code>&lt;footer&gt;</code> (semantic landmarks)</li>
+        <li>Один <code>&lt;h1&gt;</code>, иерархия H2/H3/H4 без пропусков уровней.</li>
+      </ul>
+
+      <p><strong>CSS</strong> (<code>RULE-CSS-DESIGN.md</code>):</p>
+      <ul>
+        <li>Внешние стили в <code>output/css/</code>, подключаются через <code>&lt;link rel="stylesheet"&gt;</code>.</li>
+        <li><strong>Нет inline <code>&lt;style&gt;</code></strong>. <strong>Нет inline <code>style="..."</code></strong>.</li>
+        <li>Tokens в <code>tokens.css</code>, utility classes в <code>components.css</code>, page-specific в <code>pages.css</code>.</li>
+      </ul>
+
+      <p><strong>JS</strong> (<code>RULE-JAVASCRIPT.md</code>):</p>
+      <ul>
+        <li>Vanilla JS, внешние файлы, <code>defer</code>.</li>
+        <li>Нет jQuery / React / Vue.</li>
+        <li>Нет <code>var</code> — <code>const</code> / <code>let</code>.</li>
+        <li><code>&lt;script type="application/ld+json"&gt;</code> inline разрешён (требование Google для schema).</li>
+      </ul>
+
+      <p><strong>Images</strong> (<code>RULE-IMAGES.md</code>):</p>
+      <ul>
+        <li><code>width</code> + <code>height</code> обязательны (CLS защита).</li>
+        <li><code>loading="lazy"</code> для below-the-fold, <code>fetchpriority="high"</code> для hero.</li>
+        <li>AVIF primary + WebP fallback + JPG ultimate.</li>
+        <li>Alt текст — описательный, не stuffed.</li>
+      </ul>
+
+      <p><strong>Ссылки:</strong></p>
+      <ul>
+        <li>Outbound: <code>rel="nofollow noopener noreferrer" target="_blank"</code> + deep-link на конкретный источник.</li>
+        <li>Internal: без <code>nofollow</code>, anchor diversity.</li>
+        <li>≥5 inline internal links.</li>
+      </ul>
+
+      <p><strong>Inline citations:</strong></p>
+      <ul>
+        <li>На каждый factual claim — ссылка на Tier-1 источник.</li>
+      </ul>
+
+      <p><strong>FAQ sync:</strong></p>
+      <ul>
+        <li>HTML FAQ и JSON-LD <code>FAQPage.mainEntity</code> — <strong>синхронизированы слово-в-слово</strong> (summary === name, p === answer text).</li>
+        <li>Рассинхронизация убивает Rich Results.</li>
+      </ul>
+
+      <p><strong>Em-dash:</strong></p>
+      <ul>
+        <li>Ноль em-dashes <code>—</code> в visible тексте.</li>
+        <li>En-dash <code>–</code> разрешён ТОЛЬКО для числовых диапазонов: <code>3–6 months</code>.</li>
+        <li>Для пояснений — запятая, точка, двоеточие, скобки.</li>
+      </ul>
+
+      <p><strong>Запрещённая лексика</strong> (<code>RULE-NEVER-DO.md</code>):</p>
+      <ul>
+        <li><code>comprehensive</code>, <code>robust</code>, <code>seamless</code>, <code>cutting-edge</code>, <code>state-of-the-art</code>, <code>leverage</code>, <code>utilize</code>, <code>delve into</code>, <code>navigate the complexities</code>, <code>in today's</code>, <code>ever-evolving</code>, <code>dynamic landscape</code>, <code>it is important to note</code>, <code>in summary</code>, <code>tapestry</code>, <code>realm</code>, <code>journey</code>.</li>
+      </ul>
+
+      <p><strong>Practitioner voice:</strong></p>
+      <ul>
+        <li>Не "we provide solutions that allow clients to...", а "we filed 22 applications between 2019 and 2025, 14 approved".</li>
+        <li>"In our experience", "the common trap is", "contrast this with how Y handles the same issue".</li>
+      </ul>
+
+      <h3>Parent orchestrator после Stage C</h3>
+      <p>После сбора батча всех N страниц:</p>
+<pre><code># 1. inline partials
+node scripts/build-partials.js
+
+# 2. inject / update JSON-LD @graph
+node scripts/add_schema.js
+
+# 3. regenerate sitemap.xml
+node scripts/generate_sitemap.js
+
+# 4. regenerate _redirects
+node scripts/generate_redirects.js
+
+# 5. pre-deploy gate
+node scripts/seo-checklist-audit.js</code></pre>
+      <p>Только после green <code>seo-checklist-audit.js</code> → <code>npx wrangler pages deploy</code>.</p>
+
+      <h2>QA по RULE-PAGE-CREATION-PIPELINE §ДЛЯ РУКОВОДИТЕЛЯ</h2>
+
+      <div class="grid-cards">
+        <div class="card ok">
+          <h4>Foundation артефакты</h4>
+          <ul>
+            <li>Запись в <code>CLUSTERS.md</code> с уникальным cluster_id</li>
+            <li><code>drafts/briefs/{slug}.md</code> заполнен, Sources в whitelist</li>
+            <li><code>drafts/structure/{slug}.md</code> со всеми 13 элементами</li>
+            <li>Запись в <code>INTERLINKING.md</code></li>
+            <li>Author + reviewer в <code>AUTHORS-MAP.md</code>, оба в <code>PERSONAS.md</code></li>
+            <li>Image briefs созданы, файлы получены</li>
+          </ul>
+        </div>
+        <div class="card ok">
+          <h4>Страница содержит</h4>
+          <ul>
+            <li>H2 совпадают с планом</li>
+            <li>FAQ 10–15 sync с FAQPage слово-в-слово</li>
+            <li>≥3 AI-extraction patterns</li>
+            <li>Featured snippet target в первой трети</li>
+            <li>Visible byline + reviewed-by (YMYL)</li>
+            <li>"From our practice" блок или waiver</li>
+            <li>≥6 outbound auth-links с nofollow</li>
+            <li>≥5 inline internal links</li>
+            <li>Title 50–60ch + meta 140–160ch + OG 1200×630</li>
+            <li>Canonical self + trailing slash</li>
+            <li>Lighthouse A11y ≥ 95</li>
+            <li>Schema валидна</li>
+            <li><code>grep -c '—'</code> == 0</li>
+            <li>hreflang reciprocal (multilang)</li>
+          </ul>
+        </div>
+        <div class="card ok">
+          <h4>После deploy</h4>
+          <ul>
+            <li>Smoke test пройден</li>
+            <li><code>MASTER.md</code> / <code>CLUSTERS.md</code> обновлён (<code>brief-pending → live</code>)</li>
+          </ul>
+        </div>
+      </div>
+      <p>Нет артефакта = блокировка публикации.</p>
+
+      <h2>Частые ошибки на Gate 4</h2>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Ошибка</th><th>Причина</th><th>Защита</th></tr></thead>
+          <tbody>
+            <tr><td>Факт в тексте ≠ факт в брифе</td><td>"Писал по памяти"</td><td>Claude работает с открытым брифом</td></tr>
+            <tr><td>FAQ HTML ≠ FAQPage JSON-LD</td><td>Редактирование только HTML или JSON</td><td>Автогенерация из одного источника; audit-скрипт сравнивает</td></tr>
+            <tr><td>Em-dash попал</td><td>Copy-paste из Word</td><td><code>grep -c '—'</code> в pre-deploy check</td></tr>
+            <tr><td>Canonical не self</td><td>Copy-paste из другой страницы</td><td>Шаблон генерит автоматически</td></tr>
+            <tr><td>H1 отсутствует или 2+</td><td>Невнимательная вёрстка</td><td><code>seo-checklist-audit.js</code> блокирует</td></tr>
+            <tr><td>OG-image отсутствует</td><td>Забыли</td><td>Audit-скрипт блокирует</td></tr>
+            <tr><td>Internal links &lt; 5</td><td>Не прошли по INTERLINKING.md</td><td>Ручная проверка + частично audit</td></tr>
+            <tr><td>Schema type-specific отсутствует</td><td>Только WebPage + BreadcrumbList</td><td>Audit + ручная валидация</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+    </article>
+
+    <nav class="prev-next">
+      <a class="prev" href="05-new-site-walkthrough.html"><span class="label">← Prev</span><span class="title">05. Запуск нового сайта</span></a>
+      <a class="next" href="07-design-workflow.html"><span class="label">Next →</span><span class="title">07. Дизайн-workflow</span></a>
+    </nav>
+
+  </main>
+</div>
+
+<script src="onboarding.js"></script>
+</body>
+</html>

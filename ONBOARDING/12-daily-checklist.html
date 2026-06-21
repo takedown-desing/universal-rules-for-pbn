@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>12. Ежедневный чеклист · Onboarding</title>
+  <link rel="stylesheet" href="onboarding.css">
+</head>
+<body>
+
+<header class="top">
+  <button class="burger" aria-label="Menu" onclick="document.querySelector('.sidebar').classList.toggle('open')">☰</button>
+  <a class="logo" href="index.html">Onboarding<span class="dot">.</span></a>
+  <span class="meta">12 · Ежедневный чеклист</span>
+</header>
+
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="sec-label">Базовое</div>
+    <ol>
+      <li><a href="00-overview.html"><span class="num">00</span>Обзор студии</a></li>
+      <li><a href="01-machine-setup.html"><span class="num">01</span>Подготовка компьютера</a></li>
+      <li><a href="02-folder-structure.html"><span class="num">02</span>Карта папок</a></li>
+      <li><a href="03-tools.html"><span class="num">03</span>Инструменты + git</a></li>
+    </ol>
+    <div class="sec-label">Конвейер</div>
+    <ol>
+      <li><a href="04-pipeline-overview.html"><span class="num">04</span>Gate 0 → Gate 4</a></li>
+      <li><a href="05-new-site-walkthrough.html"><span class="num">05</span>Запуск нового сайта</a></li>
+      <li><a href="06-page-creation-deepdive.html"><span class="num">06</span>Создание страницы</a></li>
+      <li><a href="07-design-workflow.html"><span class="num">07</span>Дизайн-workflow</a></li>
+    </ol>
+    <div class="sec-label">Инфраструктура</div>
+    <ol>
+      <li><a href="08-knowledge-base.html"><span class="num">08</span>База знаний (olw)</a></li>
+      <li><a href="09-deployment.html"><span class="num">09</span>Деплой</a></li>
+      <li><a href="10-troubleshooting.html"><span class="num">10</span>Troubleshooting</a></li>
+    </ol>
+    <div class="sec-label">Справочники</div>
+    <ol>
+      <li><a href="11-glossary.html"><span class="num">11</span>Словарь терминов</a></li>
+      <li><a class="current" href="12-daily-checklist.html"><span class="num">12</span>Ежедневный чеклист</a></li>
+      <li><a href="13-rules-index.html"><span class="num">13</span>Индекс правил</a></li>
+    </ol>
+    <div class="sec-label">Форматы</div>
+    <ol>
+      <li><a href="index.html"><span class="num">H</span>Hub</a></li>
+      <li><a href="onboarding-full.html"><span class="num">F</span>Full single-file</a></li>
+    </ol>
+  </aside>
+
+  <main>
+
+    <nav class="breadcrumbs">
+      <a href="index.html">Onboarding</a> <span class="sep">/</span> 12. Ежедневный чеклист
+    </nav>
+
+    <article>
+
+      <h1>12. Ежедневный чеклист</h1>
+
+      <p>Короткий справочник "что делать в начале и в конце рабочего дня", плюс рутины для старта любой сессии Claude Code.</p>
+
+      <h2>В начале рабочего дня</h2>
+
+      <h3>1. Обновить universal-rules (1 минута)</h3>
+<pre><code>cd "C:\Users\{user}\.claude\seomachine\universal-rules"
+git pull</code></pre>
+      <p>Если кто-то из студии обновил правила — прилетят новые <code>RULE-*.md</code> или фиксы. Работать на устаревших правилах — источник bugs.</p>
+
+      <h3>2. Поднять Docker Desktop</h3>
+      <p>Открыть Docker Desktop из меню Пуск. Ждать пока кит в трее станет зелёным (обычно 30 секунд).</p>
+
+      <h3>3. Поднять DeerFlow (если планируется research)</h3>
+<pre><code>cd "C:\Users\{user}\.claude\seomachine\deer-flow-main"
+make docker-start
+curl http://localhost:2026/api/health
+# ожидаем {"status":"ok"}</code></pre>
+      <p>Если уже был запущен:</p>
+<pre><code>docker ps --filter name=deer-flow-
+# должны быть 4 контейнера Up</code></pre>
+
+      <h3>4. Проверить клиентский репозиторий</h3>
+<pre><code>cd "C:\Users\{user}\.claude\seomachine\&lt;project&gt;"
+git pull
+git status
+git log --oneline -5</code></pre>
+
+      <h3>5. Прочитать <code>master.md §Project status tracker</code></h3>
+      <p>Понять, в каком gate проект, что уже закрыто, что следующее.</p>
+
+      <h2>Старт сессии Claude Code</h2>
+
+      <h3>Открыть сессию в папке проекта</h3>
+<pre><code>cd "C:\Users\{user}\.claude\seomachine\&lt;project&gt;"
+claude</code></pre>
+
+      <h3>Первое сообщение</h3>
+      <p>Дать Claude контекст:</p>
+      <ul>
+        <li>"Продолжаем работу над &lt;project&gt;. Посмотри master.md и расскажи status проекта — на каком Gate, что последнее закрыли."</li>
+        <li>"Начнём новую задачу: &lt;описание&gt;"</li>
+      </ul>
+      <p>Claude автоматически:</p>
+      <ul>
+        <li>Прочитает <code>CLAUDE.md</code> → подтянет все <code>@import</code>-правила</li>
+        <li>Активирует релевантные Superpowers skills (обычно <code>brainstorming</code> на любой creative start)</li>
+      </ul>
+
+      <h3>Memory</h3>
+      <p>Claude при старте читает <code>~/.claude/projects/&lt;hash&gt;/memory/MEMORY.md</code> — персистентную память по проекту.</p>
+
+      <h2>Правила работы в сессии</h2>
+      <ol>
+        <li><strong>Давайте Claude полный контекст.</strong> Вместо "почини бага" — "в функции X в файле Y на строке Z".</li>
+        <li><strong>Проверяйте, что делает Claude.</strong> Его summary описывает намерение, не факт. Если он пишет "задеплоил" — проверьте <code>gh run list</code>.</li>
+        <li><strong>Используйте <code>/plan</code> / <code>/analyze</code></strong> если нужен сложный анализ.</li>
+        <li><strong>Разбивайте большие задачи на gate</strong> — не "сделай весь сайт", а "закроем Gate 2 по страницам A, B, C".</li>
+        <li><strong>Не игнорируйте red flags</strong> Superpowers (например, <code>verification-before-completion</code> просит реальную проверку — сделайте её).</li>
+      </ol>
+
+      <h2>Перед коммитом</h2>
+      <ol>
+        <li><strong>Ревью diff:</strong>
+<pre><code>git diff
+git status</code></pre>
+        </li>
+        <li><strong>Запустить локально pre-deploy check</strong> (если трогали вёрстку):
+<pre><code>node scripts/build-partials.js
+node scripts/add_schema.js
+node scripts/generate_sitemap.js
+node scripts/generate_redirects.js
+node scripts/seo-checklist-audit.js</code></pre>
+        </li>
+        <li><strong>Проверить em-dash:</strong>
+<pre><code>grep -rn '—' output/**/*.html
+# должно быть пусто</code></pre>
+        </li>
+        <li><strong>Коммит с осмысленным сообщением:</strong>
+<pre><code>git add &lt;specific files&gt;
+git commit -m "&lt;type&gt;(&lt;scope&gt;): &lt;description&gt;"</code></pre>
+        Типы: <code>feat</code>, <code>fix</code>, <code>chore</code>, <code>docs</code>, <code>refactor</code>, <code>style</code>, <code>test</code>.</li>
+      </ol>
+      <div class="card warn"><strong>Никогда не коммитим</strong> <code>.env</code>, credentials, generated assets, <code>node_modules</code>.</div>
+
+      <h2>Перед push в main</h2>
+      <p>Работа обычно в <code>dev</code> → через fast-forward в <code>main</code>:</p>
+<pre><code># В dev
+git push origin dev
+
+# Ревью через GitHub UI / мессенджер / и т.д.
+
+# После approve
+git checkout main
+git merge --ff-only dev
+git push origin main</code></pre>
+      <p>GitHub Actions подхватит, запустит pipeline, задеплоит.</p>
+<pre><code>gh run list --repo &lt;org&gt;/&lt;repo&gt; --limit 3</code></pre>
+      <p>Если workflow упал — <code>gh run view &lt;run-id&gt; --log</code>.</p>
+
+      <h2>В конце рабочего дня</h2>
+
+      <h3>1. Закрыть сессию Claude Code</h3>
+      <p>Обычное <code>Ctrl+C</code> или <code>/quit</code>.</p>
+
+      <h3>2. Остановить DeerFlow (опц., экономит RAM)</h3>
+<pre><code>cd "C:\Users\{user}\.claude\seomachine\deer-flow-main"
+make docker-stop</code></pre>
+
+      <h3>3. Обновить <code>master.md §Project status tracker</code></h3>
+      <p>Отметить что закрыли сегодня. Следующий сотрудник (или вы завтра) поймёт состояние за 30 секунд.</p>
+
+      <h3>4. Смоук-тест production</h3>
+<pre><code>curl -I https://&lt;client-domain&gt;/
+curl -I https://&lt;client-domain&gt;/sitemap.xml</code></pre>
+      <p>Оба должны отвечать <code>200</code>.</p>
+
+      <h3>5. Push pending branches</h3>
+      <p>Если локально есть коммиты в <code>dev</code> / feature-branch — push чтобы не потерять.</p>
+
+      <h2>Еженедельная рутина</h2>
+
+      <h3>Понедельник — обновление инструментов</h3>
+<pre><code>npm update -g @anthropic-ai/claude-code
+npm update -g wrangler
+pip install -U obsidian-llm-wiki
+
+# DeerFlow (если используется)
+cd "C:\Users\{user}\.claude\seomachine\deer-flow-main"
+git pull
+make docker-init</code></pre>
+
+      <h3>Среда — мониторинг живых сайтов</h3>
+<pre><code>curl -I https://&lt;client-domain&gt;/
+# 200 ожидается</code></pre>
+      <p>Проверка в GSC → Coverage report → нет всплеска errors.</p>
+
+      <h3>Пятница — GitHub Actions cron jobs</h3>
+<pre><code>gh run list --repo &lt;org&gt;/&lt;repo&gt; --workflow=auto-publish-guides.yml --limit 5</code></pre>
+
+      <h2>Monthly</h2>
+
+      <h3>Первая неделя месяца</h3>
+      <ol>
+        <li><strong>SEO audit активных сайтов</strong> — <code>seo_audit_checklist_drmax_2026.md</code> для каждого:
+          <p>В Claude Code: <em>"Запусти полный T.E.E.A. аудит по seo_audit_checklist_drmax_2026.md, результат в audit/YYYY-MM-report.md"</em></p>
+        </li>
+        <li><strong>GSC review</strong> — зайти в Google Search Console, посмотреть queries / impressions / coverage.</li>
+        <li><strong>Обновление knowledge-base</strong> — если были крупные research-корпусы, прогнать <code>olw run</code>.</li>
+      </ol>
+
+      <h3>Последняя неделя месяца</h3>
+      <ol>
+        <li><strong>Rotate Cloudflare API tokens</strong> с TTL 90 дней — пересоздать, обновить в GitHub secrets.</li>
+        <li><strong>Проверить backup</strong> — <code>gh repo list --limit 50</code>, подтвердить что все private.</li>
+      </ol>
+
+      <h2>Quarterly</h2>
+      <ol>
+        <li><strong>Competitor gap analysis</strong> — <code>seo_competitor_analysis.py</code> для каждого проекта.</li>
+        <li><strong>Backlink health check</strong> для клиентов с серьёзной SEO-работой — Ahrefs.</li>
+        <li><strong>Technical audit</strong> — <code>Чек лист на технический, SEO аудит сайта и аудит индексации.md</code> — GSC Coverage, <code>site:</code> оператор, Screaming Frog.</li>
+        <li><strong>Review рабочих процессов студии</strong> — что работает, что не работает, какие правила устарели.</li>
+      </ol>
+
+      <h2>При аварии</h2>
+
+      <h3>Production упал / 500 error</h3>
+      <ol>
+        <li><code>curl -I https://&lt;domain&gt;/</code> — проверить status.</li>
+        <li>Cloudflare Dashboard → Pages → <code>&lt;project&gt;</code> → Deployments — найти последний <code>success</code>.</li>
+        <li>Click "Rollback to this deploy". Через 30 секунд — <code>curl</code> снова — должно работать.</li>
+        <li>Расследовать root cause — <code>gh run view</code> / Dashboard → Build logs.</li>
+        <li>Зафиксировать в <code>RULE-COMMON-PITFALLS.md</code> после фикса.</li>
+      </ol>
+
+      <h3>Форма перестала отправлять</h3>
+      <ol>
+        <li>Проверить GitHub Actions logs — деплой успешен?</li>
+        <li>В Resend Dashboard → Emails → есть ли последние отправки? Если нет — проверить status домена (<code>verified</code>?).</li>
+        <li>В Telegram — приходят ли уведомления? Если нет — проверить <code>TELEGRAM_BOT_TOKEN</code> и <code>TELEGRAM_CHAT_ID</code> в Pages env-vars.</li>
+        <li>Cloudflare Pages Function logs — <code>/api/contact</code> — что возвращает?</li>
+      </ol>
+
+      <h3>DeerFlow sessions не работают</h3>
+      <p>См. <a href="10-troubleshooting.html">10-troubleshooting §9–13</a>.</p>
+
+    </article>
+
+    <nav class="prev-next">
+      <a class="prev" href="11-glossary.html"><span class="label">← Prev</span><span class="title">11. Словарь терминов</span></a>
+      <a class="next" href="13-rules-index.html"><span class="label">Next →</span><span class="title">13. Индекс правил</span></a>
+    </nav>
+
+  </main>
+</div>
+
+<script src="onboarding.js"></script>
+</body>
+</html>

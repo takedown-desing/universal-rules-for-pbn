@@ -1,0 +1,1781 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Стек и пайплайн — обзор компонентов</title>
+<style>
+  :root {
+    --bg:           #fafbfc;
+    --surface:      #ffffff;
+    --surface-2:    #f3f5f9;
+    --text:         #1a1d29;
+    --text-muted:   #5b6478;
+    --text-subtle:  #8b93a7;
+    --border:       #e3e7ee;
+    --border-2:     #d3d9e3;
+    --accent:       #2563eb;
+    --accent-soft:  #eff5ff;
+    --accent-2:     #0891b2;
+    --good:         #10b981;
+    --warn:         #f59e0b;
+    --danger:       #ef4444;
+    --code-bg:      #f6f8fb;
+    --shadow-sm:    0 1px 2px rgba(15, 23, 42, 0.04);
+    --shadow:       0 1px 3px rgba(15, 23, 42, 0.06), 0 4px 12px rgba(15, 23, 42, 0.04);
+    --shadow-md:    0 4px 16px rgba(15, 23, 42, 0.08);
+    --radius:       10px;
+    --radius-lg:    14px;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+  h1, h2, h3, h4 { line-height: 1.25; margin: 0 0 0.6rem; letter-spacing: -0.012em; }
+  h1 { font-size: 2.2rem; font-weight: 700; }
+  h2 { font-size: 1.5rem; font-weight: 650; margin-top: 0; }
+  h3 { font-size: 1.1rem; font-weight: 600; }
+  h4 { font-size: 0.95rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+  p  { margin: 0.6rem 0; color: var(--text); }
+  small { color: var(--text-subtle); font-size: 0.85rem; }
+
+  code {
+    font: 0.86em "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    padding: 0.12em 0.4em;
+    border-radius: 5px;
+    color: #1f2937;
+  }
+  pre {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 0.9rem 1.1rem;
+    overflow-x: auto;
+    font: 0.84rem/1.55 "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
+    margin: 0.7rem 0;
+  }
+  pre code { background: transparent; border: 0; padding: 0; }
+
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(180deg, #ffffff 0%, #f3f6fb 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 60px 0 50px;
+  }
+  .hero h1 { max-width: 820px; }
+  .hero .lead {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    max-width: 760px;
+    margin-top: 1rem;
+  }
+  .hero .meta {
+    display: flex; gap: 12px; flex-wrap: wrap;
+    margin-top: 1.6rem;
+  }
+  .pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 5px 11px;
+    border-radius: 99px;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    box-shadow: var(--shadow-sm);
+  }
+  .pill::before {
+    content: ''; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--accent);
+  }
+  .pill.good::before { background: var(--good); }
+  .pill.warn::before { background: var(--warn); }
+
+  /* SECTIONS */
+  section { padding: 56px 0; border-bottom: 1px solid var(--border); }
+  section:last-of-type { border-bottom: 0; }
+  section .intro { color: var(--text-muted); max-width: 760px; margin-bottom: 1.8rem; }
+
+  /* CARD GRID */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+    gap: 18px;
+    margin-top: 1.4rem;
+    align-items: start;
+  }
+  /* Force 2-column layout — use for text-heavy sections */
+  .grid-2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  @media (max-width: 760px) {
+    .grid-2 { grid-template-columns: 1fr; }
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 24px 24px 20px;
+    box-shadow: var(--shadow-sm);
+    transition: box-shadow 150ms ease, border-color 150ms ease;
+    display: flex;
+    flex-direction: column;
+  }
+  .card:hover { box-shadow: var(--shadow); border-color: var(--border-2); }
+
+  .card-head {
+    display: flex; align-items: center; gap: 14px;
+    margin-bottom: 14px;
+  }
+  .badge {
+    width: 44px; height: 44px;
+    border-radius: 11px;
+    display: grid; place-items: center;
+    font-weight: 700; font-size: 1.1rem;
+    color: #fff;
+    flex-shrink: 0;
+    letter-spacing: -0.02em;
+  }
+  .b-blue   { background: linear-gradient(135deg, #2563eb 0%, #4f8cff 100%); }
+  .b-teal   { background: linear-gradient(135deg, #0891b2 0%, #22b8cf 100%); }
+  .b-purple { background: linear-gradient(135deg, #7c3aed 0%, #a78bfa 100%); }
+  .b-green  { background: linear-gradient(135deg, #059669 0%, #34d399 100%); }
+  .b-orange { background: linear-gradient(135deg, #ea580c 0%, #fb923c 100%); }
+  .b-pink   { background: linear-gradient(135deg, #db2777 0%, #f472b6 100%); }
+  .b-slate  { background: linear-gradient(135deg, #475569 0%, #64748b 100%); }
+  .b-indigo { background: linear-gradient(135deg, #4338ca 0%, #818cf8 100%); }
+
+  .card h3 { margin: 0; font-size: 1.05rem; }
+  .card .role { color: var(--text-subtle); font-size: 0.82rem; margin-top: 2px; }
+
+  .card .body { color: var(--text-muted); font-size: 0.91rem; flex: 1; }
+  .card .body p { color: var(--text-muted); margin: 0.5rem 0 0.7rem; }
+  .card .body strong { color: var(--text); font-weight: 600; }
+  .card .body ul { margin: 0.4rem 0 0.8rem; padding-left: 18px; }
+  .card .body ul li { margin: 4px 0; color: var(--text-muted); }
+  .card .body ul li strong { color: var(--text); font-weight: 600; }
+
+  .card .body h5 {
+    margin: 1rem 0 0.4rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--text-subtle);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .card .body h5:first-child { margin-top: 0; }
+
+  .card .tip {
+    margin-top: 12px;
+    padding: 10px 12px;
+    background: var(--surface-2);
+    border-left: 3px solid var(--accent-2);
+    border-radius: 5px;
+    font-size: 0.83rem;
+    color: var(--text);
+  }
+  .card .tip strong { font-weight: 600; }
+
+  .card .install {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px dashed var(--border);
+  }
+  .card .install summary {
+    cursor: pointer;
+    font-size: 0.85rem;
+    color: var(--accent);
+    font-weight: 500;
+    list-style: none;
+    user-select: none;
+  }
+  .card .install summary::before {
+    content: '+ '; font-weight: 700;
+  }
+  .card .install[open] summary::before { content: '− '; }
+  .card .install pre { font-size: 0.78rem; padding: 0.7rem 0.9rem; margin-top: 10px; }
+
+  /* FLOW MAP — visual workflow diagram */
+  .flow-map {
+    margin-top: 1.5rem;
+    display: grid;
+    gap: 8px;
+  }
+  .flow-tier {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+  }
+  .flow-cell {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 14px 12px;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    box-shadow: var(--shadow-sm);
+  }
+  .flow-cell h5 {
+    margin: 0 0 8px;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-subtle);
+    font-weight: 700;
+  }
+  .flow-cell ul {
+    margin: 0; padding-left: 16px; line-height: 1.5;
+  }
+  .flow-cell ul li { margin: 3px 0; }
+  .flow-cell strong { color: var(--text); font-weight: 600; }
+
+  .tool-cell { border-top: 3px solid var(--accent); }
+  .tool-cell:nth-child(2) { border-top-color: var(--accent-2); }
+  .tool-cell:nth-child(3) { border-top-color: #7c3aed; }
+  .tool-cell:nth-child(4) { border-top-color: #ea580c; }
+  .tool-cell:nth-child(5) { border-top-color: var(--good); }
+
+  .out-cell  { border-bottom: 3px solid var(--accent); }
+  .out-cell:nth-child(2) { border-bottom-color: var(--accent-2); }
+  .out-cell:nth-child(3) { border-bottom-color: #7c3aed; }
+  .out-cell:nth-child(4) { border-bottom-color: #ea580c; }
+  .out-cell:nth-child(5) { border-bottom-color: var(--good); }
+
+  .flow-arrows {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+    text-align: center;
+    color: var(--text-subtle);
+    font-size: 1.05rem;
+    padding: 3px 0;
+    line-height: 1;
+  }
+
+  .flow-frequency {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+    margin-top: 6px;
+  }
+  .freq-cell {
+    text-align: center;
+    font-size: 0.78rem;
+    padding: 7px 8px;
+    border-radius: 6px;
+    background: var(--surface-2);
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+  }
+  .freq-cell strong { color: var(--text); font-weight: 600; display: block; margin-bottom: 2px; }
+  .freq-cell.loop { background: var(--accent-soft); border-color: #b8d4ff; color: var(--accent); }
+  .freq-cell.loop strong { color: var(--accent); }
+
+  /* Quick-start expanded steps */
+  .qsteps { counter-reset: qstep; padding: 0; margin: 1.4rem 0 0; list-style: none; }
+  .qsteps > li {
+    counter-increment: qstep;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 22px 16px 64px;
+    margin-bottom: 12px;
+    position: relative;
+    box-shadow: var(--shadow-sm);
+  }
+  .qsteps > li::before {
+    content: counter(qstep);
+    position: absolute;
+    left: 18px; top: 18px;
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: var(--accent-soft);
+    color: var(--accent);
+    display: grid; place-items: center;
+    font-weight: 700; font-size: 0.95rem;
+    border: 2px solid var(--accent);
+  }
+  .qsteps > li h4 {
+    margin: 0 0 6px;
+    font-size: 1rem;
+    color: var(--text);
+    text-transform: none;
+    letter-spacing: 0;
+    font-weight: 650;
+  }
+  .qsteps > li p {
+    margin: 0.3rem 0;
+    color: var(--text-muted);
+    font-size: 0.92rem;
+  }
+  .qsteps .meta-line {
+    display: block;
+    margin-top: 8px;
+    font-size: 0.83rem;
+    color: var(--text-subtle);
+  }
+  .qsteps .meta-line strong { color: var(--text); font-weight: 600; }
+  .qsteps .out-tag { color: var(--good); font-weight: 600; }
+  .qsteps .pit-tag { color: var(--warn); font-weight: 600; }
+
+  /* Parallelization detail block */
+  .parallel-detail {
+    margin-top: 1.6rem;
+    display: grid;
+    gap: 18px;
+  }
+  .parallel-detail h3 {
+    margin: 1.5rem 0 0.6rem;
+    font-size: 1.1rem;
+    color: var(--text);
+  }
+  .track-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 14px;
+  }
+  .track {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    box-shadow: var(--shadow-sm);
+  }
+  .track h4 {
+    margin: 0 0 6px;
+    font-size: 0.95rem;
+    color: var(--text);
+    text-transform: none;
+    letter-spacing: 0;
+    font-weight: 650;
+  }
+  .track .label {
+    display: inline-block;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    background: var(--accent-soft);
+    color: var(--accent);
+    padding: 2px 8px;
+    border-radius: 99px;
+    margin-bottom: 6px;
+    font-weight: 600;
+  }
+  .track p {
+    margin: 0.3rem 0;
+    font-size: 0.86rem;
+    color: var(--text-muted);
+  }
+  .track.t-a { border-left-color: var(--accent); } .track.t-a .label { background: #eff5ff; color: var(--accent); }
+  .track.t-b { border-left-color: var(--accent-2); } .track.t-b .label { background: #ecfeff; color: var(--accent-2); }
+  .track.t-c { border-left-color: #7c3aed; } .track.t-c .label { background: #f3eefe; color: #7c3aed; }
+  .track.t-x { border-left-color: var(--good); } .track.t-x .label { background: #ecfdf5; color: var(--good); }
+
+  @media (max-width: 900px) {
+    .flow-tier, .flow-arrows, .flow-frequency { grid-template-columns: 1fr; }
+    .flow-arrows { display: none; }
+  }
+
+  /* PIPELINE TIMELINE */
+  .pipeline {
+    margin-top: 1.5rem;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+    position: relative;
+  }
+  .pipeline::before {
+    content: '';
+    position: absolute;
+    top: 28px;
+    left: 4%;
+    right: 4%;
+    height: 2px;
+    background: linear-gradient(90deg, #2563eb 0%, #0891b2 30%, #7c3aed 60%, #ea580c 85%, #059669 100%);
+    z-index: 0;
+    opacity: 0.25;
+  }
+  .phase {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 16px;
+    position: relative;
+    z-index: 1;
+    box-shadow: var(--shadow-sm);
+  }
+  .phase .num {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 2px solid var(--accent);
+    color: var(--accent);
+    display: grid; place-items: center;
+    font-weight: 700; font-size: 0.95rem;
+    margin: -38px auto 12px;
+    box-shadow: 0 0 0 6px var(--bg);
+  }
+  .phase:nth-child(2) .num { border-color: var(--accent-2); color: var(--accent-2); }
+  .phase:nth-child(3) .num { border-color: #7c3aed;  color: #7c3aed; }
+  .phase:nth-child(4) .num { border-color: #ea580c;  color: #ea580c; }
+  .phase:nth-child(5) .num { border-color: var(--good); color: var(--good); }
+
+  .phase h4 {
+    margin: 0 0 6px;
+    color: var(--text);
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: 0.95rem;
+    font-weight: 650;
+  }
+  .phase .sub { font-size: 0.78rem; color: var(--text-subtle); margin-bottom: 8px; }
+  .phase ul { margin: 8px 0 0; padding-left: 18px; font-size: 0.82rem; color: var(--text-muted); }
+  .phase ul li { margin: 3px 0; }
+
+  /* TWO-COL */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-top: 1.4rem;
+  }
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 22px;
+    box-shadow: var(--shadow-sm);
+  }
+  .panel h3 { margin-top: 0; }
+  .panel ul { padding-left: 20px; margin: 0.5rem 0; color: var(--text-muted); }
+  .panel ul li { margin: 6px 0; }
+  .panel ul li strong { color: var(--text); font-weight: 600; }
+
+  /* CALLOUT */
+  .callout {
+    background: var(--accent-soft);
+    border-left: 3px solid var(--accent);
+    border-radius: 6px;
+    padding: 14px 18px;
+    margin: 16px 0;
+    font-size: 0.92rem;
+    color: var(--text);
+  }
+  .callout strong { font-weight: 600; }
+
+  /* PRINT */
+  @media print {
+    .hero { padding: 30px 0; }
+    section { padding: 30px 0; break-inside: avoid; }
+    .card { break-inside: avoid; }
+    .pipeline { break-inside: avoid; }
+    a { color: var(--text); text-decoration: none; }
+    .card .install { display: none; }
+  }
+  @media (max-width: 900px) {
+    .pipeline { grid-template-columns: 1fr; }
+    .pipeline::before { display: none; }
+    .two-col { grid-template-columns: 1fr; }
+    .hero { padding: 40px 0; }
+    h1 { font-size: 1.7rem; }
+    .grid { grid-template-columns: 1fr; }
+  }
+
+  footer {
+    padding: 28px 0;
+    color: var(--text-subtle);
+    font-size: 0.85rem;
+    text-align: center;
+    border-top: 1px solid var(--border);
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>Стек и пайплайн создания SEO-сайтов на Claude Code</h1>
+    <p class="lead">
+      Обзор компонентов: что подключено, зачем нужно, как установить.
+      Работает как полный цикл от брифа до задеплоенного сайта на Cloudflare Pages — методология,
+      исследование, дизайн, контент, имплементация и пост-лонч.
+    </p>
+    <div class="meta">
+      <span class="pill good">Production-ready</span>
+      <span class="pill">7 базовых компонентов</span>
+      <span class="pill">7 внешних сервисов</span>
+      <span class="pill">5 фаз пайплайна</span>
+    </div>
+  </div>
+</header>
+
+<!-- SECTION 1: BASE METHODOLOGY -->
+<section>
+  <div class="wrap">
+    <h2>Базовая методология</h2>
+    <p class="intro">
+      Всё это лежит в одной общей директории-воркспейсе. Каждый клиентский проект тянет
+      правила и общие ресурсы по абсолютному пути — никогда не копирует. Один источник истины.
+    </p>
+
+    <div class="grid grid-2">
+
+      <article class="card">
+        <div class="card-head">
+          <div class="badge b-blue">UR</div>
+          <div>
+            <h3>Universal Rules</h3>
+            <div class="role">Методичка проекта</div>
+          </div>
+        </div>
+        <div class="body">
+          <h5>Что это</h5>
+          <p>Собственный репозиторий из 50+ Markdown-файлов с правилами. Структурирован по фазам пайплайна
+          (Phase 0 bootstrap, Phase 1 strategy, Phase 2 per-page, Phase 3 implementation, Phase 4 deploy)
+          плюс «cross-cutting» правила, активные всегда.</p>
+
+          <h5>Ключевые файлы</h5>
+          <ul>
+            <li><strong>RULE-PAGE-CREATION-PIPELINE</strong> — мастер-пайплайн с 4 gates: research → brief → structure → page. Кросс-ссылки на все остальные правила.</li>
+            <li><strong>RULE-NEVER-DO</strong> — анти-паттерны и hard-gates: 80+ запретов по HTML/CSS/JS/SEO/деплою.</li>
+            <li><strong>RULE-COMMON-PITFALLS</strong> — реальные баги с прод-проектов + рабочие фиксы (responsive, scheduled publishing, Windows git, CF token scopes, React+Tailwind dirty patterns).</li>
+            <li><strong>RULE-ADVANCED-STACKS</strong> — GSAP, Three.js, React+Vite, Next.js, Eleventy, Framer Motion, Swiper, SPA SEO.</li>
+            <li><strong>website-final-rules</strong> — пост-лонч: формы, персонажи, SEO, автоматизация, аудиты.</li>
+            <li><strong>SEO-CHECKLIST</strong> — pre-deploy 11 критических блокеров на каждую страницу.</li>
+          </ul>
+
+          <h5>Зачем</h5>
+          <p>Единый источник стандартов между проектами. Поправил один раз — все проекты подхватили на следующей сессии.
+          Без этого каждый проект дрейфует в свою сторону, уроки от предыдущих сайтов теряются.</p>
+
+          <h5>Как используется</h5>
+          <p>Каждый проектный <code>CLAUDE.md</code> начинается с <code>@import</code>-блока на 5 канонических файлов
+          по абсолютному пути. Остальные 45+ правил подгружаются on-demand через ссылки из мастер-пайплайна.
+          После любой ошибки, которой можно было избежать — push fix в universal-rules, не в проектный CLAUDE.md.</p>
+
+          <div class="tip"><strong>Workflow:</strong> правила копируются НЕ в проект, а импортируются. Один git pull в universal-rules — апдейт у всех клиентов.</div>
+        </div>
+        <details class="install">
+          <summary>Как подключить</summary>
+<pre><code>git clone &lt;repo-url&gt; universal-rules/
+
+# В CLAUDE.md проекта добавить @import блок:
+@&lt;workspace&gt;/universal-rules/RULE-PAGE-CREATION-PIPELINE.md
+@&lt;workspace&gt;/universal-rules/RULE-SUPERPOWERS.md
+@&lt;workspace&gt;/universal-rules/NEW-SITE-CHECKLIST.md
+@&lt;workspace&gt;/universal-rules/RULE-WEBSITE-CLONER.md
+@&lt;workspace&gt;/universal-rules/RULE-DEEP-RESEARCH.md</code></pre>
+        </details>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <div class="badge b-indigo">SP</div>
+          <div>
+            <h3>Superpowers</h3>
+            <div class="role">Плагин методологий</div>
+          </div>
+        </div>
+        <div class="body">
+          <h5>Что это</h5>
+          <p>Open-source плагин Claude Code (obra/superpowers), 14 скиллов методологии,
+          активируемых автоматически. Поставляется в три тематические группы: процесс,
+          инженерия, git/parallel.</p>
+
+          <h5>Состав 14 скиллов</h5>
+          <ul>
+            <li><strong>Процесс:</strong> brainstorming (перед любой creative work), writing-plans, executing-plans.</li>
+            <li><strong>Инженерия:</strong> test-driven-development, systematic-debugging (4 фазы: reproduce → isolate → root-cause → fix), verification-before-completion.</li>
+            <li><strong>Git:</strong> using-git-worktrees, finishing-a-development-branch.</li>
+            <li><strong>Параллелизация:</strong> dispatching-parallel-agents, subagent-driven-development.</li>
+            <li><strong>Code review:</strong> requesting-code-review, receiving-code-review.</li>
+            <li><strong>Мета:</strong> using-superpowers (entry-skill), writing-skills.</li>
+          </ul>
+
+          <h5>Зачем</h5>
+          <p>Дисциплина без ручного напоминания на каждом шаге. Без Superpowers Claude часто пропускает
+          цикл «план → имплементация → верификация», пишет код до анализа задачи, рапортует «готово»
+          без проверки. Скиллы заставляют делать паузу и применять методологию.</p>
+
+          <h5>Как работает</h5>
+          <p>Claude видит триггер в задаче (например «let's build X», «fix this bug»,
+          «implementation is complete») — автоматически вызывает соответствующий скилл, прежде чем
+          приступить. Триггеры описаны в фронтматтере каждого скилла.</p>
+
+          <div class="tip"><strong>Override:</strong> пользовательские инструкции в CLAUDE.md/AGENTS.md имеют приоритет над скиллом. Если CLAUDE.md говорит «не используй TDD на этом проекте» — Claude следует CLAUDE.md.</div>
+        </div>
+        <details class="install">
+          <summary>Как подключить</summary>
+<pre><code># В Claude Code:
+/plugin install superpowers@claude-plugins-official
+
+# Проверить:
+/plugin list  # должен быть superpowers v5.x
+
+# Скиллы становятся доступны через системный промпт автоматически</code></pre>
+        </details>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <div class="badge b-teal">KB</div>
+          <div>
+            <h3>Knowledge Base + olw</h3>
+            <div class="role">Общая wiki фактов</div>
+          </div>
+        </div>
+        <div class="body">
+          <p>Shared Obsidian vault, обслуживается утилитой <strong>olw</strong> (obsidian-llm-wiki-local,
+          open-source CLI). Сырые источники в <code>raw/</code> → автоматически генерируемые wiki-статьи в
+          <code>wiki/</code> с кросс-связями <code>[[Concept]]</code>.</p>
+
+          <h5>Структура vault</h5>
+          <ul>
+            <li><code>raw/&lt;topic&gt;/</code> — исходники: PDF→md, скрейпы, briefs, отчёты DeerFlow</li>
+            <li><code>wiki/&lt;Concept&gt;.md</code> — auto-generated статьи (один концепт = один файл)</li>
+            <li><code>wiki/.drafts/</code> — черновики на review (approve/reject)</li>
+            <li><code>wiki/sources/</code> — summary-страницы каждого исходника</li>
+            <li><code>.olw/state.db</code> — SQLite state: трекинг изменений + rejection feedback loop</li>
+            <li><code>wiki.toml</code> — конфиг: модели, provider, pipeline-стадии</li>
+          </ul>
+
+          <h5>Зачем</h5>
+          <p><strong>Compounding effect:</strong> добавили один новый источник — все будущие проекты в той же нише
+          получают факт бесплатно. <strong>One source of truth:</strong> отрегулированный концепт (например,
+          определение какого-то закона) единый для всех клиентов. <strong>Rejection feedback:</strong> отклонил
+          кривой draft в проекте A — больше не получишь его в проекте B. Работает только при единой state.db.</p>
+
+          <h5>Как используется</h5>
+          <p>В Phase 2 каждый content-subagent ОБЯЗАН получить <code>knowledge-base/wiki/</code> как input наряду
+          со structure + DESIGN.md. Иначе в контенте появляются <code>[VERIFY]</code>-флаги, которые на самом деле
+          закрываются через уже существующие wiki-статьи — это провал discipline.</p>
+
+          <div class="tip"><strong>LLM для генерации:</strong> локальный Ollama (бесплатно, не уходит в облако) или Groq API (тоже free tier). Чувствительные клиентские данные не палим.</div>
+        </div>
+        <details class="install">
+          <summary>Как подключить</summary>
+<pre><code>git clone https://github.com/kytmanov/obsidian-llm-wiki-local olw
+pip install -e olw
+
+# Создать vault:
+mkdir -p knowledge-base/{raw,wiki}
+cp olw/wiki.toml.example knowledge-base/wiki.toml
+# В wiki.toml настроить provider: ollama / groq
+
+# Положить .md файлы в raw/&lt;topic&gt;/
+# (PDF конвертируем через pdftotext или pandoc)
+olw run --vault &lt;workspace&gt;/knowledge-base</code></pre>
+        </details>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <div class="badge b-purple">DF</div>
+          <div>
+            <h3>DeerFlow</h3>
+            <div class="role">Autonomous research agent</div>
+          </div>
+        </div>
+        <div class="body">
+          <p>Open-source проект <strong>bytedance/deer-flow</strong> (Apache 2.0), запускается в Docker.
+          Архитектура «planner → sub-agents → tools»: главный агент-планировщик декомпозирует задачу,
+          делегирует под-агентам, которые ходят в web и пишут отчёт.</p>
+
+          <h5>Что умеет</h5>
+          <ul>
+            <li><strong>Web search</strong> — Firecrawl (по умолчанию), DuckDuckGo, Tavily, Exa, SearXNG (выбирается в config.yaml).</li>
+            <li><strong>Web fetch</strong> — Jina AI Reader (бесплатно для умеренного использования) или Firecrawl scrape.</li>
+            <li><strong>Sandbox</strong> — локальный bash или Docker AIO sandbox для безопасного выполнения кода.</li>
+            <li><strong>Multi-model:</strong> один шаблон конфига позволяет иметь дешёвую (Haiku/Ollama) и дорогую (Sonnet/Opus) линии.</li>
+            <li><strong>Memory + summarization</strong> — длинные сессии не теряют контекст.</li>
+            <li><strong>UI</strong> на <code>localhost:2026</code>, gateway API на <code>localhost:8001</code>, LangGraph на <code>localhost:2024</code>.</li>
+          </ul>
+
+          <h5>Зачем</h5>
+          <p>Stage A — глубокое исследование 30+ кластеров параллельно для дальнейшего наполнения knowledge-base.
+          Меньше hallucinations в финальном контенте, потому что каждый факт привязан к реальному источнику URL.
+          Делать это вручную в Claude Code чате — медленно и съедает контекст.</p>
+
+          <h5>Известные баги</h5>
+          <ul>
+            <li>Memory leak при batch-запусках → <code>DELETE /api/memory</code> перед каждым batch.</li>
+            <li>Sequential execution (нет нативного параллелизма в одной сессии) — обходится через несколько HTTP-сессий.</li>
+            <li>Curl timeout на длинных fetch → workspace recovery через retry.</li>
+          </ul>
+
+          <div class="tip"><strong>Экономия Firecrawl:</strong> в config.yaml поставить <code>max_results: 3</code> вместо 5 (минус ~40% кредитов на каждый search-запрос). При желании — кеширующая обёртка над web_search tool.</div>
+        </div>
+        <details class="install">
+          <summary>Как подключить</summary>
+<pre><code>git clone https://github.com/bytedance/deer-flow
+cd deer-flow
+cp config.example.yaml config.yaml
+cp .env.example .env
+
+# В .env: FIRECRAWL_API_KEY=...
+# В config.yaml: модели (Claude OAuth + локальный Ollama)
+# и max_results: 3 в блоке web_search
+
+make docker-start
+# UI: http://localhost:2026
+# API: http://localhost:8001</code></pre>
+        </details>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <div class="badge b-pink">WC</div>
+          <div>
+            <h3>AI Website Cloner</h3>
+            <div class="role">Дизайн-разведка</div>
+          </div>
+        </div>
+        <div class="body">
+          <p>Шаблон <strong>JCodesMore/ai-website-cloner-template</strong> + глобальный Claude Code скилл
+          <code>/clone-website</code>. Анализирует сайт-конкурент (3–5 URL), вытаскивает дизайн-токены и
+          компонентные паттерны.</p>
+
+          <h5>Pipeline шаблона</h5>
+          <ul>
+            <li><strong>Phase 1</strong> — собрать URL list (главная + 2–4 ключевые страницы).</li>
+            <li><strong>Phase 2</strong> — scrape HTML/CSS/screenshots.</li>
+            <li><strong>Phase 3</strong> — extract: typography (font-families, scales, weights, line-heights), color tokens, spacing rhythm, component patterns (hero, cards, nav, CTA), layout grids, animations.</li>
+            <li><strong>Phase 4</strong> — React build на основе harvest (НЕ запускаем — мы не клонируем целиком).</li>
+            <li><strong>Phase 5</strong> — deployment (НЕ запускаем).</li>
+          </ul>
+
+          <h5>Зачем</h5>
+          <p>На Шаге 2.5 пайплайна — собрать дизайн-инспирацию из 3+ конкурентов, сделать synthesis в DESIGN.md.
+          Без cloner Claude часто дефолтит к шаблонному «SEO look». Cloner даёт конкретные данные:
+          «вот так topcompetitor.com решил navigation, вот их colour discipline, вот их section rhythm» —
+          это скармливается дизайн-агенту как input.</p>
+
+          <h5>Правила использования</h5>
+          <ul>
+            <li><strong>Sequential, не параллельно.</strong> По 1 конкуренту 3–5 URL за прогон. Параллельный запуск истощает scraping budget и даёт worse synthesis.</li>
+            <li><strong>Brand assets не выносим</strong> — никаких логотипов, фирменных цветов конкурента в нашем DESIGN.md.</li>
+            <li><strong>Минимум 3 источника</strong> для synthesis. Меньше — будет копия одного конкурента.</li>
+          </ul>
+
+          <div class="tip"><strong>Глобальный скилл:</strong> <code>/clone-website &lt;url&gt;</code> запускает весь Phase 1–3 pipeline в один клик из Claude Code. Output синтезируется в проектный DESIGN.md.</div>
+        </div>
+        <details class="install">
+          <summary>Как подключить</summary>
+<pre><code>git clone https://github.com/JCodesMore/ai-website-cloner-template
+# Использовать только Phase 1–3 (анализ + harvest);
+# React-build (Phase 4–5) не запускаем.
+
+# Глобальный скилл: создаётся отдельно (см. документацию
+# к Claude Code skills) — называется /clone-website</code></pre>
+        </details>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <div class="badge b-orange">AD</div>
+          <div>
+            <h3>Awesome Design MD</h3>
+            <div class="role">Библиотека инспираций</div>
+          </div>
+        </div>
+        <div class="body">
+          <p>Курируемая библиотека из 59+ файлов <code>DESIGN.md</code>, описывающих фирменные системы
+          известных брендов. Каждый файл — детальная методичка ~400–700 строк: typography stack,
+          color discipline, section types, hero patterns, layout grids, component vocabulary.</p>
+
+          <h5>Что внутри</h5>
+          <ul>
+            <li><strong>Tech-бренды:</strong> Apple, Stripe, Linear, Vercel, GitHub, Spotify.</li>
+            <li><strong>Auto-бренды:</strong> BMW, Mercedes, Tesla, Ferrari, Porsche.</li>
+            <li><strong>Editorial:</strong> WIRED, Bloomberg, The Verge, NYT.</li>
+            <li><strong>Luxury / fashion:</strong> Hermès, Bottega Veneta.</li>
+            <li>+ десятки других в разных нишах (saas, fintech, healthcare).</li>
+          </ul>
+
+          <h5>Зачем</h5>
+          <p>Mandatory на Step 0 каждого проекта. Без awesome-design-md AI дефолтит к одному и тому же
+          «SEO landing» layout. С библиотекой — выбираешь 2–3 бренда, миксуешь принципы, получаешь
+          уникальный DESIGN.md.</p>
+
+          <h5>Как миксовать</h5>
+          <p>Типичный паттерн: typography от Brand 1 (например, editorial-серьёзность) + color discipline
+          от Brand 2 (минимализм + один сильный акцент) + section rhythm от Brand 3 (контрастные блоки).
+          В DESIGN.md проекта документируется секция <code>## Sources mixed</code> — какие источники взяты
+          и для чего, чтобы reviewer мог понять решения.</p>
+
+          <div class="tip"><strong>Anti-pattern:</strong> взять один источник целиком и переименовать. Минимум 3 источника + объяснение, что от каждого взяли.</div>
+        </div>
+        <details class="install">
+          <summary>Как подключить</summary>
+<pre><code># Клонировать в общий воркспейс:
+git clone &lt;awesome-design-md-repo&gt; awesome-design-md/
+
+# В DESIGN.md проекта документировать:
+## Sources mixed
+- &lt;Brand 1&gt;: typography + spacing
+- &lt;Brand 2&gt;: color discipline
+- &lt;Brand 3&gt;: section rhythm</code></pre>
+        </details>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <div class="badge b-slate">SM</div>
+          <div>
+            <h3>SEO Machine</h3>
+            <div class="role">Контент-пайплайн</div>
+          </div>
+        </div>
+        <div class="body">
+          <p>Open-source workspace <strong>TheCraigHewitt/seomachine</strong> — комплект Claude Code commands +
+          специализированных агентов + Python-аналитики для контентной работы.</p>
+
+          <h5>Slash-команды</h5>
+          <ul>
+            <li><code>/research [topic]</code> — keyword/competitor research → бриф в <code>research/</code>.</li>
+            <li><code>/write [topic]</code> — полная статья в <code>drafts/</code>, авто-триггерит optimization-агентов.</li>
+            <li><code>/cluster [topic]</code> — pillar + supporting articles + linking map.</li>
+            <li><code>/optimize [file]</code> — финальный SEO-pass.</li>
+            <li><code>/landing-write</code>, <code>/landing-audit</code>, <code>/landing-research</code>, <code>/landing-publish</code> — для landing-страниц.</li>
+            <li><code>/repurpose [file]</code> — адаптация статьи под LinkedIn / Medium / Reddit / Quora.</li>
+            <li><code>/research-ai-citations [topic]</code> — аудит, кого AI-tools цитируют по теме.</li>
+          </ul>
+
+          <h5>Специализированные агенты</h5>
+          <p>Content Analyzer, SEO Optimizer, Meta Creator, Internal Linker, Keyword Mapper, Editor,
+          Headline Generator, CRO Analyst, Performance Reviewer, Cluster Strategist. После
+          <code>/write</code> авто-запускаются 4 из них (SEO Optimizer, Meta Creator, Internal Linker,
+          Keyword Mapper).</p>
+
+          <h5>Python-pipeline</h5>
+          <p>В <code>data_sources/modules/</code> — search_intent_analyzer, keyword_analyzer (плотность,
+          stuffing detection), content_length_comparator (бенчмарк против top-10 SERP), readability_scorer
+          (Flesch + grade), seo_quality_rater (0–100 score). Opportunity scoring по 8 факторам:
+          Volume 25%, Position 20%, Intent 20%, Competition 15%, Cluster 10%, CTR 5%, Freshness 5%, Trend 5%.</p>
+
+          <h5>Интеграции</h5>
+          <p>GA4 (трафик), Google Search Console (rankings), DataForSEO (SERP/keywords),
+          WordPress REST API (публикация с Yoast SEO метаданными через custom MU-plugin).</p>
+
+          <div class="tip"><strong>Где использовать:</strong> для блог-публикаций в WordPress параллельно с custom universal-rules. Для статичных сайтов на Cloudflare Pages — selective: только slash-команды для research/write, публикация через свой build.</div>
+        </div>
+        <details class="install">
+          <summary>Как подключить</summary>
+<pre><code>git clone https://github.com/TheCraigHewitt/seomachine
+cd seomachine
+pip install -r data_sources/requirements.txt
+
+# В data_sources/config/.env:
+# GA4_CREDENTIALS=path/to/ga4-credentials.json
+# GSC_CLIENT_SECRET=...
+# DATAFORSEO_LOGIN=...
+# DATAFORSEO_PASSWORD=...
+# WORDPRESS_URL=...
+# WORDPRESS_USER=...
+# WORDPRESS_APP_PASSWORD=...</code></pre>
+        </details>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 2: EXTERNAL SERVICES -->
+<section style="background: var(--surface-2);">
+  <div class="wrap">
+    <h2>Внешние сервисы</h2>
+    <p class="intro">
+      Платные и бесплатные API, на которых стоит вся pipeline. Каждый проект использует свой
+      набор ключей — никогда не делить аккаунт между клиентами.
+    </p>
+
+    <div class="grid">
+
+      <article class="card">
+        <div class="card-head">
+          <div class="badge b-orange">CF</div>
+          <div>
+            <h3>Cloudflare</h3>
+            <div class="role">Хостинг + инфра</div>
+          </div>
+        </div>
+        <div class="body">
+          <p>Платформа, на которой стоит почти весь стек хостинга и серверной инфраструктуры. Free tier
+          покрывает потребности SEO-сайта на годы. На один сайт — один отдельный CF-аккаунт.</p>
+
+          <h5>Что используем</h5>
+          <ul>
+            <li><strong>Pages</strong> — статический хостинг (бесплатно, unlimited bandwidth) + автодеплой из GitHub.</li>
+            <li><strong>Functions</strong> — serverless для бэкенд-кода (формы, API endpoints) поверх Pages, без отдельного сервера.</li>
+            <li><strong>Turnstile</strong> — бесплатная замена reCAPTCHA, в большинстве случаев не показывает CAPTCHA пользователю (frictionless).</li>
+            <li><strong>KV</strong> — distributed key-value store для rate limiting (например, 3 запроса / 10 минут на IP).</li>
+            <li><strong>Email Routing</strong> — catch-all домена бесплатно: всё, что приходит на любой ящик домена, форвардится на основной.</li>
+            <li><strong>DNS</strong> — Full SSL, Always HTTPS, 301-редирект www→non-www через Page Rules или Workers.</li>
+            <li><strong>R2</strong> — S3-совместимое хранилище (опционально для больших медиа-файлов).</li>
+          </ul>
+
+          <h5>Зачем именно CF</h5>
+          <p>Бесплатный CDN с глобальным edge-network. Page Functions не требуют отдельного бэкенда.
+          Email Routing избавляет от необходимости платить за почтовый хостинг. Turnstile + KV
+          закрывают защиту форм без сторонних сервисов.</p>
+
+          <h5>Permission scopes API token</h5>
+          <p>Для полноценного setup нужен токен с шестью правами: Account → Cloudflare Pages → Edit;
+          Account → Zone → Edit; Zone → DNS → Edit; Zone → Email Routing Rules → Edit;
+          Account → Email Routing Addresses → Edit; Account → Workers KV Storage → Edit.
+          После bootstrap можно ротировать на минимальный Pages-only token для CI.</p>
+
+          <div class="tip"><strong>Гочa:</strong> custom domain в статусе <code>initializing</code> навсегда, если NS-записи на регистраторе не указывают на CF nameservers. Шаги: создать zone → прочитать assigned NS → поменять на регистраторе → ждать propagation.</div>
+        </div>
+        <details class="install">
+          <summary>Как подключить</summary>
+<pre><code># 1. Создать API Token (My Profile → API Tokens):
+#    Custom Token со scopes выше
+
+# 2. Wrangler CLI:
+npm i -g wrangler
+wrangler login   # интерактивная авторизация
+
+# 3. Деплой:
+npx wrangler pages deploy dist/ --project-name=&lt;site&gt;
+
+# 4. Custom domain — через CF Dashboard:
+#    Pages → Project → Custom domains → Add</code></pre>
+        </details>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <div class="badge b-slate">GH</div>
+          <div>
+            <h3>GitHub</h3>
+            <div class="role">Репозиторий + CI</div>
+          </div>
+        </div>
+        <div class="body">
+          <p>Source of truth для каждого сайта + CI/CD через GitHub Actions. На один сайт — один
+          приватный репозиторий. Никогда не смешивать клиентов в одном репо.</p>
+
+          <h5>Что использовать</h5>
+          <ul>
+            <li><strong>Private repo</strong> — обязательно приватный, исходники не должны быть публичными.</li>
+            <li><strong>Personal Access Token (Classic)</strong> с scopes <code>repo</code> + <code>workflow</code>. Format в git remote: <code>https://TOKEN@github.com/org/repo.git</code>.</li>
+            <li><strong>Actions</strong> — main use case: cron-публикация. Workflows в <code>.github/workflows/</code>.</li>
+          </ul>
+
+          <h5>Типовые workflows</h5>
+          <ul>
+            <li><code>deploy.yml</code> — на каждый push в main: build → tests → wrangler pages deploy.</li>
+            <li><code>publish-blog.yml</code> — cron (раз в 2 дня): запускает <code>scripts/publish-blog.js</code>, который читает schedule.json, снимает noindex с готовых статей, обновляет sitemap, коммитит изменения, триггерит redeploy.</li>
+            <li><code>refresh.yml</code> — еженедельный аудит: проверка ссылок, скриншоты, отчёт в issues.</li>
+            <li><code>seo-audit.yml</code> — ежемесячный full-site audit по T.E.E.A. чеклисту.</li>
+          </ul>
+
+          <h5>Гoчи на Windows</h5>
+          <ul>
+            <li><code>git config --global core.longpaths true</code> — иначе git add падает на длинных путях (MAX_PATH 260).</li>
+            <li><code>git config --global init.defaultBranch main</code> — иначе будет <code>master</code>, а GitHub ждёт <code>main</code>.</li>
+            <li><code>git config --global core.autocrlf true</code> — корректная работа с line endings.</li>
+          </ul>
+
+          <div class="tip"><strong>Безопасность:</strong> токен с <code>repo</code> scope даёт полный доступ ко всем репозиториям пользователя. Лучше создать service-account для CI с доступом только к нужному repo.</div>
+        </div>
+        <details class="install">
+          <summary>Как подключить</summary>
+<pre><code># Personal Access Token (Classic):
+# Settings → Developer settings → Tokens (classic) → Generate
+# Scopes: repo + workflow
+# Expiration: 1 year (или No expiration для долгосрочных)
+
+# Git remote:
+git remote add origin https://&lt;TOKEN&gt;@github.com/&lt;org&gt;/&lt;repo&gt;.git
+git push -u origin main
+
+# В Cloudflare Pages: подключить repo для авто-деплоя</code></pre>
+        </details>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <div class="badge b-blue">DS</div>
+          <div>
+            <h3>DataForSEO</h3>
+            <div class="role">Keyword research</div>
+          </div>
+        </div>
+        <div class="body">
+          <p>Единственный keyword research tool в стеке. Запрет на Ahrefs/SEMrush/Moz, если не указано
+          явно для конкретного проекта. Pay-per-call API, тысячи запросов на доллар.</p>
+
+          <h5>Используемые endpoints</h5>
+          <ul>
+            <li><strong>Labs API</strong> — keyword ideas, kw difficulty, search volume, related keywords, keyword intent.</li>
+            <li><strong>SERP API</strong> — live SERP top-10, People Also Ask, related searches, Featured Snippet, Knowledge Graph.</li>
+            <li><strong>On-Page API</strong> — техаудит сайта (broken links, duplicate content, missing meta, page speed).</li>
+            <li><strong>Backlinks API</strong> (опционально) — competitor backlink анализ.</li>
+            <li><strong>Domain Analytics</strong> — ranked keywords конкурента.</li>
+          </ul>
+
+          <h5>Зачем</h5>
+          <p>Phase 1 (стратегия) — собрать три базы: ключи + поисковые подсказки + вопросы (PAA). Затем
+          SERP-overlap кластеризация → CLUSTERS.md. Phase 2 step 1 (research) — для каждой страницы
+          смотреть live SERP top-10 + competitor scrape + PAA + gap report.</p>
+
+          <h5>Стратегия экономии</h5>
+          <p>Семантика для группы однотематических сайтов (например, 3 Swiss-сайта в одной нише) собирается
+          ОДИН РАЗ, кеш переиспользуется. Не запускать SERP API на одни и те же ключи для каждого
+          проекта заново.</p>
+
+          <div class="tip"><strong>Output формат:</strong> структурированный JSON. Легко парсится Python-скриптами в universal-rules (<code>seo_competitor_analysis.py</code>) для compatibility.</div>
+        </div>
+        <details class="install">
+          <summary>Как подключить</summary>
+<pre><code># Регистрация на dataforseo.com → API Access
+# В .env проекта:
+DATAFORSEO_LOGIN=...
+DATAFORSEO_PASSWORD=...
+DATAFORSEO_BASE64=...   # base64(login:password) для basic auth
+
+# Пример вызова:
+curl -X POST "https://api.dataforseo.com/v3/serp/google/organic/live/regular" \
+  -H "Authorization: Basic $DATAFORSEO_BASE64" \
+  -H "Content-Type: application/json" \
+  -d '[{"keyword":"...","location_code":2840,"language_code":"en"}]'</code></pre>
+        </details>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <div class="badge b-purple">FC</div>
+          <div>
+            <h3>Firecrawl</h3>
+            <div class="role">Web-search для DeerFlow</div>
+          </div>
+        </div>
+        <div class="body">
+          <p>Специализированный web-scraping API с Markdown-output, оптимизированный под LLM consumption.
+          Используется как web-search provider в DeerFlow. Free tier — 3000 кредитов в месяц.</p>
+
+          <h5>Endpoints и pricing</h5>
+          <ul>
+            <li><code>/search</code> — 1 кредит за результат (при <code>max_results: 5</code> один search = 5 кредитов).</li>
+            <li><code>/scrape</code> — 1 кредит за URL.</li>
+            <li><code>/crawl</code> — 1 кредит за страницу при глубоком обходе.</li>
+            <li><code>/map</code> — 1 кредит на полную карту сайта.</li>
+          </ul>
+
+          <h5>Зачем именно Firecrawl</h5>
+          <p>Качественная индексация технических и регуляторных страниц (gov.*, fedlex.*, regulator-сайты),
+          с которыми обычные search-API справляются плохо. Markdown-output из коробки — не нужно парсить HTML.</p>
+
+          <h5>Альтернативы</h5>
+          <ul>
+            <li><strong>Tavily</strong> — 1000 запросов/мес бесплатно, считает по запросам, не по результатам. Хорош для общих запросов.</li>
+            <li><strong>DuckDuckGo</strong> — полностью бесплатно, но шумно и без гарантий качества.</li>
+            <li><strong>SearXNG</strong> — self-hosted meta-search (Docker), unlimited, free, но требует maintenance.</li>
+            <li><strong>Exa</strong> — neural search, платный, лучше для семантических запросов.</li>
+          </ul>
+
+          <h5>Стратегии экономии</h5>
+          <ul>
+            <li><strong>max_results: 3</strong> вместо 5 в config.yaml DeerFlow → −40% кредитов на запрос.</li>
+            <li><strong>Кеширующая обёртка</strong> над web_search tool (sqlite по hash query) → −20–40% на batch'ах.</li>
+            <li><strong>Ограничение exploration в Stage A prompt</strong> («max 2 web_search per cluster») → дисциплина агента.</li>
+          </ul>
+
+          <div class="tip"><strong>Бюджетный таргет:</strong> ≤ 2500 кредитов/мес из 3000 free tier. С max_results=3 + дисциплинированный prompt одного сайта (~30 кластеров) хватает на ~50 кредитов.</div>
+        </div>
+        <details class="install">
+          <summary>Как подключить</summary>
+<pre><code># Регистрация на firecrawl.dev (бесплатный аккаунт)
+# Скопировать API key из Dashboard
+
+# В .env DeerFlow:
+FIRECRAWL_API_KEY=fc-...
+
+# В config.yaml DeerFlow раскомментировать
+# блок web_search для firecrawl + max_results: 3</code></pre>
+        </details>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <div class="badge b-green">RS</div>
+          <div>
+            <h3>Resend</h3>
+            <div class="role">Отправка форм</div>
+          </div>
+        </div>
+        <div class="body">
+          <p>Транзакционный email API современного поколения (replaceable: SendGrid, Mailgun, Postmark,
+          AWS SES). Предпочтён за простой API и developer-friendly DX. Один аккаунт на один сайт.</p>
+
+          <h5>Free tier</h5>
+          <ul>
+            <li>100 emails в день.</li>
+            <li>3000 emails в месяц.</li>
+            <li>1 верифицированный домен.</li>
+            <li>Без credit card на старте.</li>
+          </ul>
+
+          <h5>Что даёт</h5>
+          <ul>
+            <li><strong>Verify домена</strong> через DNS-записи (SPF, DKIM, DMARC) — все добавляются в Cloudflare DNS.</li>
+            <li><strong>Простой API</strong> — один POST с JSON {from, to, subject, html, reply_to}.</li>
+            <li><strong>Inbound parsing</strong> (опционально) — приём писем с reply на формы.</li>
+            <li><strong>Audit log</strong> — видно, что доставилось, что bounced.</li>
+            <li><strong>React Email</strong> templates — JSX-компоненты для писем.</li>
+          </ul>
+
+          <h5>Подключение через Cloudflare Function</h5>
+          <p>Handler формы (<code>functions/api/contact.ts</code>) на CF Pages: принимает POST,
+          валидирует Turnstile + honeypot + KV rate-limit, делает <code>fetch</code> на Resend API
+          с FROM=<code>info@домен-сайта</code>, TO=<code>info@your-domain.com</code>,
+          <code>reply_to</code>=email пользователя. Параллельно отправляет уведомление в Telegram.</p>
+
+          <div class="tip"><strong>RESEND_API_KEY храним в Environment Variables Cloudflare Pages</strong>, не в коде. Никогда не выливать в публичный JS bundle (нет VITE_/NEXT_PUBLIC_ префиксов).</div>
+        </div>
+        <details class="install">
+          <summary>Как подключить</summary>
+<pre><code># 1. Регистрация на resend.com
+# 2. Add Domain → ввести домен сайта
+# 3. Добавить DNS-записи (SPF/DKIM/DMARC) в Cloudflare
+# 4. Дождаться verify (~5 минут)
+# 5. Создать API key:
+RESEND_API_KEY=re_...
+
+# 6. В Cloudflare Pages → Settings → Environment Variables
+#    добавить RESEND_API_KEY (production + preview)</code></pre>
+        </details>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <div class="badge b-teal">TG</div>
+          <div>
+            <h3>Telegram Bot</h3>
+            <div class="role">Дублирующие нотификации</div>
+          </div>
+        </div>
+        <div class="body">
+          <p>Бот, который параллельно с Resend дублирует уведомление о форме в Telegram-чат.
+          Внутренний канал — никогда не упоминается на сайте, не публичный.</p>
+
+          <h5>Как создать</h5>
+          <ul>
+            <li>В Telegram написать <code>@BotFather</code> → <code>/newbot</code> → имя + username.</li>
+            <li>Получить <code>TG_BOT_TOKEN</code>.</li>
+            <li>Добавить бота в нужный чат / получить свой <code>chat_id</code> через <code>@userinfobot</code>.</li>
+          </ul>
+
+          <h5>Зачем</h5>
+          <ul>
+            <li><strong>Мгновенное уведомление на телефон,</strong> минуя email-задержку.</li>
+            <li><strong>Резервный канал</strong> — если Resend деградирует или письмо попадёт в спам, увидишь хотя бы в Telegram.</li>
+            <li><strong>Структурированный формат</strong> — можно слать любые поля формы как JSON-блок, удобно мониторить тип запросов.</li>
+          </ul>
+
+          <h5>Bot API</h5>
+          <p>HTTP GET/POST на <code>api.telegram.org/bot&lt;TOKEN&gt;/&lt;method&gt;</code>.
+          Основные методы: <code>sendMessage</code> (текст + Markdown), <code>sendPhoto</code>,
+          <code>sendDocument</code>. Бот может обслуживать несколько сайтов через разные
+          <code>chat_id</code>.</p>
+
+          <div class="tip"><strong>Не публичный канал:</strong> в HTML, footer'е, контактах — нигде не упоминаем. Это инструмент оператора, не клиентский.</div>
+        </div>
+        <details class="install">
+          <summary>Как подключить</summary>
+<pre><code># 1. Создать бота через @BotFather → token
+# 2. Получить chat_id (например через @userinfobot)
+
+TG_BOT_TOKEN=...
+TG_CHAT_ID=...
+
+# 3. Внутри Cloudflare Function рядом с Resend:
+await fetch(
+  `https://api.telegram.org/bot${env.TG_BOT_TOKEN}/sendMessage`,
+  {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      chat_id: env.TG_CHAT_ID,
+      text: `New form submission:\n${JSON.stringify(data, null, 2)}`,
+      parse_mode: 'Markdown'
+    })
+  }
+)</code></pre>
+        </details>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <div class="badge b-indigo">OL</div>
+          <div>
+            <h3>Ollama (локально)</h3>
+            <div class="role">Локальная LLM</div>
+          </div>
+        </div>
+        <div class="body">
+          <p>Open-source LLM runner для локального inference (<a href="https://ollama.com" target="_blank">ollama.com</a>).
+          Поддерживает Llama 3.x, Qwen 2.5, Gemma 2, Mistral, Phi 3 и десятки других моделей.
+          Запускается как локальный сервис на порту <code>11434</code>.</p>
+
+          <h5>Где используется в стеке</h5>
+          <ul>
+            <li><strong>olw</strong> — основной LLM для генерации wiki-статей из raw-источников. Бесплатно, не уходит в облако.</li>
+            <li><strong>DeerFlow</strong> — как «дешёвая линия» для простых под-задач (summarization, простые переформулировки), пока главный планировщик — Sonnet.</li>
+            <li><strong>Black-box research</strong> — внутренние клиентские документы анализируются локально, не утекают в OpenAI/Anthropic.</li>
+          </ul>
+
+          <h5>Рекомендуемые модели</h5>
+          <ul>
+            <li><strong>qwen2.5:14b</strong> — баланс качества и скорости. ~8 GB VRAM, ~30 tok/s на M1/M2 Mac или RTX 3060.</li>
+            <li><strong>qwen2.5:7b</strong> — для слабого железа. ~4 GB, ~50 tok/s.</li>
+            <li><strong>qwen2.5:32b</strong> — если есть мощная GPU (24 GB VRAM). Качество приближается к Sonnet 3.5.</li>
+            <li><strong>gemma2:27b</strong> — альтернатива Qwen.</li>
+          </ul>
+
+          <h5>API</h5>
+          <p>Two endpoints: OpenAI-compatible (<code>/v1/chat/completions</code>) для большинства интеграций
+          и native (<code>/api/chat</code>) — нужен для preserving thinking content у моделей с reasoning.
+          Из Docker (DeerFlow) идёт через <code>host.docker.internal:11434</code>.</p>
+
+          <div class="tip"><strong>Зачем локально, а не Groq/OpenRouter:</strong> чувствительные клиентские данные (briefs, internal documents) не должны уходить в облачные провайдеры. Plus: zero per-token cost.</div>
+        </div>
+        <details class="install">
+          <summary>Как подключить</summary>
+<pre><code># Скачать с ollama.com (Win/macOS/Linux)
+ollama pull qwen2.5:14b
+ollama serve   # стартует на порту 11434
+
+# Проверить:
+curl http://localhost:11434/api/tags
+
+# В DeerFlow config.yaml для Docker:
+# base_url: http://host.docker.internal:11434/v1
+
+# В olw wiki.toml:
+# [provider.ollama]
+# model = "qwen2.5:14b"
+# base_url = "http://localhost:11434"</code></pre>
+        </details>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 3: PIPELINE -->
+<section>
+  <div class="wrap">
+    <h2>Пайплайн за 5 фаз</h2>
+    <p class="intro">
+      Полный цикл от пустого репозитория до сайта, обслуживающего трафик. Phase 0 делается один раз;
+      Phase 2 повторяется на каждую страницу; Phase 4 запускается по cron.
+    </p>
+
+    <div class="flow-map">
+
+      <!-- TIER 1: Что подключаем на каждой фазе -->
+      <div class="flow-tier">
+        <div class="flow-cell tool-cell">
+          <h5>Что подключаем</h5>
+          <ul>
+            <li><strong>awesome-design-md</strong> (2–3 inspiration)</li>
+            <li><strong>ai-website-cloner</strong> (3+ конкурента)</li>
+            <li><strong>universal-rules</strong> (CLAUDE-MD, DESIGN-MD, FRAMEWORK-SELECTION)</li>
+            <li>CF / GitHub / Resend setup</li>
+          </ul>
+        </div>
+        <div class="flow-cell tool-cell">
+          <h5>Что подключаем</h5>
+          <ul>
+            <li><strong>DataForSEO</strong> Labs / SERP / PAA</li>
+            <li><strong>universal-rules</strong> (KEYWORD-CLUSTERING, COMPETITOR-ANALYSIS, INTERNAL-LINKING)</li>
+            <li>seomachine <code>/research</code> (опционально)</li>
+          </ul>
+        </div>
+        <div class="flow-cell tool-cell">
+          <h5>Что подключаем</h5>
+          <ul>
+            <li><strong>DeerFlow</strong> + Firecrawl (Stage A)</li>
+            <li><strong>knowledge-base + olw</strong> (Ollama)</li>
+            <li><strong>SEO Machine</strong> agents + sub-agents</li>
+            <li><strong>Superpowers</strong> dispatching-parallel-agents</li>
+            <li><strong>universal-rules</strong> (PAGE-CREATION-PIPELINE 4 gates)</li>
+          </ul>
+        </div>
+        <div class="flow-cell tool-cell">
+          <h5>Что подключаем</h5>
+          <ul>
+            <li><strong>universal-rules</strong> (PARTIALS, ADVANCED-STACKS, COMMON-PITFALLS, NEVER-DO)</li>
+            <li>Vite + React + Tailwind + framer-motion (опц.)</li>
+            <li>CF Turnstile + KV + Resend (формы)</li>
+          </ul>
+        </div>
+        <div class="flow-cell tool-cell">
+          <h5>Что подключаем</h5>
+          <ul>
+            <li><strong>wrangler CLI</strong> (CF Pages deploy)</li>
+            <li><strong>GitHub Actions</strong> (CI + cron)</li>
+            <li><strong>universal-rules</strong> (AUTOMATION, DEPLOYMENT, website-final-rules)</li>
+            <li><strong>SEO checklist</strong> (T.E.E.A. аудит)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="flow-arrows">
+        <span>▼</span><span>▼</span><span>▼</span><span>▼</span><span>▼</span>
+      </div>
+
+      <!-- TIER 2: Phases (existing structure preserved) -->
+      <div class="pipeline">
+
+      <div class="phase">
+        <div class="num">0</div>
+        <h4>Bootstrap</h4>
+        <div class="sub">Один раз на проект</div>
+        <ul>
+          <li>Бриф → CLAUDE.md (с @imports)</li>
+          <li>DESIGN.md (mix awesome-design + cloner)</li>
+          <li>master.md (лог, правила, NEVER)</li>
+          <li>Выбор стека (статика / фреймворк)</li>
+          <li>Setup CF, GitHub, Resend, Telegram</li>
+        </ul>
+      </div>
+
+      <div class="phase">
+        <div class="num">1</div>
+        <h4>Стратегия</h4>
+        <div class="sub">После семантики</div>
+        <ul>
+          <li>DataForSEO → keywords/SERP/PAA</li>
+          <li>SERP-overlap → CLUSTERS.md</li>
+          <li>COMPETITORS.md (top-10 анализ)</li>
+          <li>INTERLINKING.md (silo-карта)</li>
+          <li>AUTHORS-MAP.md, PERSONAS.md</li>
+        </ul>
+      </div>
+
+      <div class="phase">
+        <div class="num">2</div>
+        <h4>Per-page</h4>
+        <div class="sub">4 gates на страницу</div>
+        <ul>
+          <li>Research (DeerFlow → KB)</li>
+          <li>Brief (drafts/) — реальные цифры</li>
+          <li>Structure (схема + schema.org)</li>
+          <li>Page (контент через subagents)</li>
+          <li>Параллельно: A / B / C tracks</li>
+        </ul>
+      </div>
+
+      <div class="phase">
+        <div class="num">3</div>
+        <h4>Имплементация</h4>
+        <div class="sub">Static или фреймворк</div>
+        <ul>
+          <li>Static + partials (RULE-PARTIALS), или</li>
+          <li>Vite + React + Tailwind</li>
+          <li>Framer-motion для анимаций</li>
+          <li>Forms: honeypot + Turnstile + KV</li>
+          <li>JSON-LD @graph на каждой странице</li>
+        </ul>
+      </div>
+
+      <div class="phase">
+        <div class="num">4</div>
+        <h4>Деплой</h4>
+        <div class="sub">CI + post-launch</div>
+        <ul>
+          <li>build-partials → schema → sitemap</li>
+          <li>generate_redirects → audit</li>
+          <li>wrangler pages deploy</li>
+          <li>GitHub Actions: cron публикация</li>
+          <li>Post-launch: website-final-rules</li>
+        </ul>
+      </div>
+
+    </div>
+
+      <div class="flow-arrows">
+        <span>▼</span><span>▼</span><span>▼</span><span>▼</span><span>▼</span>
+      </div>
+
+      <!-- TIER 3: Что появляется на каждой фазе (artifacts) -->
+      <div class="flow-tier">
+        <div class="flow-cell out-cell">
+          <h5>Что появляется</h5>
+          <ul>
+            <li><code>CLAUDE.md</code> (с @imports)</li>
+            <li><code>DESIGN.md</code> (synthesis)</li>
+            <li><code>master.md</code> (лог + NEVER)</li>
+            <li><code>credentials.md</code> (gitignored)</li>
+            <li>CF + GitHub проекты</li>
+          </ul>
+        </div>
+        <div class="flow-cell out-cell">
+          <h5>Что появляется</h5>
+          <ul>
+            <li><code>CLUSTERS.md</code></li>
+            <li><code>COMPETITORS.md</code></li>
+            <li><code>INTERLINKING.md</code></li>
+            <li><code>AUTHORS-MAP.md</code></li>
+            <li><code>PERSONAS.md</code></li>
+            <li><code>URL-STRUCTURE.md</code></li>
+          </ul>
+        </div>
+        <div class="flow-cell out-cell">
+          <h5>Что появляется</h5>
+          <ul>
+            <li><code>research/deep/*.md</code> (Stage A)</li>
+            <li><code>knowledge-base/wiki/*.md</code></li>
+            <li><code>research/structures/*.md</code> (Stage B)</li>
+            <li><code>drafts/*.md</code> (Stage C)</li>
+            <li><code>IMAGE-BRIEFS.md</code></li>
+          </ul>
+        </div>
+        <div class="flow-cell out-cell">
+          <h5>Что появляется</h5>
+          <ul>
+            <li><code>output/*.html</code> (страницы)</li>
+            <li><code>functions/api/*.ts</code> (формы)</li>
+            <li>JSON-LD <code>@graph</code> на каждой странице</li>
+            <li><code>partials/</code> (header / footer / nav)</li>
+            <li>CSS + JS bundles</li>
+          </ul>
+        </div>
+        <div class="flow-cell out-cell">
+          <h5>Что появляется</h5>
+          <ul>
+            <li>Live URL на CF Pages</li>
+            <li><code>sitemap.xml</code> + <code>robots.txt</code></li>
+            <li><code>_redirects</code></li>
+            <li>GitHub Actions workflows</li>
+            <li>Scheduled posts по cron</li>
+            <li>Eженедельные SEO-аудиты</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- TIER 4: Частота повторения (temporal cadence) -->
+      <div class="flow-frequency">
+        <div class="freq-cell"><strong>Один раз</strong> на проект</div>
+        <div class="freq-cell"><strong>Один раз</strong> после семантики</div>
+        <div class="freq-cell loop"><strong>Цикл</strong> по каждой странице</div>
+        <div class="freq-cell"><strong>Один раз</strong> при выборе стека</div>
+        <div class="freq-cell loop"><strong>По cron</strong> постоянно</div>
+      </div>
+    </div>
+
+    <h3 style="margin-top: 2.4rem;">Параллелизация Phase 2 — детально</h3>
+    <p style="color: var(--text-muted); max-width: 800px;">
+      Phase 2 — самая трудоёмкая фаза: research + brief + structure + page для каждой из 30+ страниц.
+      Если делать это последовательно одной conversation — занимает дни и забивает контекст лида до compaction.
+      Решение: разбить на параллельные потоки sub-agent'ов с изолированными контекстами. Один sub-agent =
+      одна страница (или один URL / один автор / один кластер).
+    </p>
+
+    <h3 style="margin-top: 1.4rem;">Три основных Track в Phase 2</h3>
+    <div class="track-grid">
+      <div class="track t-a">
+        <span class="label">Track A · Research</span>
+        <h4>DeerFlow Stage A (sequential)</h4>
+        <p>Глубокое исследование 30+ кластеров через DeerFlow batch. Sequential, потому что DeerFlow
+        в одной сессии не параллелится (Bug 3) — обходим через несколько HTTP-сессий или просто ждём.</p>
+        <p><strong>Поток:</strong> один HTTP-запрос на кластер → web-search → fetch top URLs → отчёт в
+        <code>research/deep/&lt;slug&gt;.md</code> → перенос в <code>knowledge-base/raw/&lt;topic&gt;/</code> → olw компилирует wiki.</p>
+        <p><strong>Тайминг:</strong> ~30 кластеров × ~3 минуты на каждый = 1.5–2 часа в фоне.</p>
+      </div>
+      <div class="track t-b">
+        <span class="label">Track B · Structure</span>
+        <h4>Structure subagents (4–6 параллельно)</h4>
+        <p>Пока Track A собирает факты, можно параллельно генерировать структуры страниц — для них достаточно
+        бриф + DESIGN.md + CLUSTERS.md (Stage A не нужен).</p>
+        <p><strong>Поток:</strong> 4–6 sub-agent'ов через <code>dispatching-parallel-agents</code>, каждый
+        получает один кластер → пишет H-структуру + entity ontology + schema.org plan + 10–15 FAQ.</p>
+        <p><strong>Output:</strong> <code>research/structures/&lt;slug&gt;.md</code> на каждую страницу.</p>
+      </div>
+      <div class="track t-c">
+        <span class="label">Track C · Content</span>
+        <h4>Content subagents (2–3 параллельно)</h4>
+        <p>Финальный контент пишется ПОСЛЕ Track A + Track B готовы. Меньше параллелизма, потому что каждый
+        sub-agent читает много input'а (wiki + structure + DESIGN.md + brand voice).</p>
+        <p><strong>Поток:</strong> 2–3 sub-agent'а одновременно, каждый = одна полная страница с контентом,
+        FAQ, схема-разметкой, alt-текстами, byline.</p>
+        <p><strong>Дисциплина:</strong> sub-agent ОБЯЗАН читать <code>knowledge-base/wiki/</code> — иначе
+        в тексте появятся <code>[VERIFY]</code> флаги, которые на самом деле уже закрываются wiki.</p>
+      </div>
+    </div>
+
+    <h3 style="margin-top: 1.6rem;">Дополнительные Track (post-launch и refresh)</h3>
+    <div class="track-grid">
+      <div class="track t-x">
+        <span class="label">Track 1 · Audit</span>
+        <h4>Аудит (4–6 параллельно)</h4>
+        <p>После лонча или раз в месяц. Каждый sub-agent проверяет 10–15 страниц по
+        <code>SEO-CHECKLIST</code> (11 критических блокеров) и выдаёт diff-список правок. Параллельно
+        потому что каждая проверка — read-only.</p>
+      </div>
+      <div class="track t-x">
+        <span class="label">Track 2 · Refresh</span>
+        <h4>Обновление (2–3 параллельно)</h4>
+        <p>Раз в квартал или при изменении регуляторики — обновление цифр, дат, ссылок на источники.
+        Sub-agent читает свежий wiki + старую страницу → diff → patch.</p>
+      </div>
+      <div class="track t-x">
+        <span class="label">Track 3 · Translation</span>
+        <h4>Перевод (2–3 параллельно)</h4>
+        <p>Если проект мультилингвальный — перевод готовых страниц на другие языки. Один sub-agent =
+        один <code>{lang}/</code> подкаталог. hreflang добавляется в Phase 4.</p>
+      </div>
+      <div class="track t-x">
+        <span class="label">Track 4 · Author bios</span>
+        <h4>Автор-страницы (4–6 параллельно)</h4>
+        <p>На каждого персонажа из <code>PERSONAS.md</code> — отдельная author-страница с био, photo,
+        списком статей. Parallel safe потому что нет cross-dependencies.</p>
+      </div>
+    </div>
+
+    <div class="callout" style="margin-top: 1.8rem;">
+      <strong>Технические гарантии:</strong> каждый sub-agent работает в отдельном контексте — нет shared
+      state, нет race conditions, нет конфликтов на файлах (если sub-agent пишет один файл, как и
+      запланировано). Главный sub-agent (lead) собирает результаты после завершения всех parallel-задач.
+      Подробнее — в Superpowers скилле <code>dispatching-parallel-agents</code> и в правиле
+      <code>RULE-PAGE-CREATION-PIPELINE</code>.
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 4: HOW IT FITS TOGETHER -->
+<section style="background: var(--surface-2);">
+  <div class="wrap">
+    <h2>Как компоненты связаны</h2>
+    <p class="intro">
+      Конкретные точки интеграции, чтобы было понятно почему стек работает как единое целое, а не
+      набор разрозненных тулов.
+    </p>
+
+    <div class="two-col">
+
+      <div class="panel">
+        <h3>Поток данных</h3>
+        <ul>
+          <li><strong>DataForSEO</strong> → ключи и SERP → Universal Rules (kw clustering rule) →
+          <code>CLUSTERS.md</code> в проекте</li>
+          <li><strong>DeerFlow</strong> (web-search через <strong>Firecrawl</strong>) →
+          отчёты в <code>knowledge-base/raw/&lt;topic&gt;/</code></li>
+          <li><strong>olw</strong> (LLM = <strong>Ollama</strong> локально) → читает raw → генерирует
+          <code>knowledge-base/wiki/&lt;Concept&gt;.md</code></li>
+          <li><strong>SEO Machine</strong> + sub-agents → читают wiki + DESIGN.md → пишут страницы</li>
+          <li><strong>Cloudflare Pages</strong> + <strong>GitHub Actions</strong> → деплой и cron-задачи</li>
+          <li><strong>Resend + Telegram</strong> ← Cloudflare Functions ← пользовательские формы</li>
+        </ul>
+      </div>
+
+      <div class="panel">
+        <h3>Кто чем управляет</h3>
+        <ul>
+          <li><strong>Universal Rules</strong> диктуют <em>как</em> делать (методология)</li>
+          <li><strong>Superpowers</strong> диктуют <em>как думать</em> (планы, debugging, верификация)</li>
+          <li><strong>Knowledge Base</strong> хранит <em>что правда</em> (факты, регуляторика)</li>
+          <li><strong>DeerFlow</strong> добывает новые факты (research)</li>
+          <li><strong>Cloner</strong> + <strong>awesome-design-md</strong> диктуют <em>как выглядит</em></li>
+          <li><strong>SEO Machine</strong> делает <em>контентное письмо</em> и оптимизацию</li>
+          <li><strong>Cloudflare</strong> + <strong>GitHub</strong> делают <em>доставку</em></li>
+          <li><strong>DataForSEO</strong> поставляет <em>стратегические данные</em> (рынок, конкуренты)</li>
+        </ul>
+      </div>
+
+      <div class="panel">
+        <h3>Что shared, что per-project</h3>
+        <ul>
+          <li><strong>Shared</strong> (один экземпляр на студию): universal-rules, knowledge-base,
+          DeerFlow, ai-website-cloner, awesome-design-md, Ollama, Superpowers</li>
+          <li><strong>Per-project</strong> (свой экземпляр на каждый сайт): Cloudflare аккаунт, GitHub репо,
+          Resend аккаунт, Telegram bot/chat, домен, CLAUDE.md, DESIGN.md, master.md</li>
+          <li><strong>Глобальный shared с лимитами</strong>: DataForSEO (один аккаунт студии, расход по api credits),
+          Firecrawl (3000 credits/мес общий пул на все проекты)</li>
+        </ul>
+      </div>
+
+      <div class="panel">
+        <h3>Принципы безопасности</h3>
+        <ul>
+          <li>Все секреты — в <code>credentials.md</code> рядом с проектом, файл в <code>.gitignore</code>,
+          никогда не выливаем в git</li>
+          <li>Один сайт = один GitHub-репо + один Cloudflare аккаунт + один Resend аккаунт</li>
+          <li>Никакого смешивания клиентов в одном аккаунте сервиса</li>
+          <li>Чувствительные клиентские данные — через локальный Ollama, не в облако</li>
+          <li>API-ключи в Cloudflare Pages не в коде, а в <em>Environment Variables</em></li>
+          <li>Telegram-бот не упоминается на сайте — внутренний канал оператора</li>
+          <li>На Windows: <code>git config --global core.longpaths true</code> + не коммитить browser «Save as» архивы</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 5: QUICK START -->
+<section>
+  <div class="wrap">
+    <h2>Быстрый старт нового сайта</h2>
+    <p class="intro">
+      Минимальная последовательность, если стек уже стоит на машине. Полная установка стека
+      описывается отдельно в Phase 0 каждого проекта.
+    </p>
+
+    <ol class="qsteps">
+
+      <li>
+        <h4>Создать папку проекта рядом с воркспейсом</h4>
+        <p>В общей директории-воркспейсе создать папку под доменом сайта
+        (<code>&lt;workspace&gt;/your-domain.com/</code>). Папка содержит <strong>только</strong> то, что специфично
+        для этого клиента: CLAUDE.md, DESIGN.md, master.md, research/, drafts/, output/, scripts/.
+        Universal-rules, knowledge-base, DeerFlow и другие shared-инструменты <strong>НЕ копируются внутрь</strong> —
+        они тянутся по абсолютному пути из воркспейса.</p>
+        <span class="meta-line"><span class="out-tag">Output:</span> пустая папка проекта · <span class="pit-tag">Гoчa:</span> не размещать клиентские проекты внутри universal-rules / knowledge-base.</span>
+      </li>
+
+      <li>
+        <h4>Создать CLAUDE.md с @import-блоком</h4>
+        <p>Минимальный <code>CLAUDE.md</code> состоит из трёх секций: (1) <code>@import</code> блок на 5 канонических
+        файлов universal-rules по абсолютному пути; (2) project-specific блок (Domain, Stack, Brand voice,
+        Compact instructions); (3) project NEVER list (5–10 hard constraints для этого клиента). Размер —
+        не больше 2500 токенов project-specific контента. Всё остальное — через @import или внешние файлы.</p>
+        <span class="meta-line"><span class="out-tag">Output:</span> <code>CLAUDE.md</code> ~50–80 строк · <span class="pit-tag">Гoчa:</span> не дублировать содержимое правил внутрь CLAUDE.md — только ссылки.</span>
+      </li>
+
+      <li>
+        <h4>Бриф от заказчика → master.md</h4>
+        <p>Создать <code>master.md</code> с секциями: §Client Brief (что клиент сказал дословно),
+        §Domain Facts (страна, юридическая ниша, главный продукт/услуга), §Competitors (3–5 главных конкурентов
+        в SERP), §Deployment (CF account, GitHub repo URL, Resend account, Telegram chat_id), §Log
+        (хронология решений), §NEVER (project-specific запреты). master.md живёт всю жизнь проекта и
+        пополняется логом каждый раз, когда принимается важное решение.</p>
+        <span class="meta-line"><span class="out-tag">Output:</span> <code>master.md</code> с 6 секциями · <span class="pit-tag">Гoчa:</span> бриф клиента вставляется дословно, без интерпретации — интерпретации идут в Log.</span>
+      </li>
+
+      <li>
+        <h4>Выбрать дизайн-источники + design reconnaissance</h4>
+        <p>Открыть <code>seomachine/awesome-design-md/</code>, выбрать 2–3 файла, чьи принципы подходят брифу
+        (например: typography от editorial-бренда + color discipline от tech-бренда + section rhythm от luxury).
+        Параллельно — запустить <code>/clone-website</code> по 1–2 топовым конкурентам из SERP (Phase 1–3 only,
+        без React-build). Получить harvest-отчёты с дизайн-токенами конкурентов. Сделать synthesis всех 3+ источников
+        в проектный <code>DESIGN.md</code>.</p>
+        <span class="meta-line"><span class="out-tag">Output:</span> <code>DESIGN.md</code> с явной секцией <code>## Sources mixed</code> · <span class="pit-tag">Гoчa:</span> минимум 3 источника, иначе будет копия одного бренда.</span>
+      </li>
+
+      <li>
+        <h4>Phase 1 — стратегические артефакты</h4>
+        <p>В этой фазе материализуется вся стратегия из DataForSEO. Pipeline:
+        DataForSEO Labs → keywords + difficulty → SERP API → top-10 + PAA + related → SERP-overlap clustering →
+        <code>CLUSTERS.md</code> (карта «кластер → страница»). Затем COMPETITORS.md (3–5 главных, что они
+        делают лучше нас, gap-карта), INTERLINKING.md (silo-структура: pillar → supporting → leaf),
+        AUTHORS-MAP.md (кто пишет какой топик), PERSONAS.md (3+ персонажа компании с био).
+        URL-STRUCTURE.md фиксирует все URL до начала имплементации.</p>
+        <span class="meta-line"><span class="out-tag">Output:</span> 6 артефактов в корне проекта · <span class="pit-tag">Гoчa:</span> не пропускать INTERLINKING — без неё страницы выйдут orphan.</span>
+      </li>
+
+      <li>
+        <h4>Запустить Stage A research в DeerFlow</h4>
+        <p>Открыть DeerFlow UI на <code>localhost:2026</code> или дёрнуть batch-скрипт <code>scripts/deep-research/stage-a-batch.sh</code>
+        (если есть в проекте). Каждый кластер из CLUSTERS.md → один research-запрос к DeerFlow → отчёт в
+        <code>research/deep/&lt;slug&gt;.md</code>. Sequential (один за другим) — DeerFlow в одной сессии не
+        параллелится. На 30 кластеров уходит ~1.5–2 часа в фоне. После завершения — перенести *.md в
+        <code>knowledge-base/raw/&lt;topic&gt;/</code> для дальнейшей обработки.</p>
+        <span class="meta-line"><span class="out-tag">Output:</span> 30+ research-отчётов в KB raw · <span class="pit-tag">Гoчa:</span> перед каждым batch — <code>DELETE /api/memory</code> (memory leak Bug 1).</span>
+      </li>
+
+      <li>
+        <h4>olw компилирует wiki из raw</h4>
+        <p>Запустить <code>olw run --vault &lt;workspace&gt;/knowledge-base</code>. olw читает все новые
+        <code>raw/&lt;topic&gt;/*.md</code>, извлекает доменные концепты (регуляторы, юр.формы, налоговые нормы),
+        делает cross-linking через <code>[[wikilinks]]</code> и пишет статьи в <code>wiki/&lt;Concept&gt;.md</code>.
+        Drafts на review лежат в <code>wiki/.drafts/</code> — approve или reject через CLI. После approve
+        wiki готов как research-контекст для content-subagents следующего шага.</p>
+        <span class="meta-line"><span class="out-tag">Output:</span> 20–60 wiki-статей · <span class="pit-tag">Гoчa:</span> .drafts на review нельзя пропускать — иначе rejection feedback loop не работает.</span>
+      </li>
+
+      <li>
+        <h4>Phase 2 параллельно — Track A/B/C</h4>
+        <p>Запустить параллелизованный pipeline через <code>dispatching-parallel-agents</code>. Track B
+        (4–6 sub-agent'ов) пишет structure-планы по каждому кластеру (читает CLUSTERS + DESIGN). Параллельно
+        Track A (DeerFlow Stage A, sequential) добивает остатки research, если что-то не покрыто wiki.
+        После Track B готовы — Track C (2–3 sub-agent'а) пишет финальный контент: каждый sub-agent читает
+        wiki + structure + DESIGN.md + brand-voice как input, выдаёт полную HTML-страницу с FAQ и schema.</p>
+        <span class="meta-line"><span class="out-tag">Output:</span> 30+ HTML-страниц в drafts/ · <span class="pit-tag">Гoчa:</span> sub-agent ОБЯЗАН читать KB — иначе [VERIFY] флаги в тексте.</span>
+      </li>
+
+      <li>
+        <h4>Phase 3 — имплементация в выбранном стеке</h4>
+        <p>Если стек — статика: использовать <code>RULE-PARTIALS</code> (build-partials.js + marker pairs)
+        для shared блоков (header / footer / nav / svg-sprite). Если фреймворк (Vite + React + Tailwind +
+        framer-motion) — следовать <code>RULE-ADVANCED-STACKS</code> (компоненты, анимации, SPA SEO через
+        useEffect-инжекцию meta). Каждая страница проходит SEO-CHECKLIST (11 критических блокеров) перед
+        push'ом. JSON-LD <code>@graph</code> на каждой странице обязательно. Формы — <code>functions/api/contact.ts</code>
+        с тремя слоями защиты (honeypot + Turnstile + KV rate-limit).</p>
+        <span class="meta-line"><span class="out-tag">Output:</span> <code>output/*.html</code> + <code>functions/api/*</code> · <span class="pit-tag">Гoчa:</span> следить за <code>RULE-COMMON-PITFALLS §10</code> для React-стеков (Container, Tailwind tokens, opacity calibration).</span>
+      </li>
+
+      <li>
+        <h4>Phase 4 — деплой и автоматизация</h4>
+        <p>Pipeline сборки: <code>build-partials.js → add_schema.js → generate_sitemap.js → generate_redirects.js
+        → seo-checklist-audit.js → npx wrangler pages deploy</code>. Wrangler запускается ИЗ КОРНЯ ПРОЕКТА
+        (не из <code>site/</code>) — иначе CF не подхватит <code>functions/</code>. GitHub Actions workflow
+        (<code>.github/workflows/deploy.yml</code>) делает то же самое автоматически на каждый push в main.
+        Для отложенной публикации блога — <code>publish-blog.yml</code> на cron (раз в 2 дня) читает
+        <code>scripts/blog-schedule.json</code> и снимает noindex с готовых статей в 4-х местах одновременно
+        (RULE-COMMON-PITFALLS §1).</p>
+        <span class="meta-line"><span class="out-tag">Output:</span> live URL + cron-задачи · <span class="pit-tag">Гoчa:</span> wrangler pages deploy ИЗ КОРНЯ, не из подпапки.</span>
+      </li>
+
+      <li>
+        <h4>Post-launch — website-final-rules</h4>
+        <p>После того как сайт встал на домене — пройти полный <code>website-final-rules.md</code> чеклист:
+        формы (Resend → email + Telegram параллельно, три слоя защиты, redirect на /thanks/), персонажи
+        (имена из LinkedIn + сгенерированные фото, без Dr/PhD/bar association), SEO (FAQ 10–15 на странице,
+        canonical, OG, alt, schema.org per page-type), AI-боты в robots.txt не заблокированы (GPTBot,
+        ClaudeBot, PerplexityBot), автоматизация публикации (cron + проверка ссылок + обновление sitemap),
+        scheduled posts. Финал: запустить полный T.E.E.A. аудит через <code>seo_audit_checklist_drmax_2026.md</code>.</p>
+        <span class="meta-line"><span class="out-tag">Output:</span> production-ready сайт · <span class="pit-tag">Гoчa:</span> AI-боты часто случайно блокируются дефолтным robots.txt — проверять в первую очередь.</span>
+      </li>
+
+    </ol>
+
+    <div class="callout" style="margin-top: 24px;">
+      <strong>Типичный срок:</strong> от пустого репозитория до задеплоенного сайта на 30+ страниц —
+      около 2–3 рабочих дней при работающей pipeline. Большая часть времени уходит на Stage A
+      research (sequential, ~2 часа фоном) и финальный T.E.E.A. аудит. Phase 0 + 1 — около 4 часов работы
+      оператора. Phase 2 параллельно — около 1 рабочего дня (комбинация фонового DeerFlow + active
+      review структур и контента). Phase 3 — около 1 дня в зависимости от сложности стека.
+      Phase 4 — несколько часов (включая первый деплой + DNS propagation).
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    Onboarding · Stack overview ·
+    <a href="./index.html">все материалы онбординга</a>
+  </div>
+</footer>
+
+</body>
+</html>

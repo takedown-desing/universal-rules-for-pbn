@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>04. Gate 0 → Gate 4 · Onboarding</title>
+  <link rel="stylesheet" href="onboarding.css">
+</head>
+<body>
+
+<header class="top">
+  <button class="burger" aria-label="Menu" onclick="document.querySelector('.sidebar').classList.toggle('open')">☰</button>
+  <a class="logo" href="index.html">Onboarding<span class="dot">.</span></a>
+  <span class="meta">04 · Gate 0 → Gate 4</span>
+</header>
+
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="sec-label">Базовое</div>
+    <ol>
+      <li><a href="00-overview.html"><span class="num">00</span>Обзор студии</a></li>
+      <li><a href="01-machine-setup.html"><span class="num">01</span>Подготовка компьютера</a></li>
+      <li><a href="02-folder-structure.html"><span class="num">02</span>Карта папок</a></li>
+      <li><a href="03-tools.html"><span class="num">03</span>Инструменты + git</a></li>
+    </ol>
+    <div class="sec-label">Конвейер</div>
+    <ol>
+      <li><a class="current" href="04-pipeline-overview.html"><span class="num">04</span>Gate 0 → Gate 4</a></li>
+      <li><a href="05-new-site-walkthrough.html"><span class="num">05</span>Запуск нового сайта</a></li>
+      <li><a href="06-page-creation-deepdive.html"><span class="num">06</span>Создание страницы</a></li>
+      <li><a href="07-design-workflow.html"><span class="num">07</span>Дизайн-workflow</a></li>
+    </ol>
+    <div class="sec-label">Инфраструктура</div>
+    <ol>
+      <li><a href="08-knowledge-base.html"><span class="num">08</span>База знаний (olw)</a></li>
+      <li><a href="09-deployment.html"><span class="num">09</span>Деплой</a></li>
+      <li><a href="10-troubleshooting.html"><span class="num">10</span>Troubleshooting</a></li>
+    </ol>
+    <div class="sec-label">Справочники</div>
+    <ol>
+      <li><a href="11-glossary.html"><span class="num">11</span>Словарь терминов</a></li>
+      <li><a href="12-daily-checklist.html"><span class="num">12</span>Ежедневный чеклист</a></li>
+      <li><a href="13-rules-index.html"><span class="num">13</span>Индекс правил</a></li>
+    </ol>
+    <div class="sec-label">Форматы</div>
+    <ol>
+      <li><a href="index.html"><span class="num">H</span>Hub</a></li>
+      <li><a href="onboarding-full.html"><span class="num">F</span>Full single-file</a></li>
+    </ol>
+  </aside>
+
+  <main>
+
+    <nav class="breadcrumbs">
+      <a href="index.html">Onboarding</a> <span class="sep">/</span> 04. Gate 0 → Gate 4
+    </nav>
+
+    <article>
+
+      <h1>04. Конвейер: Gate 0 → Gate 4</h1>
+
+      <p>Это <strong>главная ментальная модель</strong> нашей работы. Всё, что мы делаем — одна страница или 60 страниц — проходит через этот конвейер. Нарушать порядок нельзя.</p>
+      <p>Полное каноническое описание — <code>RULE-PAGE-CREATION-PIPELINE.md</code>. Здесь даю упрощённую карту.</p>
+
+      <h2>Общая картина</h2>
+
+      <div class="mermaid">
+flowchart TB
+  classDef g fill:#6ea8ff22,stroke:#6ea8ff,color:#e6e8ee
+  classDef opt fill:#facc1522,stroke:#facc15,color:#e6e8ee
+  classDef final fill:#4ade8022,stroke:#4ade80,color:#e6e8ee
+
+  G0[Gate 0 · Keyword Clustering<br/>SERP-overlap → CLUSTERS.md<br/>1 кластер = 1 URL]:::g
+  G1[Gate 1 · Research<br/>первоисточники, DeerFlow, olw]:::g
+  G2[Gate 2 · Brief<br/>drafts/briefs/slug.md<br/>единственный источник фактов]:::g
+  G25[Gate 2.5 · Design Reconnaissance<br/>опционально]:::opt
+  G3[Gate 3 · Структура<br/>H1/H2/H3, FAQ, schema, links]:::g
+  G4[Gate 4 · Вёрстка + контент<br/>HTML + JSON-LD + inline citations]:::g
+  DEP[Deploy pipeline]:::final
+
+  G0 --> G1 --> G2
+  G2 --> G3
+  G2 --> G25 --> G3
+  G3 --> G4 --> DEP
+      </div>
+
+      <p>Переход между gate — только при наличии <strong>артефакта</strong> предыдущего gate. Нет брифа — нельзя делать структуру. Нет структуры — нельзя писать HTML.</p>
+
+      <h2>Каждый gate коротко</h2>
+
+      <h3>Gate 0 — Кластеризация</h3>
+      <p><strong>Вопрос:</strong> какие поисковые запросы целевой аудитории мы будем покрывать, и какой URL получит каждый кластер?</p>
+      <p><strong>Входы:</strong></p>
+      <ul>
+        <li>Raw keyword research (из DataForSEO, Ahrefs, ручной сбор из SERP по "якорям")</li>
+        <li>Брендовое позиционирование клиента (из <code>master.md</code>)</li>
+      </ul>
+      <p><strong>Процесс:</strong></p>
+      <ul>
+        <li>Собрать 300–600 ключевых фраз вокруг темы проекта</li>
+        <li>Для каждой получить SERP top-10</li>
+        <li>Кластеризовать по <strong>SERP-overlap</strong> (если у двух запросов ≥5 общих URL в топ-10 — они один кластер)</li>
+        <li>Для каждого кластера определить: primary kw, intent (info/nav/commercial/transactional), page_type (pillar/supporting/guide/location), URL slug</li>
+      </ul>
+      <p><strong>Выход:</strong> <code>research/clusters/CLUSTERS.md</code> — таблица [cluster_id, primary kw, intent, page_type, url_slug, status].</p>
+      <p><strong>Gate 0 закрыт, когда:</strong> у каждой будущей страницы есть строка в CLUSTERS.md с уникальным slug.</p>
+      <p>Полностью — <code>RULE-KEYWORD-CLUSTERING.md</code>.</p>
+
+      <h3>Gate 1 — Research</h3>
+      <p><strong>Вопрос:</strong> какие факты (цифры, даты, статьи закона, суммы, сроки) мы будем использовать на странице?</p>
+      <p><strong>Источники (приоритет):</strong></p>
+      <ol>
+        <li><strong>Первоисточники:</strong> регулятор (BaFin, FMA, FINMA, MAS, SEC и т.д.), законодательные порталы, gov-сайты, налоговые службы.</li>
+        <li><strong>Shared wiki</strong> (<code>knowledge-base/wiki/</code>) — если концепт уже разобран предыдущим проектом.</li>
+        <li><strong>DeerFlow</strong> — для быстрого первичного прохода по новой теме или домену (потом всё равно верифицировать через первоисточник).</li>
+        <li><strong>НЕ используем</strong> блоги конкурентов как источник правды, только как cross-reference.</li>
+      </ol>
+      <p><strong>Инструменты:</strong> <code>WebFetch</code>, DeerFlow (<code>http://localhost:2026/api/chat</code>), <code>olw query "..."</code>, DataForSEO.</p>
+      <p><strong>Для массовых проектов (10+ страниц):</strong> батч-пайплайн в <code>universal-rules\scripts\deep-research\</code> — один subagent на каждую страницу последовательно, выход — <code>research/deep/{slug}.md</code>.</p>
+      <p><strong>Gate 1 закрыт, когда:</strong> для каждой страницы собран список первоисточников с URL и датой доступа, выписаны конкретные статьи/параграфы.</p>
+
+      <h3>Gate 2 — Brief</h3>
+      <p><strong>Вопрос:</strong> все факты из Gate 1 зафиксированы в одном файле, чтобы при написании HTML мы не "вспоминали по памяти"?</p>
+      <p><strong>Файл:</strong> <code>drafts/briefs/{slug}.md</code></p>
+      <p><strong>Обязательные секции брифа:</strong></p>
+<pre><code># Brief — {slug}
+## Regulator
+## Statute / Regulation (имя, дата, URL, статьи)
+## Licence / Service class (тип, мин-капитал, substance)
+## Timeline (pre-app, review, post-licensing)
+## Tax (ставка, концессии)
+## Compliance (AML/CFT, Travel Rule, STR, MLRO)
+## Key events / timeline
+## Recent market data (число лицензиатов, notable approvals)
+## Sources (URLs с датой access)
+## Known unknowns (что не получилось найти)</code></pre>
+      <div class="card warn"><strong>Золотое правило:</strong> при написании HTML на Gate 4 <strong>все</strong> цифры/даты/статьи берутся исключительно из брифа. Не из памяти, не из universal knowledge, не из другого брифа без cross-ref.</div>
+      <p><strong>Gate 2 закрыт, когда:</strong> бриф существует, все секции заполнены, <code>## Sources</code> ссылается только на whitelist-регуляторов, все <code>Known unknowns</code> помечены.</p>
+
+      <h3>Gate 2.5 — Design reconnaissance (опционально)</h3>
+      <p><strong>Когда запускать:</strong> в <code>master.md §Competitors</code> есть ≥2 URL с тегом <code>[design-reference]</code>.<br>
+      <strong>Когда пропускать:</strong> конкуренты не даны клиентом — DESIGN.md строится от <code>awesome-design-md\</code> inspiration.</p>
+      <p><strong>Процесс:</strong></p>
+      <ol>
+        <li>Прочитать <code>master.md §Competitors</code>, отфильтровать <code>[design-reference]</code>, сгруппировать по hostname.</li>
+        <li>На каждого конкурента — 3–5 URL (home + service + listing + contact + long-form).</li>
+        <li>Последовательно (<strong>не параллельно</strong>) по одному конкуренту:
+          <ul>
+            <li>Scratch-папка в <code>seomachine\projects\{client}-design-harvest-{competitor}\</code>.</li>
+            <li><code>npm install</code>, <code>/clone-website &lt;urls&gt;</code> с инструкцией "Phase 1–3 only".</li>
+            <li>QA extraction, harvest в <code>{client-project}/drafts/design-harvest/competitorX/</code>.</li>
+            <li>Удалить scratch.</li>
+          </ul>
+        </li>
+        <li>Synthesis: один subagent merge'ит все harvested profiles + 2–3 inspiration из <code>awesome-design-md\</code> → единый <code>{client-project}/DESIGN.md</code>.</li>
+      </ol>
+      <p><strong>Gate 2.5 закрыт, когда:</strong> <code>DESIGN.md</code> существует, tokens в <code>oklch</code>, минимум 3 источника синтеза указаны.</p>
+
+      <h3>Gate 3 — Структура</h3>
+      <p><strong>Вопрос:</strong> как будет устроена страница — H2/H3, FAQ, картинки, meta, schema — <strong>до написания единого предложения</strong>?</p>
+      <p><strong>Входы:</strong> бриф (Gate 2) + <code>DESIGN.md</code> (Gate 2.5) + <code>TAXONOMY.md</code> + <code>INTERLINKING.md</code> + SERP top-10 + PAA + <code>PERSONAS.md</code>.</p>
+
+      <p><strong>Обязательные элементы структуры (13 штук):</strong></p>
+      <ol>
+        <li>Search intent coverage (info/nav/commercial/transactional + подинтенты)</li>
+        <li>H2-карта (минимум 8 для коммерческой, 10+ для YMYL, последняя = FAQ)</li>
+        <li>FAQ 10–15 пар Q/A, ответы 40–60 слов, все дублируются в <code>FAQPage.mainEntity</code></li>
+        <li>Schema-карта (Article/Service/Product + WebPage + BreadcrumbList + FAQPage + Person)</li>
+        <li>EEAT closure (Experience / Expertise / Authority / Trust)</li>
+        <li>Internal linking plan (inbound + outbound с anchor diversity)</li>
+        <li>Images plan (hero, inline, portrait, OG — 6 полей брифа на каждый)</li>
+        <li>Title + meta + OG (50–60ch / 140–160ch / 1200×630 OG)</li>
+        <li>AI extraction patterns (≥3 из 6)</li>
+        <li>Featured snippet targets (если в SERP есть snippet)</li>
+        <li>Accessibility plan (один H1, landmarks, alt, focus-visible)</li>
+        <li>Word count target (среднее топ-3 SERP + 10–20%)</li>
+        <li>Special-case (pagination / search / multilang / local — если применимо)</li>
+      </ol>
+
+      <p><strong>Инструмент для массового Gate 3:</strong> <code>superpowers:dispatching-parallel-agents</code>, <strong>один subagent = одна страница</strong>, батчи 4–6 параллельно. Каждый subagent получает полный (неурезанный) текст промта <code>universal-rules\promts\Промт для разработки структуры страницы.md</code>.</p>
+
+      <p><strong>Выход:</strong> <code>research/structures/{slug}.md</code> — 400–900 строк со всеми 13 элементами.</p>
+
+      <div class="card danger"><strong>Запрещено на Gate 3:</strong> писать содержимое абзацев (только заголовки + 1-строчные описания); начинать HTML.</div>
+
+      <h3>Gate 4 — Вёрстка и контент</h3>
+      <p><strong>Вопрос:</strong> собрать страницу в production-ready HTML по утверждённой структуре.</p>
+
+      <p><strong>Правила вёрстки:</strong></p>
+      <ul>
+        <li><code>RULE-HTML-STRUCTURE.md</code> (head, meta, viewport, semantic landmarks)</li>
+        <li><code>RULE-CSS-DESIGN.md</code> (внешние CSS-файлы, без inline style)</li>
+        <li><code>RULE-JAVASCRIPT.md</code> (vanilla JS, без framework)</li>
+        <li><code>RULE-IMAGES.md</code> (alt, width, height, lazy, eager на hero)</li>
+        <li><code>RULE-SEO.md</code> (canonical, sitemap, robots)</li>
+        <li><code>RULE-FORMS.md</code> (Cloudflare Function + Turnstile + honeypot + Resend + Telegram)</li>
+      </ul>
+
+      <p><strong>Критичные детали:</strong></p>
+      <ul>
+        <li>Каждый факт в тексте → трассируется к строке брифа. Нет факта в брифе — вернуться на Gate 1, дополнить.</li>
+        <li>FAQ HTML (<code>&lt;details&gt;/&lt;summary&gt;</code>) и JSON-LD <code>FAQPage.mainEntity</code> — <strong>синхронизированы слово-в-слово</strong>.</li>
+        <li>Outbound links — <code>rel="nofollow noopener" target="_blank"</code>, deep-link на источник.</li>
+        <li>Inline citations к Tier-1 источникам на каждый factual claim.</li>
+        <li><strong>Em-dashes <code>—</code> запрещены.</strong> Только запятая / точка / двоеточие / скобки. En-dash <code>–</code> разрешён ТОЛЬКО для числовых диапазонов.</li>
+        <li>Featured snippet форматы строго по <code>RULE-FEATURED-SNIPPETS.md</code>.</li>
+      </ul>
+
+      <p><strong>Инструмент для массового Gate 4:</strong> <code>superpowers:dispatching-parallel-agents</code>, <strong>один subagent = одна страница</strong>, батчи <strong>2–3</strong> параллельно (не 4–6 — HTML с JSON-LD тяжёлый, риск truncation).</p>
+
+      <p><strong>Выход:</strong> production-ready HTML в <code>output/{slug}/index.html</code>, 1500+ слов для commercial, 2500+ для YMYL.</p>
+
+      <p><strong>После вёрстки (parent orchestrator):</strong></p>
+<pre><code>node scripts/build-partials.js        # 1
+node scripts/add_schema.js            # 2
+node scripts/generate_sitemap.js      # 3
+node scripts/generate_redirects.js    # 4
+node scripts/seo-checklist-audit.js   # 5 — pre-deploy gate, 0 issues
+npx wrangler pages deploy output \     # 6
+  --project-name=&lt;name&gt; --branch=main</code></pre>
+
+      <h2>Три стадии для массовых проектов (10+ страниц)</h2>
+
+      <p>Когда на проекте 10+ страниц одновременно (типичный запуск нового сайта), Gate 1, Gate 3, Gate 4 выполняются в <strong>три стадии</strong> через <code>superpowers:dispatching-parallel-agents</code>:</p>
+
+      <div class="mermaid">
+flowchart LR
+  classDef a fill:#f8717122,stroke:#f87171,color:#e6e8ee
+  classDef b fill:#facc1522,stroke:#facc15,color:#e6e8ee
+  classDef c fill:#4ade8022,stroke:#4ade80,color:#e6e8ee
+
+  SA["Stage A<br/>Research<br/>DeerFlow<br/>batch 1 (sequential)"]:::a
+  SB["Stage B<br/>Structure<br/>subagents<br/>batch 4–6"]:::b
+  SC["Stage C<br/>Content/HTML<br/>subagents<br/>batch 2–3"]:::c
+
+  SA --> SB --> SC
+      </div>
+
+      <p><strong>Почему Stage A sequential:</strong> у DeerFlow в dev-mode concurrency-баг — при 2+ параллельных запросах один зависает.</p>
+      <p><strong>Почему Stage B допускает 4–6:</strong> структура 400–900 строк, без тяжёлого JSON-LD — LLM справляется.</p>
+      <p><strong>Почему Stage C только 2–3:</strong> финальный HTML 800–1500 строк + JSON-LD @graph — 4+ параллельно даёт late-truncation (обрезанная schema / FAQ / последняя H2).</p>
+
+      <div class="card danger"><strong>Правило через все три стадии:</strong> один subagent = одна страница. Запрещено "давай выдам тебе 10 структур в одном ответе" — гарантированно обрежется.</div>
+
+      <h2>Антипаттерны конвейера</h2>
+      <ol>
+        <li><strong>Писать HTML без брифа</strong> — выдуманные цифры, дорогой рерайт после.</li>
+        <li><strong>Писать HTML без структурного плана</strong> — тонкий контент, пропущенные подинтенты SERP.</li>
+        <li><strong>Копировать у конкурентов</strong> — заголовки/темы можно, предложения нет.</li>
+        <li><strong>Читать бриф и писать "по памяти"</strong> — каждое число должно быть открыто в брифе в момент написания.</li>
+        <li><strong>Собирать бриф из Википедии</strong> — только первоисточники.</li>
+        <li><strong>Пропускать FAQ</strong> — 10–15 пар Q/A обязательны.</li>
+        <li><strong>HTML ≠ JSON-LD FAQ</strong> — Rich snippet Google перестанет показываться.</li>
+        <li><strong>Em-dashes в прозе</strong> — читается как AI.</li>
+        <li><strong>Публикация без deploy-pipeline</strong> — sitemap и schema должны регенерироваться.</li>
+        <li><strong>Один subagent на несколько страниц</strong> — смешение контекстов, обрезание деталей.</li>
+        <li><strong>Сокращать текст промта под context limit</strong> — subagent не выполнит все шаги.</li>
+      </ol>
+
+      <h2>Параллельные tracks (не per-page, а отдельные workflow)</h2>
+
+      <p>Кроме трёх стадий Gate 1/3/4, <code>dispatching-parallel-agents</code> используется для ещё четырёх отдельных workflows:</p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Track</th><th>Что делает</th><th>Batch size</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Site-wide SEO audit</strong></td><td>Один subagent на URL — применяет T.E.E.A. чеклист, пишет <code>audit/findings/{slug}.md</code></td><td>4–6</td></tr>
+            <tr><td><strong>Content refresh</strong></td><td>Обновить 20+ устаревших страниц под новый закон / SERP shift</td><td>2–3</td></tr>
+            <tr><td><strong>Multilang translation</strong></td><td>Перевод готовой страницы в target locale с hreflang</td><td>2–3</td></tr>
+            <tr><td><strong>Author bios</strong></td><td>Генерация 10+ страниц авторов /authors/{id}/ + Person schema</td><td>4–6</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>У каждого — свой шаблон subagent'а в <code>universal-rules\templates\</code>. Детали — <code>RULE-SUPERPOWERS.md</code>.</p>
+
+    </article>
+
+    <nav class="prev-next">
+      <a class="prev" href="03-tools.html"><span class="label">← Prev</span><span class="title">03. Инструменты + git</span></a>
+      <a class="next" href="05-new-site-walkthrough.html"><span class="label">Next →</span><span class="title">05. Запуск нового сайта</span></a>
+    </nav>
+
+  </main>
+</div>
+
+<script src="onboarding.js"></script>
+</body>
+</html>

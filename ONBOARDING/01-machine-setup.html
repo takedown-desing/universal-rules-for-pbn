@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>01. Подготовка компьютера · Onboarding</title>
+  <link rel="stylesheet" href="onboarding.css">
+</head>
+<body>
+
+<header class="top">
+  <button class="burger" aria-label="Menu" onclick="document.querySelector('.sidebar').classList.toggle('open')">☰</button>
+  <a class="logo" href="index.html">Onboarding<span class="dot">.</span></a>
+  <span class="meta">01 · Подготовка компьютера</span>
+</header>
+
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="sec-label">Базовое</div>
+    <ol>
+      <li><a href="00-overview.html"><span class="num">00</span>Обзор студии</a></li>
+      <li><a class="current" href="01-machine-setup.html"><span class="num">01</span>Подготовка компьютера</a></li>
+      <li><a href="02-folder-structure.html"><span class="num">02</span>Карта папок</a></li>
+      <li><a href="03-tools.html"><span class="num">03</span>Инструменты + git</a></li>
+    </ol>
+    <div class="sec-label">Конвейер</div>
+    <ol>
+      <li><a href="04-pipeline-overview.html"><span class="num">04</span>Gate 0 → Gate 4</a></li>
+      <li><a href="05-new-site-walkthrough.html"><span class="num">05</span>Запуск нового сайта</a></li>
+      <li><a href="06-page-creation-deepdive.html"><span class="num">06</span>Создание страницы</a></li>
+      <li><a href="07-design-workflow.html"><span class="num">07</span>Дизайн-workflow</a></li>
+    </ol>
+    <div class="sec-label">Инфраструктура</div>
+    <ol>
+      <li><a href="08-knowledge-base.html"><span class="num">08</span>База знаний (olw)</a></li>
+      <li><a href="09-deployment.html"><span class="num">09</span>Деплой</a></li>
+      <li><a href="10-troubleshooting.html"><span class="num">10</span>Troubleshooting</a></li>
+    </ol>
+    <div class="sec-label">Справочники</div>
+    <ol>
+      <li><a href="11-glossary.html"><span class="num">11</span>Словарь терминов</a></li>
+      <li><a href="12-daily-checklist.html"><span class="num">12</span>Ежедневный чеклист</a></li>
+      <li><a href="13-rules-index.html"><span class="num">13</span>Индекс правил</a></li>
+    </ol>
+    <div class="sec-label">Форматы</div>
+    <ol>
+      <li><a href="index.html"><span class="num">H</span>Hub</a></li>
+      <li><a href="onboarding-full.html"><span class="num">F</span>Full single-file</a></li>
+    </ol>
+  </aside>
+
+  <main>
+
+    <nav class="breadcrumbs">
+      <a href="index.html">Onboarding</a> <span class="sep">/</span> 01. Подготовка компьютера
+    </nav>
+
+    <article>
+
+      <h1>01. Подготовка компьютера</h1>
+
+      <p>Этот файл описывает, что нужно установить на рабочем Windows-компьютере <strong>с нуля</strong>, чтобы вы могли начать работать. Если у вас уже стоит часть пунктов — пропустите их.</p>
+      <p>Поддерживаемая ОС: <strong>Windows 10 / 11 x64</strong> (другие ОС возможны, но скрипты настроены под Windows, пути и команды ниже — для Windows).</p>
+      <p>Время на полную установку — 1–3 часа, большую часть занимают загрузки.</p>
+
+      <h2>1. Аккаунты, которые нужны</h2>
+      <p>Перед установкой софта заведите или получите доступ к этим сервисам. Без них работать нельзя.</p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Сервис</th><th>Зачем</th><th>Как получить</th></tr></thead>
+          <tbody>
+            <tr><td><strong>GitHub</strong></td><td>Хранение кода, CI/CD через Actions</td><td><a href="https://github.com/signup">github.com/signup</a> — создайте личный аккаунт + договоритесь со студией, чтобы вас добавили в организацию с правами на создание приватных репозиториев</td></tr>
+            <tr><td><strong>Cloudflare</strong></td><td>Hosting (CF Pages), DNS, Email Routing</td><td><a href="https://dash.cloudflare.com/sign-up">dash.cloudflare.com/sign-up</a> — личный аккаунт. В проектах клиента используется <strong>аккаунт клиента</strong>, не ваш — студия выдаст токен</td></tr>
+            <tr><td><strong>Anthropic API / Claude Pro</strong></td><td>Для Claude Code. Нужна подписка Claude Max или ключ API</td><td><a href="https://claude.ai">claude.ai</a> — регистрация, потом оплата плана</td></tr>
+            <tr><td><strong>Google аккаунт</strong></td><td>Для DataForSEO dashboard, Google Search Console</td><td><a href="https://accounts.google.com">accounts.google.com</a></td></tr>
+            <tr><td><strong>Resend</strong></td><td>Транзакционные письма (формы)</td><td><a href="https://resend.com/signup">resend.com/signup</a> — студия выдаст API ключ под проект</td></tr>
+            <tr><td><strong>Telegram</strong></td><td>Получение заявок с форм</td><td><a href="https://telegram.org">telegram.org</a> — аккаунт; студия настроит бота под проект</td></tr>
+            <tr><td><strong>DataForSEO</strong> (опц.)</td><td>SERP-data, keyword research</td><td><a href="https://dataforseo.com">dataforseo.com</a> — студия выдаст общий login/password</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>2. Софт для установки</h2>
+
+      <h3>2.1. Git для Windows — обязательно</h3>
+      <ol>
+        <li>Скачать: <a href="https://git-scm.com/download/win">git-scm.com/download/win</a></li>
+        <li>Установить с дефолтными настройками, <strong>КРОМЕ</strong>:
+          <ul>
+            <li>"Default editor" → Notepad++ или VS Code (не Vim).</li>
+            <li>"Initial branch" → <strong>"Override the default branch name"</strong> → <code>main</code>.</li>
+            <li>"Line endings" → <strong>"Checkout Windows-style, commit Unix-style"</strong> (autocrlf=true).</li>
+          </ul>
+        </li>
+        <li>После установки — Git Bash:
+<pre><code>git config --global user.name "Ваше Имя"
+git config --global user.email "your.email@example.com"
+git config --global init.defaultBranch main
+git config --global core.autocrlf true
+git config --global core.longpaths true</code></pre>
+        </li>
+      </ol>
+      <p><code>core.longpaths</code> критичен на Windows — без него <code>git add</code> падает на длинных путях.</p>
+
+      <h3>2.2. Node.js LTS — обязательно</h3>
+      <ol>
+        <li>Скачать LTS (не "Current"): <a href="https://nodejs.org/en/download/">nodejs.org/en/download</a></li>
+        <li>Ставить с галочкой "Automatically install the necessary tools".</li>
+        <li>Проверить: <code>node --version</code> (v20+), <code>npm --version</code> (10+).</li>
+      </ol>
+
+      <h3>2.3. Python 3.11+ — обязательно</h3>
+      <ol>
+        <li>Скачать: <a href="https://www.python.org/downloads/windows/">python.org/downloads/windows</a></li>
+        <li><strong>На первом экране обязательно поставить галочку "Add python.exe to PATH"</strong>.</li>
+        <li>Customize → включить pip, py launcher, Tcl/Tk.</li>
+        <li>Проверить: <code>python --version</code>, <code>pip --version</code>.</li>
+      </ol>
+
+      <h3>2.4. GitHub CLI (gh) — обязательно</h3>
+      <ol>
+        <li>Скачать MSI: <a href="https://github.com/cli/cli/releases/latest">github.com/cli/cli/releases/latest</a></li>
+        <li>Авторизоваться:
+<pre><code>gh auth login</code></pre>
+        GitHub.com → HTTPS → Login with web browser → скопировать код → вставить в браузере.</li>
+        <li>Проверить: <code>gh auth status</code>.</li>
+      </ol>
+
+      <h3>2.5. Cloudflare Wrangler — глобально через npm</h3>
+<pre><code>npm install -g wrangler
+wrangler --version</code></pre>
+      <p>Авторизация — через env-переменные <code>CLOUDFLARE_API_TOKEN</code> и <code>CLOUDFLARE_ACCOUNT_ID</code>, выдаёт студия под каждый проект. <strong>Не запускайте</strong> <code>wrangler login</code>.</p>
+
+      <h3>2.6. Docker Desktop — обязательно</h3>
+      <p>Нужен для DeerFlow (локальный research-сервис).</p>
+      <ol>
+        <li>Скачать: <a href="https://www.docker.com/products/docker-desktop/">docker.com/products/docker-desktop</a></li>
+        <li>Установить, <strong>включить WSL 2 backend</strong>.</li>
+        <li>Запустить, ждать зелёного кита в трее.</li>
+        <li>Проверить: <code>docker --version</code>, <code>docker ps</code>.</li>
+      </ol>
+
+      <h3>2.7. VS Code — рекомендуется</h3>
+      <ol>
+        <li><a href="https://code.visualstudio.com/">code.visualstudio.com</a></li>
+        <li>Расширения:
+          <ul>
+            <li><code>ms-vscode.vscode-typescript-next</code></li>
+            <li><code>yzhang.markdown-all-in-one</code></li>
+            <li><code>bierner.markdown-mermaid</code> (рендер Mermaid прямо в preview)</li>
+            <li><code>astro-build.astro-vscode</code> (если Astro-проекты)</li>
+            <li><code>dbaeumer.vscode-eslint</code></li>
+            <li><code>EditorConfig.EditorConfig</code></li>
+          </ul>
+        </li>
+      </ol>
+
+      <h3>2.8. Claude Code (главный инструмент)</h3>
+      <ol>
+        <li>Документация: <a href="https://docs.anthropic.com/en/docs/claude-code">docs.anthropic.com/en/docs/claude-code</a></li>
+        <li>Установка:
+<pre><code>npm install -g @anthropic-ai/claude-code</code></pre></li>
+        <li>Первый запуск:
+<pre><code>cd C:\путь\к\любой\папке
+claude</code></pre></li>
+        <li>Авторизация через браузер (подписка Claude Max или ключ API).</li>
+      </ol>
+
+      <h3>2.9. Superpowers plugin (обязательно)</h3>
+      <p>14 скиллов дисциплины от obra (Jesse Vincent).</p>
+      <p>Установка <strong>внутри сессии Claude Code</strong>:</p>
+<pre><code>/plugin install superpowers@claude-plugins-official</code></pre>
+      <p>Проверка: начните новую сессию, напишите "давай начнём новый проект" — Claude должен автоматически активировать <code>superpowers:brainstorming</code>.</p>
+      <p>Сайт: <a href="https://claude.com/plugins/superpowers">claude.com/plugins/superpowers</a></p>
+
+      <h3>2.10. Ollama (опционально — для локальной LLM и olw)</h3>
+      <ol>
+        <li>Скачать: <a href="https://ollama.com/download/windows">ollama.com/download/windows</a></li>
+        <li>Модели (~19 GB):
+<pre><code>ollama pull gemma3:4b
+ollama pull qwen2.5:14b</code></pre></li>
+        <li>Проверить: <code>ollama list</code>.</li>
+      </ol>
+      <p><strong>Альтернатива Ollama:</strong> Groq API (бесплатный tier). Тогда Ollama не нужен, но нужен ключ Groq. См. <a href="08-knowledge-base.html">08-knowledge-base</a>.</p>
+
+      <h3>2.11. <code>olw</code> (obsidian-llm-wiki)</h3>
+<pre><code>pip install obsidian-llm-wiki</code></pre>
+      <p>Проверить: <code>olw --version</code></p>
+      <p>Если команда не находится, путь:</p>
+<pre><code>C:\Users\&lt;user&gt;\AppData\Local\Python\pythoncore-3.xx-64\Scripts\olw.exe</code></pre>
+      <p>Добавьте в PATH через System Properties → Environment Variables → Path → Edit → New.</p>
+
+      <h3>2.12. jq, curl — обычно уже есть</h3>
+<pre><code>jq --version
+curl --version</code></pre>
+      <p>Если нет <code>jq</code> — скачать <a href="https://jqlang.github.io/jq/download/">jqlang.github.io/jq/download</a> → переименовать в <code>jq.exe</code> → положить в <code>C:\Program Files\Git\usr\bin\</code>.</p>
+
+      <h3>2.13. Browser MCP (для ai-website-cloner)</h3>
+      <p>Чтобы клонер работал, Claude Code нужен доступ к браузеру.</p>
+
+      <h4>Вариант A — Playwright MCP (рекомендуется)</h4>
+<pre><code>npm install -g @modelcontextprotocol/server-playwright</code></pre>
+      <p>Добавить в <code>C:\Users\&lt;user&gt;\.claude\config.json</code>:</p>
+<pre><code>{
+  "mcpServers": {
+    "playwright": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-playwright"]
+    }
+  }
+}</code></pre>
+
+      <h4>Вариант B — <code>claude --chrome</code></h4>
+      <p>Запускать Claude Code с флагом <code>--chrome</code> (если сборка поддерживает).</p>
+
+      <h4>Вариант C — Puppeteer MCP</h4>
+<pre><code>npm install -g @modelcontextprotocol/server-puppeteer</code></pre>
+      <p>После установки проверить в сессии Claude Code — в списке tools должны появиться <code>mcp__playwright*</code> или <code>mcp__chrome*</code> или <code>mcp__puppeteer*</code>.</p>
+
+      <h2>3. Расположение рабочей папки</h2>
+      <p>Критично: <strong>все проекты лежат внутри одной папки <code>seomachine\</code></strong>.</p>
+<pre><code>C:\Users\&lt;имя-пользователя&gt;\.claude\seomachine\</code></pre>
+      <p>Внутри:</p>
+<pre><code>seomachine\
+├── universal-rules\
+├── knowledge-base\
+├── deer-flow-main\
+├── ai-website-cloner\
+├── awesome-design-md\
+├── paperclip-master\
+├── obsidian-llm-wiki-local-master\
+└── &lt;client-project-X&gt;\</code></pre>
+      <p>Если папка пустая — студия передаст <strong>архив <code>seomachine.zip</code></strong>. Распакуйте в <code>C:\Users\&lt;user&gt;\.claude\</code>.</p>
+      <div class="card warn"><strong>Почему именно такой путь?</strong> Все правила и скрипты ссылаются на absolute path с этим корнем. Если сменить путь, всё сломается (<code>@imports</code> CLAUDE.md, DeerFlow pipeline, <code>wiki.toml</code>). Не меняйте.</div>
+      <p>Детали — <a href="02-folder-structure.html">02-folder-structure</a>.</p>
+
+      <h2>4. Проверка, что всё работает</h2>
+      <p>После установки в Git Bash:</p>
+<pre><code>git --version
+node --version
+npm --version
+python --version
+pip --version
+gh auth status
+wrangler --version
+docker --version
+claude --version
+olw --version
+ollama --version</code></pre>
+
+      <h2>5. Запуск DeerFlow (первый раз)</h2>
+<pre><code>cd "C:\Users\{user}\.claude\seomachine\deer-flow-main"
+make docker-start</code></pre>
+      <p>Первый запуск — 5–10 минут (build images).</p>
+<pre><code>curl http://localhost:2026/api/health
+# ожидаем: {"status":"ok"}</code></pre>
+      <p>UI: <code>http://localhost:2026</code>. Остановка: <code>make docker-stop</code>.</p>
+
+      <h2>6. Env-переменные</h2>
+      <p>Никогда не кладите ключи в git. Они живут в <code>.env</code> (gitignored) внутри каждого проекта.</p>
+<pre><code>CLOUDFLARE_API_TOKEN=&lt;токен-этого-проекта&gt;
+CLOUDFLARE_ACCOUNT_ID=&lt;id-клиентского-аккаунта&gt;
+GITHUB_TOKEN=&lt;fine-grained-PAT&gt;
+RESEND_API_KEY=&lt;ключ-от-студии-под-проект&gt;
+TELEGRAM_BOT_TOKEN=&lt;токен-бота-проекта&gt;
+TELEGRAM_CHAT_ID=&lt;id-чата-куда-падают-заявки&gt;
+TURNSTILE_SITE_KEY=&lt;cloudflare-turnstile&gt;
+TURNSTILE_SECRET_KEY=&lt;cloudflare-turnstile-server&gt;
+DATAFORSEO_LOGIN=&lt;общий-студийный&gt;
+DATAFORSEO_PASSWORD=&lt;общий-студийный&gt;</code></pre>
+      <p>Каждый проект получает <strong>свои</strong> токены и Cloudflare API Token. Никогда не переиспользуйте токены между клиентами.</p>
+
+      <h2>7. Что делать, если что-то не встало</h2>
+      <p>Типовые проблемы и фиксы — <a href="10-troubleshooting.html">10-troubleshooting</a>. Если не описано — спросите ментора.</p>
+
+    </article>
+
+    <nav class="prev-next">
+      <a class="prev" href="00-overview.html"><span class="label">← Prev</span><span class="title">00. Обзор студии</span></a>
+      <a class="next" href="02-folder-structure.html"><span class="label">Next →</span><span class="title">02. Карта папок</span></a>
+    </nav>
+
+  </main>
+</div>
+
+<script src="onboarding.js"></script>
+</body>
+</html>

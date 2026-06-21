@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>07. Дизайн-workflow · Onboarding</title>
+  <link rel="stylesheet" href="onboarding.css">
+</head>
+<body>
+
+<header class="top">
+  <button class="burger" aria-label="Menu" onclick="document.querySelector('.sidebar').classList.toggle('open')">☰</button>
+  <a class="logo" href="index.html">Onboarding<span class="dot">.</span></a>
+  <span class="meta">07 · Дизайн-workflow</span>
+</header>
+
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="sec-label">Базовое</div>
+    <ol>
+      <li><a href="00-overview.html"><span class="num">00</span>Обзор студии</a></li>
+      <li><a href="01-machine-setup.html"><span class="num">01</span>Подготовка компьютера</a></li>
+      <li><a href="02-folder-structure.html"><span class="num">02</span>Карта папок</a></li>
+      <li><a href="03-tools.html"><span class="num">03</span>Инструменты + git</a></li>
+    </ol>
+    <div class="sec-label">Конвейер</div>
+    <ol>
+      <li><a href="04-pipeline-overview.html"><span class="num">04</span>Gate 0 → Gate 4</a></li>
+      <li><a href="05-new-site-walkthrough.html"><span class="num">05</span>Запуск нового сайта</a></li>
+      <li><a href="06-page-creation-deepdive.html"><span class="num">06</span>Создание страницы</a></li>
+      <li><a class="current" href="07-design-workflow.html"><span class="num">07</span>Дизайн-workflow</a></li>
+    </ol>
+    <div class="sec-label">Инфраструктура</div>
+    <ol>
+      <li><a href="08-knowledge-base.html"><span class="num">08</span>База знаний (olw)</a></li>
+      <li><a href="09-deployment.html"><span class="num">09</span>Деплой</a></li>
+      <li><a href="10-troubleshooting.html"><span class="num">10</span>Troubleshooting</a></li>
+    </ol>
+    <div class="sec-label">Справочники</div>
+    <ol>
+      <li><a href="11-glossary.html"><span class="num">11</span>Словарь терминов</a></li>
+      <li><a href="12-daily-checklist.html"><span class="num">12</span>Ежедневный чеклист</a></li>
+      <li><a href="13-rules-index.html"><span class="num">13</span>Индекс правил</a></li>
+    </ol>
+    <div class="sec-label">Форматы</div>
+    <ol>
+      <li><a href="index.html"><span class="num">H</span>Hub</a></li>
+      <li><a href="onboarding-full.html"><span class="num">F</span>Full single-file</a></li>
+    </ol>
+  </aside>
+
+  <main>
+
+    <nav class="breadcrumbs">
+      <a href="index.html">Onboarding</a> <span class="sep">/</span> 07. Дизайн-workflow
+    </nav>
+
+    <article>
+
+      <h1>07. Дизайн-система проекта: workflow</h1>
+
+      <p>Этот файл описывает, <strong>как создаётся <code>DESIGN.md</code></strong> — визуальный контракт проекта, на который опираются вёрстка и контент-генерация.</p>
+      <p>Каноническое правило — <code>RULE-DESIGN-MD.md</code>. Сопутствующие — <code>RULE-DESIGN-DIVERSITY.md</code>, <code>RULE-CSS-DESIGN.md</code>, <code>RULE-THEMATIC-DESIGN.md</code>, <code>RULE-WEBSITE-CLONER.md</code>.</p>
+
+      <h2>Зачем отдельный DESIGN.md</h2>
+      <p>Когда Claude Code (или любой AI-агент) генерирует HTML/CSS/компоненты, ему нужен <strong>визуальный контракт</strong>. Без него 47 наших проектов выглядят одинаково — бежевый фон, одна и та же сетка, одинаковый header, "Claude-template look".</p>
+      <p><code>DESIGN.md</code> — это единый markdown-документ, который:</p>
+      <ul>
+        <li>перечисляет <strong>все токены</strong> (цвета, типографика, spacing, радиусы, тени);</li>
+        <li>описывает <strong>компоненты</strong> (header, hero, card, button, footer, form) с их вариантами и hover-state;</li>
+        <li>фиксирует <strong>breakpoints</strong> и поведение на каждом;</li>
+        <li>содержит <strong>"Что NOT делать"</strong> — список антипаттернов для этого конкретного проекта.</li>
+      </ul>
+      <p>Agent читает <code>DESIGN.md</code> → генерит UI по этому контракту → проект выглядит узнаваемо.</p>
+
+      <h2>Три источника <code>DESIGN.md</code></h2>
+
+      <div class="mermaid">
+flowchart TB
+  classDef src fill:#1c2030,stroke:#39405a,color:#8b92a5
+  classDef syn fill:#6ea8ff22,stroke:#6ea8ff,color:#e6e8ee
+  classDef out fill:#4ade8022,stroke:#4ade80,color:#e6e8ee
+
+  A[awesome-design-md<br/>66+ inspiration systems<br/>pick 2–3, blend]:::src
+  B[ai-website-cloner harvest<br/>drafts/design-harvest/competitorA,B,C/<br/>если есть design-reference]:::src
+  C[Thematic flag palette<br/>если geo-anchored<br/>RULE-THEMATIC-DESIGN]:::src
+
+  SYN[Single synthesis subagent<br/>≥3 sources<br/>oklch tokens<br/>rationale per pattern]:::syn
+
+  DESIGN[project DESIGN.md<br/>tokens · components · layout · anti-patterns]:::out
+  CSS[output/css/tokens.css + components.css + base.css]:::out
+
+  A --> SYN
+  B --> SYN
+  C --> SYN
+  SYN --> DESIGN --> CSS
+      </div>
+
+      <h3>Источник 1 — <code>awesome-design-md</code> (всегда применяется)</h3>
+      <p>Папка <code>seomachine\awesome-design-md\design-md\&lt;name&gt;\</code>. 66+ готовых <code>DESIGN.md</code> из реальных сайтов: Apple, BMW, Stripe, Linear, Notion, WIRED, Sanity, Claude (Anthropic), Cohere, Vercel, Framer, Airbnb, Nike, Ferrari, Lamborghini, Tesla, и т.д.</p>
+      <p><strong>Правило:</strong> на каждый проект — <strong>pick 1–3 inspiration system</strong>, blend их свойства:</p>
+      <ul>
+        <li>Палитру от одного (BMW — дисциплина "single accent color, interactive-only").</li>
+        <li>Типографику от другого (WIRED — serif-display + mono-uppercase-kicker).</li>
+        <li>Компоненты от третьего (Sanity — editorial red accent).</li>
+      </ul>
+      <div class="card warn"><strong>Никогда не копируем 1 систему 1:1</strong> — это всё ещё template. Всегда blend ≥2.</div>
+      <p><strong>Документируем lineage</strong> в преамбуле <code>DESIGN.md</code>:</p>
+<pre><code>Inspired by:
+- BMW — palette discipline (single accent, weight extremes)
+- WIRED — typography (serif display + uppercase mono kicker)
+- Sanity — red editorial accent + editorial layout</code></pre>
+      <p>Как быстро подтянуть inspiration в новый проект:</p>
+<pre><code>cd &lt;project-root&gt;
+npx getdesign@latest add bmw
+npx getdesign@latest add wired
+npx getdesign@latest add sanity
+# переименовать, чтобы не затирало свой DESIGN.md:
+mv DESIGN.md inspiration-bmw.md</code></pre>
+      <p>Или просто читать напрямую <code>seomachine\awesome-design-md\design-md\&lt;name&gt;\DESIGN.md</code>.</p>
+      <p>Git: <a href="https://github.com/VoltAgent/awesome-design-md">github.com/VoltAgent/awesome-design-md</a>.</p>
+
+      <h3>Источник 2 — <code>ai-website-cloner</code> harvest</h3>
+      <p>Когда в <code>master.md §Competitors</code> есть ≥2 URL с тегом <code>[design-reference]</code>, запускаем cloner для extract дизайн-языка конкурентов.</p>
+
+      <p><strong>Workflow</strong> (из <code>RULE-WEBSITE-CLONER.md</code>):</p>
+
+      <ol class="steps">
+        <li>
+          <h4>Scratch-копия template</h4>
+<pre><code>cp -r seomachine/ai-website-cloner seomachine/projects/{client}-harvest-{competitor}
+cd seomachine/projects/{client}-harvest-{competitor}
+npm install</code></pre>
+        </li>
+        <li>
+          <h4>Запуск Claude Code в scratch-папке</h4>
+<pre><code>/clone-website &lt;5 URL&gt;
+
+"Phase 1–3 only, do NOT dispatch Phase 4 React builders or Phase 5 assembly"</code></pre>
+        </li>
+        <li>
+          <h4>Подождать Phase 1 → 2 → 3</h4>
+          <p>Ориентир: 15–25 минут на конкурента × 5 URL.</p>
+          <p><strong>STOP</strong> после Phase 3. Не запускать Phase 4/5 (Next.js React-код).</p>
+        </li>
+        <li>
+          <h4>QA extraction</h4>
+          <ul>
+            <li><code>docs/research/DESIGN_TOKENS.md</code> — ≥8 colors, ≥6 typography tier, ≥6 spacing, ≥3 radii, ≥2 shadows</li>
+            <li><code>docs/research/COMPONENT_INVENTORY.md</code> — ≥8 компонентов</li>
+            <li><code>docs/research/LAYOUT_ARCHITECTURE.md</code> — grid, max-width, ≥3 breakpoints</li>
+            <li><code>docs/design-references/*.png</code> — screenshots desktop + mobile</li>
+          </ul>
+        </li>
+        <li>
+          <h4>Harvest в клиентский проект</h4>
+<pre><code>cp docs/research/DESIGN_TOKENS.md       → &lt;client&gt;/drafts/design-harvest/competitorA/tokens.md
+cp docs/research/COMPONENT_INVENTORY.md → &lt;client&gt;/drafts/design-harvest/competitorA/components.md
+cp docs/research/LAYOUT_ARCHITECTURE.md → &lt;client&gt;/drafts/design-harvest/competitorA/layout.md
+cp -r docs/design-references/           → &lt;client&gt;/drafts/design-harvest/competitorA/screenshots/</code></pre>
+          <p><strong>НЕ копируем</strong> <code>public/images/</code> (IP конкурента) и <code>src/</code> (React код).</p>
+        </li>
+        <li>
+          <h4>Удалить scratch</h4>
+<pre><code>rm -rf seomachine/projects/{client}-harvest-{competitor}</code></pre>
+        </li>
+      </ol>
+
+      <p>Повторить для B, C конкурентов. Последовательно, не параллельно.</p>
+      <p>Git cloner: <a href="https://github.com/JCodesMore/ai-website-cloner-template">github.com/JCodesMore/ai-website-cloner-template</a>.</p>
+
+      <h3>Источник 3 — Thematic palette (если проект geo-anchored)</h3>
+      <p>Правило <code>RULE-THEMATIC-DESIGN.md</code> — для проектов, привязанных к конкретной стране / региону / юрисдикции.</p>
+      <p><strong>Применять</strong>, когда сайт должен за 3 секунды просигналить "мы реально отсюда":</p>
+      <ul>
+        <li>юридические / корпоративные / регистрационные услуги в конкретной стране</li>
+        <li>tax / accounting в конкретной стране</li>
+        <li>банкинг / visa / relocation</li>
+        <li>local directory / tourism / real-estate</li>
+      </ul>
+      <p><strong>НЕ применять</strong> для global SaaS, borderless fintech, AI platform без геопривязки — там flag-палитра читается политизированно.</p>
+
+      <h4>Шаги</h4>
+      <ol>
+        <li><strong>Достать flag-палитру</strong> из официального Pantone источника, Wikipedia "Flag of &lt;country&gt;", либо encycolorpedia как fallback.</li>
+        <li><strong>Конвертировать Pantone → HEX</strong> (не eyedropper из PNG флага).</li>
+        <li><strong>Перевести в interaction-discipline:</strong>
+          <ul>
+            <li>Primary flag colour → <code>--color-accent</code> (interactive-only: кнопки, links, focus-ring, active-nav).</li>
+            <li>Deeper tonal variation → <code>--color-accent-hover</code>.</li>
+            <li>White from flag → <code>--color-card-bg</code> (pure) и <code>--color-surface</code> (warm off-white).</li>
+            <li>Body text — charcoal (<code>#1A1D24</code>), НЕ pure black, НЕ flag-dark.</li>
+            <li>Dark sections — neutral (<code>#1A1D24</code>), НЕ flag-coloured.</li>
+          </ul>
+        </li>
+        <li><strong>Собрать country-specific photography pool</strong> (архитектура → пейзаж → валюта → документы). Избегать клише.</li>
+      </ol>
+
+      <h2>Синтез финального <code>DESIGN.md</code></h2>
+      <p>Когда есть все источники, запускаем <strong>один synthesis subagent</strong> (НЕ parallel — single-pass задача).</p>
+      <p>В Claude Code:</p>
+<pre><code>Собери финальный DESIGN.md проекта:
+- 2–3 inspiration: &lt;bmw + wired + sanity&gt;
+- harvested profiles: drafts/design-harvest/competitorA, B, C
+- thematic palette: &lt;country&gt; flag по RULE-THEMATIC-DESIGN
+
+Требования:
+- ≥3 source lineage (inspiration + harvest + thematic) в преамбуле
+- tokens в oklch
+- компонент-каталог описывает откуда взят каждый паттерн
+- anti-patterns observed в §"Что NOT делать"
+
+По RULE-DESIGN-MD и RULE-DESIGN-DIVERSITY.</code></pre>
+
+      <h3>Структура финального <code>DESIGN.md</code> (16 секций)</h3>
+      <ol>
+        <li>Inspiration lineage — что от кого взяли, rationale</li>
+        <li>Explicit rejections — что наблюдали, но явно отвергли</li>
+        <li>Color palette — таблица tokens + HEX/oklch + usage + rules</li>
+        <li>Typography — fonts (max 3), weights (3 tier), type scale, eyebrow spine</li>
+        <li>Spacing & Layout — base unit, scale, max-width, padding, gap</li>
+        <li>Visual style — corners, shadows, borders, transitions, hover-states</li>
+        <li>Header layout — DOM skeleton, height, logo, nav, CTA, mobile drawer</li>
+        <li>Hero section pattern — 2 variants (HeroDark / HeroSlim)</li>
+        <li>Card component — default / featured / stat / person / canton</li>
+        <li>Button styles — primary / secondary / tertiary / inverse / micro-CTA</li>
+        <li>Forms — input, label, focus, error, required indicator</li>
+        <li>Footer layout — columns, heading, links, address, legal row</li>
+        <li>Iconography — library (Lucide), stroke width, size</li>
+        <li>Imagery system — photography source, aspect ratios, format</li>
+        <li>Responsive breakpoints — 4 tiers (mobile / tablet / desktop / wide)</li>
+        <li>What NOT to do — анти-паттерны для этого проекта</li>
+      </ol>
+      <p>Размер: 3000–8000 tokens (~100–250 строк).</p>
+
+      <h2>Принципиальные правила</h2>
+      <p>Из <code>RULE-DESIGN-DIVERSITY.md</code>:</p>
+      <ol>
+        <li><strong>Минимум 3 источника синтеза.</strong> Один — template look.</li>
+        <li><strong>Один <code>&lt;h1&gt;</code> на страницу.</strong> Без исключений.</li>
+        <li><strong><code>.wrap</code> max-width 1280px</strong> — все секции внутри wrapper'а.</li>
+        <li><strong>≥5 section types</strong> — не однообразная карточная лента.</li>
+        <li><strong>Hero variation</strong> — минимум 2 разных hero patterns.</li>
+        <li><strong>Кастомный SVG logo</strong>, не <code>&lt;text&gt;</code> логотип.</li>
+        <li><strong>Custom icons</strong> (Lucide или собственные), не FontAwesome / Heroicons.</li>
+      </ol>
+
+      <h2>Типовые ошибки</h2>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Ошибка</th><th>Почему плохо</th><th>Как делаем</th></tr></thead>
+          <tbody>
+            <tr><td>Скопировали 1 inspiration 1:1</td><td>Template look</td><td>Blend ≥2 inspiration + (опц.) harvest + thematic</td></tr>
+            <tr><td>Flag colour как block background</td><td>"Политический плакат"</td><td>Flag colour ТОЛЬКО interactive</td></tr>
+            <tr><td>Accent > 5% pixel area</td><td>Декоративное применение</td><td>Кнопки + links + focus-ring + active-nav</td></tr>
+            <tr><td>Em-dash в DESIGN.md</td><td>AI-signal</td><td>Запятые / точки / двоеточие / скобки</td></tr>
+            <tr><td>8+ цветовых tokens</td><td>Токены теряют смысл</td><td>≤12 tokens</td></tr>
+            <tr><td><code>&lt;style&gt;</code> в HTML</td><td>Не кэшируется</td><td>Только внешний CSS</td></tr>
+            <tr><td><code>style="..."</code> attributes</td><td>Bypass design system</td><td>Utility class в <code>components.css</code></td></tr>
+            <tr><td>Carousel на hero</td><td>Banned</td><td>Static hero или three-path cards</td></tr>
+            <tr><td>Нет "Что NOT делать"</td><td>Потерянный контекст для будущего</td><td>Обязательная секция 16</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Связь <code>DESIGN.md</code> с вёрсткой</h2>
+      <p><code>DESIGN.md</code> → <code>output/css/tokens.css</code> (CSS variables) → <code>output/css/base.css</code> + <code>components.css</code> (классы) → HTML через <code>&lt;link rel="stylesheet"&gt;</code>.</p>
+      <p>Каждый токен из <code>DESIGN.md</code> превращается в CSS custom property:</p>
+<pre><code>## DESIGN.md §1 Color Palette
+| Token | HEX | Usage |
+|---|---|---|
+| --color-accent | #DA291C | Primary interactive accent (flag of CH) |</code></pre>
+      <p>→ <code>output/css/tokens.css</code>:</p>
+<pre><code>:root {
+  --color-accent: #DA291C; /* Primary interactive — flag of CH, RULE-THEMATIC-DESIGN */
+}</code></pre>
+      <p>Подробнее о CSS layer architecture — <code>RULE-CSS-DESIGN.md</code>.</p>
+
+    </article>
+
+    <nav class="prev-next">
+      <a class="prev" href="06-page-creation-deepdive.html"><span class="label">← Prev</span><span class="title">06. Создание страницы</span></a>
+      <a class="next" href="08-knowledge-base.html"><span class="label">Next →</span><span class="title">08. База знаний (olw)</span></a>
+    </nav>
+
+  </main>
+</div>
+
+<script src="onboarding.js"></script>
+</body>
+</html>

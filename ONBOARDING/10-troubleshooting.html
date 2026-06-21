@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>10. Troubleshooting · Onboarding</title>
+  <link rel="stylesheet" href="onboarding.css">
+</head>
+<body>
+
+<header class="top">
+  <button class="burger" aria-label="Menu" onclick="document.querySelector('.sidebar').classList.toggle('open')">☰</button>
+  <a class="logo" href="index.html">Onboarding<span class="dot">.</span></a>
+  <span class="meta">10 · Troubleshooting</span>
+</header>
+
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="sec-label">Базовое</div>
+    <ol>
+      <li><a href="00-overview.html"><span class="num">00</span>Обзор студии</a></li>
+      <li><a href="01-machine-setup.html"><span class="num">01</span>Подготовка компьютера</a></li>
+      <li><a href="02-folder-structure.html"><span class="num">02</span>Карта папок</a></li>
+      <li><a href="03-tools.html"><span class="num">03</span>Инструменты + git</a></li>
+    </ol>
+    <div class="sec-label">Конвейер</div>
+    <ol>
+      <li><a href="04-pipeline-overview.html"><span class="num">04</span>Gate 0 → Gate 4</a></li>
+      <li><a href="05-new-site-walkthrough.html"><span class="num">05</span>Запуск нового сайта</a></li>
+      <li><a href="06-page-creation-deepdive.html"><span class="num">06</span>Создание страницы</a></li>
+      <li><a href="07-design-workflow.html"><span class="num">07</span>Дизайн-workflow</a></li>
+    </ol>
+    <div class="sec-label">Инфраструктура</div>
+    <ol>
+      <li><a href="08-knowledge-base.html"><span class="num">08</span>База знаний (olw)</a></li>
+      <li><a href="09-deployment.html"><span class="num">09</span>Деплой</a></li>
+      <li><a class="current" href="10-troubleshooting.html"><span class="num">10</span>Troubleshooting</a></li>
+    </ol>
+    <div class="sec-label">Справочники</div>
+    <ol>
+      <li><a href="11-glossary.html"><span class="num">11</span>Словарь терминов</a></li>
+      <li><a href="12-daily-checklist.html"><span class="num">12</span>Ежедневный чеклист</a></li>
+      <li><a href="13-rules-index.html"><span class="num">13</span>Индекс правил</a></li>
+    </ol>
+    <div class="sec-label">Форматы</div>
+    <ol>
+      <li><a href="index.html"><span class="num">H</span>Hub</a></li>
+      <li><a href="onboarding-full.html"><span class="num">F</span>Full single-file</a></li>
+    </ol>
+  </aside>
+
+  <main>
+
+    <nav class="breadcrumbs">
+      <a href="index.html">Onboarding</a> <span class="sep">/</span> 10. Troubleshooting
+    </nav>
+
+    <article>
+
+      <h1>10. Troubleshooting — известные баги и фиксы</h1>
+
+      <p>Каноническое правило — <code>RULE-COMMON-PITFALLS.md</code>. Здесь — самое важное в упрощённом виде для нового сотрудника.</p>
+
+      <h2>Windows-специфичные</h2>
+
+      <div class="card danger">
+        <h3>1. <code>git add</code> падает: "Filename too long"</h3>
+        <p><strong>Симптом:</strong></p>
+<pre><code>error: open("...long filename..."): Filename too long
+fatal: adding files failed</code></pre>
+        <p><strong>Причина:</strong> Windows MAX_PATH = 260. Длинные пути в сохранённых HTML-архивах или node_modules вылезают за лимит.</p>
+        <p><strong>Фикс</strong> — один раз глобально:</p>
+<pre><code>git config --global core.longpaths true</code></pre>
+        <p>Также: <strong>не коммитим браузерные "Save as" архивы</strong> (<code>*_files/</code> и .html с 200+ символов в имени).</p>
+      </div>
+
+      <div class="card danger">
+        <h3>2. <code>git init</code> создал branch <code>master</code>, а GitHub ждёт <code>main</code></h3>
+        <p><strong>Симптом:</strong></p>
+<pre><code>error: src refspec main does not match any</code></pre>
+        <p><strong>Фикс в этом репо:</strong></p>
+<pre><code>git branch -m master main
+git push -u origin main</code></pre>
+        <p>Предотвратить на будущее:</p>
+<pre><code>git config --global init.defaultBranch main</code></pre>
+      </div>
+
+      <div class="card warn">
+        <h3>3. Куча warnings <code>LF will be replaced by CRLF</code></h3>
+        <p>Не падает — предупреждения. Но скрывают реальные <code>fatal</code> ошибки. Проверяйте:</p>
+<pre><code>git add -A 2&gt;&amp;1 | tail -5
+git status --short | wc -l</code></pre>
+        <p>Настроить один раз:</p>
+<pre><code>git config --global core.autocrlf true</code></pre>
+      </div>
+
+      <div class="card warn">
+        <h3>4. <code>/tmp</code> путь у bash и Python разный</h3>
+        <p>Git Bash: <code>/tmp</code> → <code>C:\Users\&lt;user&gt;\AppData\Local\Temp</code>.<br>
+        Python-for-Windows: <code>/tmp</code> — буквально (не маппится).</p>
+        <p><strong>Симптом:</strong> <code>ls /tmp/df-*.json</code> работает, а <code>open('/tmp/df-*.json')</code> из Python — FileNotFoundError.</p>
+        <p><strong>Фикс:</strong> в скриптах использовать hard-coded Windows path:</p>
+<pre><code>TEMP_DIR_FWD="C:/Users/{user}/AppData/Local/Temp/deerflow"</code></pre>
+      </div>
+
+      <h2>Cloudflare</h2>
+
+      <div class="card danger">
+        <h3>5. API token "недостаточно прав"</h3>
+        <p><strong>Симптом:</strong> токен создаётся, но <code>wrangler pages create</code> или <code>email-routing</code> API возвращает "Authorization error".</p>
+        <p><strong>Причина:</strong> токен только с <code>Account — Cloudflare Pages — Edit</code> НЕ может:</p>
+        <ul>
+          <li>создавать зоны</li>
+          <li>управлять Email Routing Addresses</li>
+          <li>менять DNS</li>
+        </ul>
+        <p><strong>Фикс:</strong> для <strong>bootstrap</strong> нужен <strong>расширенный токен</strong> с шестью scope (см. <a href="09-deployment.html">09-deployment</a>). После bootstrap — ротировать на минимальный.</p>
+      </div>
+
+      <div class="card danger">
+        <h3>6. Custom domain завис в <code>initializing</code></h3>
+        <p><strong>Симптом:</strong> Pages custom domain прикреплён, но статус не меняется неделями.</p>
+        <p><strong>Причина:</strong> NS у registrar не указывают на CF nameservers этой зоны, либо зона не <code>active</code>.</p>
+        <p><strong>Правильный порядок</strong> (нельзя нарушать):</p>
+        <ol>
+          <li>Создать зону в CF.</li>
+          <li><strong>Прочитать</strong> 2 nameserver, которые CF выдал (уникальны per-zone).</li>
+          <li><strong>Клиент меняет NS</strong> у своего registrar на эти два значения.</li>
+          <li>Ждать propagation (минуты → 24 часа).</li>
+          <li>Зона <code>pending</code> → <code>active</code>.</li>
+          <li>Pages custom domain → <code>active</code> + TLS.</li>
+        </ol>
+      </div>
+
+      <div class="card danger">
+        <h3>7. <code>wrangler pages deploy</code> возвращает "Project not found"</h3>
+        <p><strong>Причина:</strong> <code>project-name</code> в workflow не совпадает с именем в Cloudflare Pages Dashboard.</p>
+        <p><strong>Фикс:</strong> копировать project-name из Dashboard в workflow yml. Имена чувствительны к регистру и дефисам.</p>
+      </div>
+
+      <div class="card warn">
+        <h3>8. GitHub Actions падает через 30–40 сек</h3>
+        <p>Типовые причины:</p>
+        <ul>
+          <li>Неверный <code>CLOUDFLARE_API_TOKEN</code> в Secrets → пересоздать secret</li>
+          <li>Secrets от другого проекта → проверить значения</li>
+          <li><code>project-name</code> в workflow не существует в CF → выровнять имена</li>
+          <li>Неверная ветка — <code>BRANCH_NAME</code> в workflow ≠ реальная ветка repo</li>
+        </ul>
+<pre><code>gh run list --repo &lt;org&gt;/&lt;repo&gt; --limit 3
+gh run view &lt;run-id&gt; --log</code></pre>
+      </div>
+
+      <h2>DeerFlow</h2>
+
+      <div class="card danger">
+        <h3>9. <code>lead_agent</code> продолжает старую тему (cross-run memory leak)</h3>
+        <p><strong>Симптом:</strong> запускаешь новый research про тему B, agent пишет отчёт про тему A (предыдущий run).</p>
+        <p><strong>Причина:</strong> DeerFlow автоматически сохраняет <code>topOfMind</code> + <code>workContext</code> в global memory между run'ами. Новый запрос воспринимается как продолжение.</p>
+        <p><strong>Фикс — обязательно перед КАЖДЫМ call:</strong></p>
+<pre><code>curl -s -X DELETE http://localhost:2026/api/memory
+# ожидаем HTTP 200 + все summary = ""</code></pre>
+        <p>В shared pipeline скриптах (<code>stage-a-run*.sh</code>) этот вызов уже встроен.</p>
+      </div>
+
+      <div class="card danger">
+        <h3>10. Recursion loop на broad queries</h3>
+        <p><strong>Симптом:</strong></p>
+<pre><code>{"__error__":{"error":"GraphRecursionError","message":"Recursion limit of 100 reached..."}}</code></pre>
+        <p><strong>Причина:</strong> для hub-страниц / 1–2 словных queries SERP top-10 слишком разнородный — агент не может решить, "собрал ли достаточно".</p>
+        <p><strong>Фикс — prescribed-peer strategy (v2).</strong> Вместо "найди top-10 SERP и scrape top-3" — передаём агенту список 3–5 peer доменов и "возьми 3 URL".</p>
+        <p>В shared pipeline — <code>scripts/deep-research/stage-a-run-v2.sh</code> использует v2 промт.</p>
+        <p><strong>V1 vs V2 observed performance</strong> на 18-страничном батче:</p>
+        <ul>
+          <li>V1 open-SERP: 7/18 success (39%).</li>
+          <li>V2 prescribed-peer на 11 failed: 11/11 (100%).</li>
+        </ul>
+      </div>
+
+      <div class="card danger">
+        <h3>11. Parallel overload — зависают запросы</h3>
+        <p><strong>Симптом:</strong> 3+ concurrent calls к <code>/api/chat</code> — один зависает (HTTP 200 header + пустой body ≥900s).</p>
+        <p><strong>Фикс:</strong> <strong>строго sequential</strong>. Даже 2–3 concurrent вызывает проблемы. Shared pipeline (<code>stage-a-batch*.sh</code>) sequential by design.</p>
+      </div>
+
+      <div class="card warn">
+        <h3>12. curl упал, но output всё равно есть</h3>
+        <p><strong>Хорошая новость:</strong> agent пишет в workspace через <code>write_file</code> <strong>во время</strong> run'а. Файл уже на диске контейнера.</p>
+        <p><strong>Recovery:</strong></p>
+<pre><code>NEWEST=$(docker exec deer-flow-langgraph sh -c 'ls -t /app/backend/.deer-flow/threads/ | head -1')
+NEWEST_FILE=$(docker exec deer-flow-langgraph sh -c "ls /app/backend/.deer-flow/threads/${NEWEST}/user-data/outputs/ | head -1")
+docker cp "deer-flow-langgraph:/app/backend/.deer-flow/threads/${NEWEST}/user-data/outputs/${NEWEST_FILE}" "/tmp/${NEWEST_FILE}"</code></pre>
+        <p>Shared pipeline скрипты делают это автоматически.</p>
+      </div>
+
+      <div class="card warn">
+        <h3>13. DeerFlow не поднялся после reboot</h3>
+<pre><code>cd "C:\Users\{user}\.claude\seomachine\deer-flow-main"
+docker ps --filter name=deer-flow-    # должны быть 4 контейнера Up
+make docker-start
+curl http://localhost:2026/api/health # {"status":"ok"}</code></pre>
+        <p>Если Docker Desktop не запущен — открыть из меню Пуск, ждать зелёного кита в трее.</p>
+      </div>
+
+      <h2>Таблицы не помещаются на мобильных</h2>
+
+      <div class="card warn">
+        <h3>14. Данные-таблица overflow'ит viewport на tablet</h3>
+        <p><strong>Симптом:</strong> на 768–1024px <code>.data-table</code> вылезает за <code>.wrap</code>, page получает horizontal scroll.</p>
+        <p><strong>Причина:</strong> один из двух сценариев:</p>
+        <ol>
+          <li>Нет wrapper'а вообще.</li>
+          <li>Есть wrapper с <code>overflow-x: auto</code>, но у таблицы нет <code>min-width</code> — она сжимается, скролл не триггерится, колонки становятся нечитаемыми.</li>
+        </ol>
+        <p><strong>Правило</strong> (в каждом проекте):</p>
+<pre><code>&lt;div class="table-scroll"&gt;
+  &lt;table class="data-table"&gt;...&lt;/table&gt;
+&lt;/div&gt;</code></pre>
+        <p>CSS в <code>components.css</code>:</p>
+<pre><code>.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.data-table {
+  width: 100%;
+  min-width: 640px;    /* КЛЮЧЕВОЕ — без этого таблица не триггерит скролл */
+}</code></pre>
+        <p>Автоматизация: <code>scripts/wrap-tables.js</code> — idempotent, оборачивает все <code>&lt;table class="data-table"&gt;</code> в <code>.table-scroll</code>.</p>
+      </div>
+
+      <div class="card warn">
+        <h3>15. Длинные слова overflow'ят на tablet</h3>
+        <p><strong>Симптом:</strong> слова типа <code>haftungsbeschränkt</code> (18 символов), <code>Aktiengesellschaft</code> (18) при hero-display 56–72px в 7/12 column 411–525px — не помещаются.</p>
+        <p><strong>Фикс</strong> в <code>base.css</code>:</p>
+<pre><code>h1, h2, h3, h4, .hero-display {
+  overflow-wrap: break-word;
+  word-break: break-word;
+  hyphens: auto;
+}
+.prose, .step-desc, .faq-answer, .card p, .card h3 {
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+@media (max-width: 1024px) {
+  .hero-grid, .grid-7-5 { grid-template-columns: 1fr; }
+  .statute { white-space: normal; }
+}</code></pre>
+      </div>
+
+      <div class="card warn">
+        <h3>16. Big-number blocks overflow'ят на узких телефонах</h3>
+        <p><strong>Правило:</strong> на ≤768px collapse к <strong>single vertical stack</strong>, не 2 columns. Лучше вертикаль, чем клиппинг цифр.</p>
+<pre><code>@media (max-width: 768px) {
+  .bignum-row, .bignum-row--3 { grid-template-columns: 1fr; }
+}</code></pre>
+      </div>
+
+      <div class="card warn">
+        <h3>17. Новая секция стала full-bleed (не в <code>.wrap</code>)</h3>
+        <p>Правило: <strong>каждая секция</strong> оборачивается в <code>.section &gt; .wrap</code>:</p>
+<pre><code>&lt;section class="section"&gt;
+  &lt;div class="wrap"&gt;
+    &lt;!-- контент --&gt;
+  &lt;/div&gt;
+&lt;/section&gt;</code></pre>
+        <p>Единственное исключение — <code>.bleed-band</code> (полноэкранное фото-overlay).</p>
+      </div>
+
+      <h2>Контент</h2>
+
+      <div class="card danger">
+        <h3>18. Em-dashes <code>—</code> просочились в production</h3>
+        <p>Проверка:</p>
+<pre><code>grep -rn '—' output/**/*.html
+# должен быть пустой вывод</code></pre>
+        <p>Авто-фикс: <code>output/../remove_emdashes.js</code> — контекстная замена em-dash → запятая/точка/двоеточие.</p>
+        <p>Предотвращение: <code>seo-checklist-audit.js</code> блокирует deploy если находит em-dash в body.</p>
+      </div>
+
+      <div class="card danger">
+        <h3>19. FAQ HTML ≠ FAQPage JSON-LD</h3>
+        <p><strong>Симптом:</strong> Google Rich Results Test показывает, что <code>question[2]</code> в JSON-LD не находится на странице.</p>
+        <p><strong>Причина:</strong> отредактировали только <code>&lt;details&gt;</code> или только JSON-LD.</p>
+        <p><strong>Фикс:</strong> изменения вносятся <strong>одновременно</strong> в HTML и JSON-LD, слово-в-слово. summary === name, p === answer text.</p>
+      </div>
+
+      <div class="card warn">
+        <h3>20. Blog articles в sitemap, хотя не опубликованы</h3>
+        <p><strong>Причина:</strong> есть <strong>4 места</strong>, где должен быть отфильтрован URL неопубликованной статьи:</p>
+        <ol>
+          <li><code>output/blog/index.html</code> (hub card grid)</li>
+          <li><code>output/sitemap.xml</code></li>
+          <li><code>output/sitemap/index.html</code> (HTML sitemap)</li>
+          <li><code>&lt;meta name="robots"&gt;</code> в самой статье (<code>noindex,nofollow</code> до publish date)</li>
+        </ol>
+        <p><strong>Фикс:</strong> единый <code>scripts/publish-blog.js</code> + <code>blog-schedule.json</code>. Скрипт меняет все 4 места на каждом cron run.</p>
+      </div>
+
+      <h2>Немецкие города — orthography collision</h2>
+
+      <div class="card warn">
+        <h3>21. <code>/assets/photos/office-dusseldorf.jpg</code> → 404</h3>
+        <p><strong>Причина:</strong> HTML ссылается на <code>office-dusseldorf.jpg</code>, а файл лежит как <code>office-duesseldorf.jpg</code> (или наоборот).</p>
+        <p><strong>Правило:</strong> <strong>одно написание на весь проект</strong>. Предпочитаем английское (без umlauts):</p>
+        <ul>
+          <li>Düsseldorf → <code>dusseldorf</code></li>
+          <li>München → <code>munich</code></li>
+          <li>Köln → <code>cologne</code></li>
+        </ul>
+        <p>Проверка перед deploy:</p>
+<pre><code>grep -rln 'duesseldorf\|muenchen\|koeln' output/ --include="*.html"
+# должно быть пусто</code></pre>
+      </div>
+
+      <h2>Browser MCP не найден</h2>
+
+      <div class="card danger">
+        <h3>22. <code>/clone-website</code> падает: "Browser automation is required"</h3>
+        <p><strong>Причина:</strong> в сессии нет browser MCP (Chrome / Playwright / Puppeteer / Browserbase).</p>
+        <p>Проверка в сессии Claude Code — в списке available tools искать <code>mcp__chrome-*</code>, <code>mcp__playwright*</code>, <code>mcp__puppeteer*</code>.</p>
+        <p><strong>Варианты:</strong></p>
+        <ul>
+          <li><code>claude --chrome</code> (если сборка поддерживает)</li>
+          <li>Playwright MCP: <code>npm install -g @modelcontextprotocol/server-playwright</code> + блок в <code>~/.claude/config.json</code></li>
+          <li>Puppeteer MCP: <code>npm install -g @modelcontextprotocol/server-puppeteer</code></li>
+        </ul>
+        <p><strong>Fallback</strong> (<strong>временная мера</strong>): text-based extraction через curl + grep. Выход ложится в <code>drafts/design-harvest/{hostname}/audit.md</code> с пометкой <code>[curl-fallback]</code>.</p>
+      </div>
+
+      <h2>Общий принцип</h2>
+      <p>Когда что-то сломалось:</p>
+      <ol>
+        <li><strong>Не игнорируйте warnings.</strong> В Git, в <code>seo-checklist-audit.js</code>, в Actions runs.</li>
+        <li><strong>Проверьте <code>RULE-COMMON-PITFALLS.md</code></strong> — возможно, уже известно.</li>
+        <li><strong>Воспроизведите локально.</strong> "Systematic debugging": reproduce → isolate → root cause → fix.</li>
+        <li><strong>Добавьте запись сюда</strong> после решения — следующий сотрудник не будет мучиться так же.</li>
+      </ol>
+      <p>Для новых багов используйте триггер-скилл <code>superpowers:systematic-debugging</code> — он автоматически активируется при любом "help, broken" и ведёт через 4 фазы.</p>
+
+    </article>
+
+    <nav class="prev-next">
+      <a class="prev" href="09-deployment.html"><span class="label">← Prev</span><span class="title">09. Деплой</span></a>
+      <a class="next" href="11-glossary.html"><span class="label">Next →</span><span class="title">11. Словарь терминов</span></a>
+    </nav>
+
+  </main>
+</div>
+
+<script src="onboarding.js"></script>
+</body>
+</html>

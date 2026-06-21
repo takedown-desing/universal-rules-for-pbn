@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>11. Словарь терминов · Onboarding</title>
+  <link rel="stylesheet" href="onboarding.css">
+</head>
+<body>
+
+<header class="top">
+  <button class="burger" aria-label="Menu" onclick="document.querySelector('.sidebar').classList.toggle('open')">☰</button>
+  <a class="logo" href="index.html">Onboarding<span class="dot">.</span></a>
+  <span class="meta">11 · Словарь терминов</span>
+</header>
+
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="sec-label">Базовое</div>
+    <ol>
+      <li><a href="00-overview.html"><span class="num">00</span>Обзор студии</a></li>
+      <li><a href="01-machine-setup.html"><span class="num">01</span>Подготовка компьютера</a></li>
+      <li><a href="02-folder-structure.html"><span class="num">02</span>Карта папок</a></li>
+      <li><a href="03-tools.html"><span class="num">03</span>Инструменты + git</a></li>
+    </ol>
+    <div class="sec-label">Конвейер</div>
+    <ol>
+      <li><a href="04-pipeline-overview.html"><span class="num">04</span>Gate 0 → Gate 4</a></li>
+      <li><a href="05-new-site-walkthrough.html"><span class="num">05</span>Запуск нового сайта</a></li>
+      <li><a href="06-page-creation-deepdive.html"><span class="num">06</span>Создание страницы</a></li>
+      <li><a href="07-design-workflow.html"><span class="num">07</span>Дизайн-workflow</a></li>
+    </ol>
+    <div class="sec-label">Инфраструктура</div>
+    <ol>
+      <li><a href="08-knowledge-base.html"><span class="num">08</span>База знаний (olw)</a></li>
+      <li><a href="09-deployment.html"><span class="num">09</span>Деплой</a></li>
+      <li><a href="10-troubleshooting.html"><span class="num">10</span>Troubleshooting</a></li>
+    </ol>
+    <div class="sec-label">Справочники</div>
+    <ol>
+      <li><a class="current" href="11-glossary.html"><span class="num">11</span>Словарь терминов</a></li>
+      <li><a href="12-daily-checklist.html"><span class="num">12</span>Ежедневный чеклист</a></li>
+      <li><a href="13-rules-index.html"><span class="num">13</span>Индекс правил</a></li>
+    </ol>
+    <div class="sec-label">Форматы</div>
+    <ol>
+      <li><a href="index.html"><span class="num">H</span>Hub</a></li>
+      <li><a href="onboarding-full.html"><span class="num">F</span>Full single-file</a></li>
+    </ol>
+  </aside>
+
+  <main>
+
+    <nav class="breadcrumbs">
+      <a href="index.html">Onboarding</a> <span class="sep">/</span> 11. Словарь терминов
+    </nav>
+
+    <article>
+
+      <h1>11. Словарь терминов</h1>
+
+      <p>Словарь кратких определений для терминов, которые встречаются в правилах и в ежедневной работе.</p>
+
+      <h2>A–B</h2>
+      <p><strong><code>@import</code> (CLAUDE.md)</strong> — абсолютный путь к правилу из <code>universal-rules\</code>, который Claude Code автоматически подгружает в контекст при старте сессии. Позволяет обновлять правила в canonical месте, не копируя их в каждый проект.</p>
+      <p><strong>Anchor diversity</strong> — разнообразие anchor text'ов во внутренних ссылках: exact match 10–20%, partial 30–40%, branded, generic, long-tail. Защищает от over-optimization penalty.</p>
+      <p><strong>Anchor query</strong> — якорный запрос, от которого стартует keyword research. Обычно 4–6 штук, самые типовые для ниши.</p>
+      <p><strong>Batch research pipeline</strong> — shared скрипты в <code>universal-rules\scripts\deep-research\</code>, позволяющие прогнать Gate 1 research по 10–30 страницам последовательно через DeerFlow.</p>
+      <p><strong>Bleed-band</strong> — единственная секция, которая может выходить за <code>.wrap</code> (max-width 1280px). Полноэкранное фото-overlay с inner max-width для текста.</p>
+      <p><strong>Brainstorming (skill)</strong> — <code>superpowers:brainstorming</code>. Автоматически активируется при любой creative-задаче.</p>
+      <p><strong>Brief</strong> — файл <code>drafts/briefs/{slug}.md</code>, единственный источник правды по фактам для страницы.</p>
+
+      <h2>C</h2>
+      <p><strong>Canonical</strong> — <code>&lt;link rel="canonical"&gt;</code> в <code>&lt;head&gt;</code>, указывающий на сам URL страницы (self-canonical). Защищает от дублей.</p>
+      <p><strong>Canonical universal-rules</strong> — master-копия правил, живёт в одном месте: <code>C:\...\seomachine\universal-rules\</code>. В проекты <strong>не копируется</strong>, ссылается через <code>@import</code>.</p>
+      <p><strong>Checklist (SEO)</strong> — <code>SEO-CHECKLIST.md</code>, 11 critical blockers на каждую страницу перед deploy.</p>
+      <p><strong>Cluster</strong> — запись в <code>research/clusters/CLUSTERS.md</code>. Один кластер = одна страница. Содержит <code>[cluster_id, primary_kw, intent, page_type, url_slug, status]</code>.</p>
+      <p><strong>Cluster_id</strong> — уникальный идентификатор кластера, используется как namespace для всех артефактов страницы.</p>
+      <p><strong>Cloner (ai-website-cloner)</strong> — template Next.js + скилл <code>/clone-website</code>, делает reconnaissance дизайна конкурентов через browser MCP. Используем только Phase 1–3.</p>
+      <p><strong>Compounding effect (в wiki)</strong> — каждый новый raw-материал делает wiki умнее. Rejection feedback сохраняется в state.db.</p>
+      <p><strong>Content subagent</strong> — один из параллельных subagents на Stage C. Получает brief + structure + deep-research + design-system, выдаёт production-ready HTML.</p>
+
+      <h2>D</h2>
+      <p><strong>DataForSEO</strong> — API для SERP-data, keyword volumes, CPC, related keywords.</p>
+      <p><strong>Deep-research (skill / tool)</strong> — DeerFlow — локальный автономный research agent, делает web-search + scrape + synthesis.</p>
+      <p><strong>DeerFlow</strong> — open-source super agent harness от ByteDance. Работает как Docker-сервис на localhost:2026.</p>
+      <p><strong>DESIGN.md</strong> — проектный визуальный контракт. Tokens + components + breakpoints + "Что NOT делать". 3000–8000 токенов.</p>
+      <p><strong>Design-reference (tag)</strong> — в <code>master.md §Competitors</code> — тег <code>[design-reference]</code> у URL означает, что его читает клонер на Gate 2.5.</p>
+      <p><strong>Dispatching-parallel-agents (skill)</strong> — <code>superpowers:dispatching-parallel-agents</code>. Запускает 2+ independent subagent'ов параллельно.</p>
+
+      <h2>E</h2>
+      <p><strong>EEAT</strong> — Experience / Expertise / Authority / Trust. Google-framework для ranking-signals. Реализуется как HTML + schema блоки: "From our practice", visible byline, reviewed-by, 6–12 outbound auth-links, footer с legal entity.</p>
+      <p><strong>En-dash (<code>–</code>, U+2013)</strong> — разрешён <strong>ТОЛЬКО</strong> для числовых диапазонов (<code>3–6 months</code>). Отличается от em-dash (<code>—</code>, U+2014), который запрещён.</p>
+
+      <h2>F</h2>
+      <p><strong>Facts pack</strong> — <code>research/facts-&lt;jurisdiction&gt;.md</code>, сводный файл всех цифр / дат / статей закона по юрисдикции.</p>
+      <p><strong>FAQPage (schema)</strong> — JSON-LD для FAQ-секции, каждый вопрос = <code>mainEntity[i]</code>. HTML FAQ и JSON-LD <strong>синхронизированы слово-в-слово</strong>.</p>
+      <p><strong>Featured snippet</strong> — блок Google выше органических результатов. Форматы: paragraph (40–60 слов), list (4–8), table (2–6×3–10).</p>
+      <p><strong>First-party source</strong> — первоисточник: регулятор, статут, gov-портал, gazette, налоговая служба. НЕ блоги конкурентов.</p>
+      <p><strong>Flag palette</strong> — палитра из официального Pantone флага страны, применяется на geo-anchored проектах.</p>
+
+      <h2>G</h2>
+      <p><strong>Gate</strong> — пропускной пункт в pipeline. Gate 0 (clusters) → Gate 1 (research) → Gate 2 (brief) → Gate 2.5 (design reconnaissance) → Gate 3 (structure) → Gate 4 (content/HTML). Каждый имеет артефакт-выход.</p>
+      <p><strong>Gate 2.5</strong> — Design reconnaissance. Параллельно Gate 2, обязательна если в <code>master.md §Competitors</code> есть ≥2 <code>[design-reference]</code>.</p>
+      <p><strong>Geo-anchored project</strong> — проект, привязанный к конкретной стране/региону/юрисдикции. Для таких включается <code>RULE-THEMATIC-DESIGN</code>.</p>
+      <p><strong>GitHub Actions workflow</strong> — YAML-файл в <code>.github/workflows/</code>, определяющий что запускается на какой git event.</p>
+      <p><strong>Golden rule</strong> — при написании страницы все цифры/даты/статьи берутся <strong>исключительно из брифа</strong>.</p>
+
+      <h2>H</h2>
+      <p><strong>Harvest</strong> — процесс копирования design artefacts из scratch-папки клонера в клиентский проект: <code>{client}/drafts/design-harvest/competitorX/</code>.</p>
+      <p><strong>Heartbeat</strong> — механизм мониторинга агентов в Paperclip: регулярный "я жив" сигнал.</p>
+      <p><strong>Honeypot</strong> — скрытое поле формы (<code>display:none</code>), заполненное ботом. Если заполнено — тихий 200 OK.</p>
+
+      <h2>I</h2>
+      <p><strong>@id (JSON-LD)</strong> — уникальный идентификатор node в <code>@graph</code>. Сохраняется стабильным между refresh'ами.</p>
+      <p><strong>In-flight QA</strong> — проверка на ходу, между подзадачами. На клонере: QA extraction после каждого Phase 3 до harvest'а.</p>
+      <p><strong>Inspiration system</strong> — готовый <code>DESIGN.md</code> из <code>awesome-design-md\design-md\&lt;name&gt;\</code>. Pick 2–3 → blend → синтез.</p>
+      <p><strong>Intent</strong> — search intent: informational / navigational / commercial / transactional. Определяется на Gate 0 для каждого кластера.</p>
+      <p><strong>Interlinking</strong> — внутренние ссылки сайта. Файл <code>INTERLINKING.md</code> описывает inbound + outbound для каждой страницы.</p>
+
+      <h2>J</h2>
+      <p><strong>JSON-LD <code>@graph</code></strong> — массив Schema.org объектов в одном <code>&lt;script type="application/ld+json"&gt;</code>. Включает Organization + WebPage + BreadcrumbList + page-specific + ссылки через <code>@id</code>.</p>
+
+      <h2>K</h2>
+      <p><strong>KB</strong> — knowledge-base, общий wiki vault в <code>seomachine\knowledge-base\</code>.</p>
+      <p><strong>Keyword clustering (Gate 0)</strong> — группировка keywords по SERP-overlap (обычно ≥5 общих URL в top-10 = один кластер).</p>
+
+      <h2>M</h2>
+      <p><strong>Master.md</strong> — единый источник правды по проекту: <code>§Client Brief</code>, <code>§Competitors</code>, <code>§Deployment</code>.</p>
+      <p><strong>Microdata / микроразметка</strong> — устаревший синоним schema.org. Мы используем JSON-LD.</p>
+      <p><strong>Multilang track</strong> — Track 3 параллельной работы: перевод готового сайта на другую locale через subagent'ов.</p>
+
+      <h2>O</h2>
+      <p><strong>olw</strong> — obsidian-llm-wiki, CLI-инструмент для компиляции raw-материалов в wiki.</p>
+      <p><strong>Org chart (Paperclip)</strong> — виртуальная структура компании агентов с ролями, бюджетами, task-ticket'ами.</p>
+      <p><strong>Outbound auth-links</strong> — внешние ссылки на Tier-1 источники (регулятор / gov). Минимум 6–12 на YMYL-страницу, с <code>rel="nofollow noopener"</code> и deep-link.</p>
+
+      <h2>P</h2>
+      <p><strong>Paperclip</strong> — open-source оркестратор AI-компаний. Source лежит в <code>seomachine\paperclip-master\</code>, <strong>не установлен</strong>. Будет нужен при 5+ клиентах.</p>
+      <p><strong>Partial</strong> — shared HTML-фрагмент (header / footer / SVG sprite / head-assets). Inline'ится в production HTML через <code>scripts/build-partials.js</code> по marker-парам.</p>
+      <p><strong>PERSONAS.md</strong> — проектный файл с описанием авторов/reviewer'ов для EEAT.</p>
+      <p><strong>Pre-deploy gate</strong> — <code>scripts/seo-checklist-audit.js</code>. Проверяет 11 blockers + drift. Exit !=0 — деплой не происходит.</p>
+      <p><strong>Prescribed-peer strategy</strong> — v2 промт для DeerFlow. Вместо "найди SERP top-10" — передаём список peer-доменов.</p>
+
+      <h2>R</h2>
+      <p><strong>Refresh mode</strong> — режим content-subagent'a для Track 2 (обновление старых страниц). Preserves <code>@id</code>, canonical, <code>datePublished</code>; обновляет <code>dateModified</code>.</p>
+      <p><strong>Resend</strong> — SaaS для транзакционных e-mail. Используется в форме обратной связи.</p>
+      <p><strong>Rich Results</strong> — расширенные snippets Google (FAQ, Breadcrumbs, How-To, Recipes, Products).</p>
+
+      <h2>S</h2>
+      <p><strong>Schema decision</strong> — процесс выбора типа Schema.org для страницы по <code>RULE-SCHEMA-DECISION.md</code>.</p>
+      <p><strong>Scratch-copy</strong> — временная рабочая копия template'а (обычно клонера) для работы в изоляции.</p>
+      <p><strong>SERP-overlap</strong> — мера похожести двух keywords: сколько URL в топ-10 совпадает. ≥5 = один кластер.</p>
+      <p><strong>Slug</strong> — URL-безопасный идентификатор страницы: <code>company-formation-x</code>.</p>
+      <p><strong>Stage A / B / C</strong> — три стадии трёх-стадийного pipeline:</p>
+      <ul>
+        <li>Stage A = Gate 1 Research через DeerFlow, sequential</li>
+        <li>Stage B = Gate 3 Structure через dispatching-parallel-agents, batch 4–6</li>
+        <li>Stage C = Gate 4 Content/HTML через dispatching-parallel-agents, batch 2–3</li>
+      </ul>
+      <p><strong>Structure subagent</strong> — один из subagent'ов на Stage B. Получает полный промт + бриф + deep-research + context, выдаёт <code>research/structures/{slug}.md</code>.</p>
+      <p><strong>Subagent</strong> — временный изолированный Claude-instance, запускаемый через <code>dispatching-parallel-agents</code>. Получает свою задачу + свой контекст, возвращает результат.</p>
+      <p><strong>Superpowers</strong> — plugin из 14 скиллов (obra, Anthropic marketplace), срабатывает автоматически по триггерам.</p>
+
+      <h2>T</h2>
+      <p><strong>Template (в universal-rules\templates\)</strong> — готовые шаблоны: <code>CLAUDE-template.md</code>, <code>master-template.md</code>, <code>*-subagent-prompt.md</code>.</p>
+      <p><strong>Thematic design</strong> — <code>RULE-THEMATIC-DESIGN.md</code>. Для geo-anchored проектов: flag palette + country-themed imagery.</p>
+      <p><strong>Three-stage pipeline</strong> — see Stage A/B/C.</p>
+      <p><strong>Tier-1 source</strong> — первичный авторитетный источник: регулятор, закон, gov-портал. Для outbound auth-links и inline citations.</p>
+      <p><strong>Token (design)</strong> — CSS custom property в <code>DESIGN.md</code>: <code>--color-accent</code>, <code>--space-fluid-md</code>, <code>--font-sans</code>.</p>
+      <p><strong>Token (Cloudflare API)</strong> — scoped API-токен Cloudflare для конкретного проекта. Не переиспользуется.</p>
+      <p><strong>Track 1/2/3/4</strong> — дополнительные parallelization workflows:</p>
+      <ul>
+        <li>Track 1 Site-wide SEO audit (batch 4–6)</li>
+        <li>Track 2 Content refresh (batch 2–3)</li>
+        <li>Track 3 Multilang translation (batch 2–3)</li>
+        <li>Track 4 Author bios (batch 4–6)</li>
+      </ul>
+      <p><strong>Turnstile</strong> — Cloudflare anti-bot (замена reCAPTCHA). Интегрируется в форму через <code>&lt;div data-sitekey="..."&gt;</code> + server-side verify.</p>
+
+      <h2>V</h2>
+      <p><strong>Vault (в olw)</strong> — корневая папка wiki: <code>raw/</code> + <code>wiki/</code> + <code>wiki.toml</code> + <code>.olw/state.db</code>.</p>
+      <p><strong>Verification (skill)</strong> — <code>superpowers:verification-before-completion</code>. Автоматически при "готово". Требует реальной проверки.</p>
+      <p><strong>VERIFY (marker)</strong> — флаг в контенте, означающий "факт не верифицирован". Каждый <code>[VERIFY]</code> в финальной prose — провал discipline.</p>
+      <p><strong>v1 / v2 prompt (DeerFlow)</strong> — две версии шаблона: v1 open-SERP (commercial narrow queries), v2 prescribed-peer (hub/broad queries).</p>
+
+      <h2>W</h2>
+      <p><strong>Whitelist (outbound)</strong> — <code>AUTHORITY-SOURCES.md</code> проекта — список доменов, которые разрешено ставить как outbound auth-link.</p>
+      <p><strong>Wiki</strong> — компилированные статьи в <code>knowledge-base/wiki/*.md</code>, cross-linked через <code>[[wikilinks]]</code>.</p>
+      <p><strong>Wikilinks (<code>[[Concept]]</code>)</strong> — связи между wiki-статьями в Obsidian-синтаксисе.</p>
+
+    </article>
+
+    <nav class="prev-next">
+      <a class="prev" href="10-troubleshooting.html"><span class="label">← Prev</span><span class="title">10. Troubleshooting</span></a>
+      <a class="next" href="12-daily-checklist.html"><span class="label">Next →</span><span class="title">12. Ежедневный чеклист</span></a>
+    </nav>
+
+  </main>
+</div>
+
+<script src="onboarding.js"></script>
+</body>
+</html>

@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>03. Инструменты · Onboarding</title>
+  <link rel="stylesheet" href="onboarding.css">
+</head>
+<body>
+
+<header class="top">
+  <button class="burger" aria-label="Menu" onclick="document.querySelector('.sidebar').classList.toggle('open')">☰</button>
+  <a class="logo" href="index.html">Onboarding<span class="dot">.</span></a>
+  <span class="meta">03 · Инструменты и git-источники</span>
+</header>
+
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="sec-label">Базовое</div>
+    <ol>
+      <li><a href="00-overview.html"><span class="num">00</span>Обзор студии</a></li>
+      <li><a href="01-machine-setup.html"><span class="num">01</span>Подготовка компьютера</a></li>
+      <li><a href="02-folder-structure.html"><span class="num">02</span>Карта папок</a></li>
+      <li><a class="current" href="03-tools.html"><span class="num">03</span>Инструменты + git</a></li>
+    </ol>
+    <div class="sec-label">Конвейер</div>
+    <ol>
+      <li><a href="04-pipeline-overview.html"><span class="num">04</span>Gate 0 → Gate 4</a></li>
+      <li><a href="05-new-site-walkthrough.html"><span class="num">05</span>Запуск нового сайта</a></li>
+      <li><a href="06-page-creation-deepdive.html"><span class="num">06</span>Создание страницы</a></li>
+      <li><a href="07-design-workflow.html"><span class="num">07</span>Дизайн-workflow</a></li>
+    </ol>
+    <div class="sec-label">Инфраструктура</div>
+    <ol>
+      <li><a href="08-knowledge-base.html"><span class="num">08</span>База знаний (olw)</a></li>
+      <li><a href="09-deployment.html"><span class="num">09</span>Деплой</a></li>
+      <li><a href="10-troubleshooting.html"><span class="num">10</span>Troubleshooting</a></li>
+    </ol>
+    <div class="sec-label">Справочники</div>
+    <ol>
+      <li><a href="11-glossary.html"><span class="num">11</span>Словарь терминов</a></li>
+      <li><a href="12-daily-checklist.html"><span class="num">12</span>Ежедневный чеклист</a></li>
+      <li><a href="13-rules-index.html"><span class="num">13</span>Индекс правил</a></li>
+    </ol>
+    <div class="sec-label">Форматы</div>
+    <ol>
+      <li><a href="index.html"><span class="num">H</span>Hub</a></li>
+      <li><a href="onboarding-full.html"><span class="num">F</span>Full single-file</a></li>
+    </ol>
+  </aside>
+
+  <main>
+
+    <nav class="breadcrumbs">
+      <a href="index.html">Onboarding</a> <span class="sep">/</span> 03. Инструменты
+    </nav>
+
+    <article>
+
+      <h1>03. Инструменты: что за что отвечает</h1>
+
+      <p>Этот файл — справочник всех инструментов нашего конвейера. Читайте по диагонали, возвращайтесь сюда когда нужно вспомнить "а чем вообще это делается?".</p>
+
+      <h2>Полная таблица</h2>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Инструмент</th><th>Роль</th><th>Git / источник</th><th>Где живёт</th><th>Как обновлять</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Claude Code</strong></td><td>Главный AI-CLI, выполняет всю работу</td><td><a href="https://docs.anthropic.com/en/docs/claude-code">docs.anthropic.com</a></td><td>глобально (<code>npm -g</code>)</td><td><code>npm update -g @anthropic-ai/claude-code</code></td></tr>
+            <tr><td><strong>Superpowers plugin</strong></td><td>14 скиллов дисциплины поверх Claude Code</td><td><a href="https://claude.com/plugins/superpowers">claude.com/plugins/superpowers</a></td><td>внутри Claude Code</td><td><code>/plugin update superpowers@claude-plugins-official</code></td></tr>
+            <tr><td><strong>DeerFlow</strong></td><td>Autonomous research agent (deep web research)</td><td><a href="https://github.com/bytedance/deer-flow">github.com/bytedance/deer-flow</a></td><td><code>seomachine\deer-flow-main\</code></td><td><code>git pull</code> в source + <code>make docker-init</code></td></tr>
+            <tr><td><strong>ai-website-cloner</strong></td><td>Extract design language с сайтов конкурентов</td><td><a href="https://github.com/JCodesMore/ai-website-cloner-template">github.com/JCodesMore/ai-website-cloner-template</a></td><td><code>seomachine\ai-website-cloner\</code></td><td><code>git pull</code></td></tr>
+            <tr><td><strong>awesome-design-md</strong></td><td>Библиотека 66+ inspiration DESIGN.md</td><td><a href="https://github.com/VoltAgent/awesome-design-md">github.com/VoltAgent/awesome-design-md</a></td><td><code>seomachine\awesome-design-md\</code></td><td><code>git pull</code></td></tr>
+            <tr><td><strong>obsidian-llm-wiki (olw)</strong></td><td>Компилирует raw-заметки в cross-linked wiki</td><td><a href="https://github.com/kytmanov/obsidian-llm-wiki-local">github.com/kytmanov/obsidian-llm-wiki-local</a></td><td>pip install</td><td><code>pip install -U obsidian-llm-wiki</code></td></tr>
+            <tr><td><strong>Ollama</strong></td><td>Локальная LLM (для olw, без интернета)</td><td><a href="https://ollama.com/download/windows">ollama.com</a></td><td>Windows-приложение</td><td>через сам Ollama</td></tr>
+            <tr><td><strong>Paperclip</strong> (не установлен)</td><td>Оркестратор AI-команд (tickets, budgets, heartbeats)</td><td><a href="https://github.com/paperclipai/paperclip">github.com/paperclipai/paperclip</a></td><td><code>seomachine\paperclip-master\</code></td><td><code>pnpm install</code> когда нужен</td></tr>
+            <tr><td><strong>Cloudflare Pages</strong></td><td>Hosting production-сайтов</td><td><a href="https://pages.cloudflare.com/">pages.cloudflare.com</a></td><td>облако</td><td>—</td></tr>
+            <tr><td><strong>Wrangler CLI</strong></td><td>Client для Cloudflare Pages / Workers</td><td><a href="https://developers.cloudflare.com/workers/wrangler/">developers.cloudflare.com/workers/wrangler</a></td><td>глобально (<code>npm -g</code>)</td><td><code>npm update -g wrangler</code></td></tr>
+            <tr><td><strong>GitHub</strong></td><td>Хранение кода, CI/CD через Actions</td><td><a href="https://github.com/">github.com</a></td><td>облако</td><td>—</td></tr>
+            <tr><td><strong>GitHub CLI (gh)</strong></td><td>CLI для GitHub (secrets, repos, PRs)</td><td><a href="https://cli.github.com/">cli.github.com</a></td><td>Windows MSI</td><td>новый MSI с сайта</td></tr>
+            <tr><td><strong>DataForSEO</strong></td><td>SERP-data, keywords API</td><td><a href="https://dataforseo.com/">dataforseo.com</a></td><td>облако</td><td>—</td></tr>
+            <tr><td><strong>Resend</strong></td><td>Транзакционные e-mail из форм</td><td><a href="https://resend.com/">resend.com</a></td><td>облако</td><td>—</td></tr>
+            <tr><td><strong>Cloudflare Turnstile</strong></td><td>Anti-bot для форм (замена reCAPTCHA)</td><td><a href="https://www.cloudflare.com/products/turnstile/">cloudflare.com/products/turnstile</a></td><td>облако</td><td>—</td></tr>
+            <tr><td><strong>Docker Desktop</strong></td><td>Контейнеризация (для DeerFlow)</td><td><a href="https://www.docker.com/products/docker-desktop/">docker.com</a></td><td>Windows MSI</td><td>через сам Docker</td></tr>
+            <tr><td><strong>Node.js</strong></td><td>Runtime для wrangler, cheerio, scripts</td><td><a href="https://nodejs.org/">nodejs.org</a></td><td>Windows MSI</td><td>LTS через сайт</td></tr>
+            <tr><td><strong>Python</strong></td><td>Runtime для olw, SEO-scripts, data_sources</td><td><a href="https://www.python.org/downloads/windows/">python.org</a></td><td>Windows installer</td><td>новый installer</td></tr>
+            <tr><td><strong>Git</strong></td><td>VCS</td><td><a href="https://git-scm.com/download/win">git-scm.com</a></td><td>Windows installer</td><td>через сам Git</td></tr>
+            <tr><td><strong>VS Code</strong></td><td>IDE</td><td><a href="https://code.visualstudio.com/">code.visualstudio.com</a></td><td>Windows installer</td><td>авто-обновление</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Что делает каждый слой</h2>
+
+      <h3>Ядро: Claude Code</h3>
+      <p>Читает ваши запросы на обычном языке, применяет правила из <code>universal-rules\</code>, пишет код, создаёт файлы, запускает команды в shell, делает git commits, деплоит.</p>
+      <p><strong>Критично:</strong> Claude Code не просто "chat + терминал", это <strong>агент со многими tools</strong>. Он может читать и писать файлы, запускать WebFetch, вызывать HTTP API (например, DeerFlow на localhost:2026), запускать subagents параллельно, делать deep research. Ваша задача — <strong>правильно задавать задачу и правильно ревьюить результат</strong>.</p>
+
+      <h3>Дисциплина: Superpowers plugin</h3>
+      <p>Набор <strong>14 скиллов</strong>, которые <strong>автоматически</strong> активируются по триггер-фразам:</p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Скилл</th><th>Когда срабатывает</th></tr></thead>
+          <tbody>
+            <tr><td><code>superpowers:brainstorming</code></td><td>любая creative-задача ("давай сделаем X", "add feature Y")</td></tr>
+            <tr><td><code>superpowers:writing-plans</code></td><td>многошаговая задача — Claude разбивает на task-листы 2–5 мин</td></tr>
+            <tr><td><code>superpowers:executing-plans</code></td><td>исполнение готового плана в отдельной сессии с чекпоинтами</td></tr>
+            <tr><td><code>superpowers:subagent-driven-development</code></td><td>исполнение плана с независимыми задачами в текущей сессии</td></tr>
+            <tr><td><code>superpowers:dispatching-parallel-agents</code></td><td>≥2 независимых задач — запускаются параллельно</td></tr>
+            <tr><td><code>superpowers:test-driven-development</code></td><td>любая feature / bugfix — Red → Green → Refactor</td></tr>
+            <tr><td><code>superpowers:systematic-debugging</code></td><td>любой баг — 4 фазы: reproduce → isolate → root cause → fix</td></tr>
+            <tr><td><code>superpowers:verification-before-completion</code></td><td>"готово" — требует реальную проверку, не "compile passed"</td></tr>
+            <tr><td><code>superpowers:using-git-worktrees</code></td><td>feature-работа с изоляцией от main</td></tr>
+            <tr><td><code>superpowers:finishing-a-development-branch</code></td><td>implementation complete — решает merge/PR/cleanup</td></tr>
+            <tr><td><code>superpowers:requesting-code-review</code></td><td>перед merge — проверка работы</td></tr>
+            <tr><td><code>superpowers:receiving-code-review</code></td><td>пришёл review-feedback — verify before blind-agreeing</td></tr>
+            <tr><td><code>superpowers:using-superpowers</code></td><td>старт сессии — "как находить и использовать скиллы"</td></tr>
+            <tr><td><code>superpowers:writing-skills</code></td><td>создать собственный скилл</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Вам ничего не нужно делать руками — они сами активируются, когда видят триггер в вашем сообщении. Полный список и логика — в <code>RULE-SUPERPOWERS.md</code>.</p>
+
+      <h3>Research: DeerFlow</h3>
+      <p>Запускается один раз на компе, слушает на <code>http://localhost:2026</code>. Оркестрирует sub-agents, делает web-search, читает сайты и PDF, собирает факты, пишет структурированный отчёт.</p>
+      <p><strong>Use cases:</strong></p>
+      <ul>
+        <li>"Исследуй новый домен клиента — что продают, кто аудитория, tone of voice".</li>
+        <li>"Собери 20 deep-research документов для 20 новых страниц проекта" (batch mode).</li>
+        <li>"Построй профиль T1-конкурента" (быстрее, чем ручной scrape).</li>
+      </ul>
+      <p><strong>Команды:</strong></p>
+<pre><code>cd "C:\Users\{user}\.claude\seomachine\deer-flow-main"
+make docker-start    # запустить
+make docker-stop     # остановить
+make doctor          # диагностика
+curl http://localhost:2026/api/health   # health check</code></pre>
+      <p>Выход DeerFlow → <code>knowledge-base/raw/&lt;topic&gt;/deerflow-&lt;date&gt;.md</code> → olw ingest → wiki.</p>
+      <div class="card warn"><strong>Важно:</strong> у DeerFlow 2.0 dev-mode есть несколько багов (memory-leak между run'ами, recursion loop на broad queries, parallel overload). Фиксы обязательны — подробно в <code>RULE-DEEP-RESEARCH.md</code> §KNOWN BUGS.</div>
+
+      <h3>Design reconnaissance: ai-website-cloner</h3>
+      <p>Скилл <code>/clone-website &lt;urls&gt;</code> — Claude идёт в Chrome (через MCP), делает screenshot каждого URL, извлекает design tokens (цвета в oklch, шрифты, spacing scale, shadows, radii), описывает компоненты.</p>
+      <p><strong>Не запускаем full end-to-end.</strong> Останавливаем после Phase 3 — дальше cloner генерит Next.js React-код, который нам не нужен (наши сайты статические).</p>
+      <p><strong>Workflow:</strong></p>
+      <ol>
+        <li>Scratch-копия <code>ai-website-cloner\</code> → <code>seomachine\projects\{client}-design-harvest-{competitor}\</code></li>
+        <li><code>npm install</code></li>
+        <li><code>/clone-website &lt;url1&gt; &lt;url2&gt; &lt;url3&gt; &lt;url4&gt; &lt;url5&gt;</code> (3–5 URL на конкурента)</li>
+        <li>Ждём Phase 1 → 2 → 3, <strong>STOP</strong></li>
+        <li>Harvest артефактов (<code>tokens.md</code>, <code>components.md</code>, <code>layout.md</code>) в <code>{client-project}/drafts/design-harvest/competitorX/</code></li>
+        <li>Удаляем scratch</li>
+      </ol>
+      <p>Детально — <a href="07-design-workflow.html">07-design-workflow</a> и <code>RULE-WEBSITE-CLONER.md</code>.</p>
+
+      <h3>База знаний: olw + Ollama (или Groq)</h3>
+      <p><strong>olw</strong> читает markdown-файлы из <code>knowledge-base/raw/</code>, извлекает концепты (например "VAT", "GmbH", "FINMA"), создаёт по каждому статью в <code>wiki/&lt;Concept&gt;.md</code> со ссылками <code>[[wikilinks]]</code> между ними.</p>
+      <p>Нужна LLM-модель для семантического анализа. Два пути:</p>
+
+      <h4>Путь A — Ollama (офлайн)</h4>
+<pre><code>ollama pull gemma3:4b qwen2.5:14b
+# В wiki.toml раскомментировать [ollama], удалить [provider]
+olw run --vault C:/Users/{user}/.claude/seomachine/knowledge-base</code></pre>
+
+      <h4>Путь B — Groq API (облако, бесплатный tier)</h4>
+<pre><code># Регистрация на https://console.groq.com → получить ключ
+# wiki.toml уже настроен под Groq, нужен только ключ в %APPDATA%\olw\config.toml
+olw setup   # визард</code></pre>
+
+      <p>Основные команды:</p>
+<pre><code>olw run --vault &lt;path&gt;       # полный pipeline: ingest → compile → lint → review
+olw review --vault &lt;path&gt;    # посмотреть drafts перед approve
+olw query "..." --vault &lt;path&gt;  # ответ на вопрос по wiki
+olw watch --vault &lt;path&gt;     # auto-pipeline на новые файлы
+olw undo --vault &lt;path&gt;      # откат последнего</code></pre>
+
+      <p>Подробнее — <a href="08-knowledge-base.html">08-knowledge-base</a> и <code>RULE-KNOWLEDGE-BASE.md</code>.</p>
+
+      <h3>Деплой: Cloudflare Pages + GitHub Actions</h3>
+      <p>Каждый клиентский сайт деплоится на Cloudflare Pages. GitHub Actions запускается на каждый push в <code>main</code>, собирает артефакты и вызывает wrangler для деплоя.</p>
+      <p><strong>Конвейер деплоя:</strong></p>
+<pre><code>node scripts/build-partials.js       # inline header/footer/sprite в HTML
+node scripts/add_schema.js           # inject JSON-LD @graph
+node scripts/generate_sitemap.js     # обновить sitemap.xml
+node scripts/generate_redirects.js   # обновить _redirects
+node scripts/seo-checklist-audit.js  # pre-deploy gate (0 issues)
+npx wrangler pages deploy output --project-name=&lt;name&gt; --branch=main</code></pre>
+      <p>Этот пайплайн запускается GitHub Actions — сам вручную обычно не запускаете. Детали — <a href="09-deployment.html">09-deployment</a>.</p>
+
+      <h3>SERP-data: DataForSEO</h3>
+      <p>API для SERP top-10, keyword volumes, CPC, competition, ranked-keywords, related-keywords. Используется на Gate 0 (кластеризация) и Gate 1 (research).</p>
+      <p>Ключи — общие студийные, выдаёт старший. В <code>.env</code>:</p>
+<pre><code>DATAFORSEO_LOGIN=...
+DATAFORSEO_PASSWORD=...</code></pre>
+      <p>Документация: <a href="https://docs.dataforseo.com/v3/">docs.dataforseo.com/v3</a></p>
+
+      <h3>Формы: Resend + Telegram + Cloudflare Turnstile</h3>
+      <p>На странице <code>/contact/</code> — форма. При submit:</p>
+      <ol>
+        <li><strong>Turnstile</strong> server-side verify (anti-bot).</li>
+        <li><strong>Honeypot</strong> field <code>website_secondary</code> — если заполнен, тихий 200.</li>
+        <li><strong>Resend API</strong> — отправляет письмо <code>from: info@&lt;client-domain&gt;</code> → <code>to: info@&lt;studio-email&gt;</code>.</li>
+        <li><strong>Telegram Bot API</strong> — параллельно шлёт в чат менеджера.</li>
+        <li>Ответ пользователю: 200 если хотя бы один канал сработал, 502 только если оба упали.</li>
+      </ol>
+      <p>Код формы — в <code>functions/api/contact.ts</code> (Cloudflare Pages Function). Детали — <code>RULE-FORMS.md</code>.</p>
+
+      <h3>Оркестратор: Paperclip (пока не ставим)</h3>
+      <p>Устанавливаем только когда: <strong>5+ активных клиентов</strong> ИЛИ <strong>много recurring tasks</strong> (daily rankings check, weekly content audit и т.д.). До этого — текущий workflow достаточен.</p>
+      <p>Когда будет нужно:</p>
+<pre><code>cd "C:\Users\{user}\.claude\seomachine\paperclip-master"
+pnpm install    # 300 MB deps, 3–5 мин
+pnpm dev        # API + UI на http://localhost:3100</code></pre>
+      <p>Детали — <code>RULE-PAPERCLIP.md</code>.</p>
+
+      <h2>Как всё это стыкуется</h2>
+<pre><code>                    ┌────────────┐
+                    │   Claude   │
+                    │    Code    │
+                    │  (CLI)     │
+                    └─────┬──────┘
+                          │ активирует автоматически
+                          ▼
+           ┌────────────────────────────┐
+           │     Superpowers (14)       │
+           │  brainstorming · TDD ·     │
+           │  dispatching-parallel ·    │
+           │  verification-before-done  │
+           └─────┬──────────────────────┘
+                 │
+   ┌─────────────┼──────────────┬─────────────┬─────────────┐
+   ▼             ▼              ▼             ▼             ▼
+ ┌─────┐    ┌───────┐     ┌─────────┐   ┌────────┐    ┌──────────┐
+ │Deer │    │clone  │     │  olw    │   │wrangler│    │data-for- │
+ │Flow │    │-website│    │ (wiki)  │   │ (CF)   │    │seo API   │
+ └──┬──┘    └───┬───┘     └────┬────┘   └───┬────┘    └────┬─────┘
+    │           │               │            │              │
+    ▼           ▼               ▼            ▼              ▼
+ research    design            knowledge   deploy         SERP
+ docs        tokens            wiki        prod           data</code></pre>
+      <p>Claude Code координирует всё. Остальные инструменты — его расширения.</p>
+
+      <h2>Что обновлять и как часто</h2>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Инструмент</th><th>Частота</th><th>Как</th></tr></thead>
+          <tbody>
+            <tr><td>Claude Code</td><td>1–2 раза в неделю</td><td><code>npm update -g @anthropic-ai/claude-code</code></td></tr>
+            <tr><td>Superpowers plugin</td><td>по обновлению</td><td><code>/plugin update superpowers@claude-plugins-official</code></td></tr>
+            <tr><td>DeerFlow</td><td>раз в месяц</td><td><code>git pull</code> + <code>make docker-init</code></td></tr>
+            <tr><td>ai-website-cloner</td><td>при ломке / новая Next.js</td><td><code>git pull</code></td></tr>
+            <tr><td>awesome-design-md</td><td>редко</td><td><code>git pull</code></td></tr>
+            <tr><td>olw</td><td>раз в месяц</td><td><code>pip install -U obsidian-llm-wiki</code></td></tr>
+            <tr><td>wrangler</td><td>раз в неделю</td><td><code>npm update -g wrangler</code></td></tr>
+            <tr><td>Ollama + модели</td><td>по выходу новых</td><td><code>ollama pull &lt;name&gt;:&lt;tag&gt;</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>universal-rules</strong> — обновляется постоянно студией, сотрудники просто делают <code>git pull</code> в этой папке раз в день.</p>
+
+    </article>
+
+    <nav class="prev-next">
+      <a class="prev" href="02-folder-structure.html"><span class="label">← Prev</span><span class="title">02. Карта папок</span></a>
+      <a class="next" href="04-pipeline-overview.html"><span class="label">Next →</span><span class="title">04. Gate 0 → Gate 4</span></a>
+    </nav>
+
+  </main>
+</div>
+
+<script src="onboarding.js"></script>
+</body>
+</html>

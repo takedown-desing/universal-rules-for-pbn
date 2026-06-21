@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>02. Карта папок · Onboarding</title>
+  <link rel="stylesheet" href="onboarding.css">
+</head>
+<body>
+
+<header class="top">
+  <button class="burger" aria-label="Menu" onclick="document.querySelector('.sidebar').classList.toggle('open')">☰</button>
+  <a class="logo" href="index.html">Onboarding<span class="dot">.</span></a>
+  <span class="meta">02 · Карта папок</span>
+</header>
+
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="sec-label">Базовое</div>
+    <ol>
+      <li><a href="00-overview.html"><span class="num">00</span>Обзор студии</a></li>
+      <li><a href="01-machine-setup.html"><span class="num">01</span>Подготовка компьютера</a></li>
+      <li><a class="current" href="02-folder-structure.html"><span class="num">02</span>Карта папок</a></li>
+      <li><a href="03-tools.html"><span class="num">03</span>Инструменты + git</a></li>
+    </ol>
+    <div class="sec-label">Конвейер</div>
+    <ol>
+      <li><a href="04-pipeline-overview.html"><span class="num">04</span>Gate 0 → Gate 4</a></li>
+      <li><a href="05-new-site-walkthrough.html"><span class="num">05</span>Запуск нового сайта</a></li>
+      <li><a href="06-page-creation-deepdive.html"><span class="num">06</span>Создание страницы</a></li>
+      <li><a href="07-design-workflow.html"><span class="num">07</span>Дизайн-workflow</a></li>
+    </ol>
+    <div class="sec-label">Инфраструктура</div>
+    <ol>
+      <li><a href="08-knowledge-base.html"><span class="num">08</span>База знаний (olw)</a></li>
+      <li><a href="09-deployment.html"><span class="num">09</span>Деплой</a></li>
+      <li><a href="10-troubleshooting.html"><span class="num">10</span>Troubleshooting</a></li>
+    </ol>
+    <div class="sec-label">Справочники</div>
+    <ol>
+      <li><a href="11-glossary.html"><span class="num">11</span>Словарь терминов</a></li>
+      <li><a href="12-daily-checklist.html"><span class="num">12</span>Ежедневный чеклист</a></li>
+      <li><a href="13-rules-index.html"><span class="num">13</span>Индекс правил</a></li>
+    </ol>
+    <div class="sec-label">Форматы</div>
+    <ol>
+      <li><a href="index.html"><span class="num">H</span>Hub</a></li>
+      <li><a href="onboarding-full.html"><span class="num">F</span>Full single-file</a></li>
+    </ol>
+  </aside>
+
+  <main>
+
+    <nav class="breadcrumbs">
+      <a href="index.html">Onboarding</a> <span class="sep">/</span> 02. Карта папок
+    </nav>
+
+    <article>
+
+      <h1>02. Карта папок <code>seomachine\</code></h1>
+
+      <p>Всё наше хозяйство живёт в одной корневой папке:</p>
+<pre><code>C:\Users\{user}\.claude\seomachine\</code></pre>
+      <p>У вас на компе имя пользователя может отличаться. Но путь <code>.claude\seomachine\</code> <strong>должен быть именно таким</strong> — на него ссылается множество правил и скриптов.</p>
+
+      <h2>Корневая структура</h2>
+<div class="tree"><span class="dir">seomachine/</span>
+│
+├── <span class="dir">universal-rules/</span>         <span class="cmt">★ правила + инструменты (не копируются в проекты)</span>
+│   ├── RULE-*.md            <span class="cmt">40+ правил по всем аспектам</span>
+│   ├── NEW-SITE-CHECKLIST.md
+│   ├── SEO-CHECKLIST.md
+│   ├── <span class="dir">promts/</span>              <span class="cmt">авторские промты SEO-стратега</span>
+│   ├── <span class="dir">templates/</span>           <span class="cmt">CLAUDE.md, master.md, subagent-prompts</span>
+│   ├── <span class="dir">scripts/</span>             <span class="cmt">shared Python/bash скрипты (DeerFlow pipeline)</span>
+│   ├── <span class="dir">ONBOARDING/</span>          <span class="star">★ эта папка — онбординг нового сотрудника</span>
+│   ├── seo_audit_checklist_drmax_2026.md
+│   └── README.md
+│
+├── <span class="dir">knowledge-base/</span>          <span class="cmt">общая wiki (один vault на всю студию)</span>
+│   ├── <span class="dir">raw/</span>                 <span class="cmt">исходники (PDF, брифы) клиентов и тем</span>
+│   ├── <span class="dir">wiki/</span>                <span class="cmt">auto-generated статьи + drafts</span>
+│   ├── .olw/state.db        <span class="cmt">SQLite состояние</span>
+│   └── wiki.toml            <span class="cmt">конфиг olw (какая модель, какой провайдер)</span>
+│
+├── <span class="dir">deer-flow-main/</span>          <span class="cmt">DeerFlow 2.0 (research agent)</span>
+│   ├── Makefile             <span class="cmt">make docker-start / make docker-stop</span>
+│   ├── config.yaml          <span class="cmt">модели и настройки</span>
+│   ├── .env                 <span class="cmt">ключи (Firecrawl, OpenRouter и т.д.)</span>
+│   └── backend/ frontend/ docker/
+│
+├── <span class="dir">ai-website-cloner/</span>       <span class="cmt">template клонера (Next.js), не трогать напрямую</span>
+│   ├── .claude/             <span class="cmt">прописан скилл /clone-website</span>
+│   ├── CLAUDE.md AGENTS.md SKILL.md
+│   └── src/ docs/ public/
+│
+├── <span class="dir">awesome-design-md/</span>       <span class="cmt">66+ готовых DESIGN.md (Apple, BMW, Stripe и т.д.)</span>
+│   ├── README.md            <span class="cmt">индекс всех систем по категориям</span>
+│   └── <span class="dir">design-md/&lt;name&gt;/</span>    <span class="cmt">папка каждой системы</span>
+│
+├── <span class="dir">paperclip-master/</span>        <span class="cmt">source оркестратора (НЕ УСТАНОВЛЕН по умолчанию)</span>
+│
+├── <span class="dir">obsidian-llm-wiki-local-master/</span>  <span class="cmt">source olw (установлен через pip)</span>
+│
+└── <span class="dir">&lt;client-project-X&gt;/</span>     <span class="cmt">папки клиентских проектов</span>
+    ├── CLAUDE.md            <span class="cmt">проектная инструкция для Claude (@imports universal-rules)</span>
+    ├── master.md            <span class="cmt">бриф клиента + конкуренты + deployment credentials</span>
+    ├── DESIGN.md            <span class="cmt">визуальная дизайн-система проекта</span>
+    ├── .env                 <span class="cmt">credentials (gitignored)</span>
+    ├── <span class="dir">output/</span>              <span class="cmt">production HTML (что деплоится)</span>
+    ├── <span class="dir">research/</span>            <span class="cmt">clusters, deep-research, structures, facts</span>
+    ├── <span class="dir">drafts/</span>              <span class="cmt">work-in-progress брифы, design-harvest</span>
+    ├── <span class="dir">context/</span>             <span class="cmt">brand voice, style guide</span>
+    ├── <span class="dir">scripts/</span>             <span class="cmt">локальная автоматизация (schema, sitemap, redirects)</span>
+    ├── <span class="dir">partials/</span>            <span class="cmt">shared HTML-фрагменты (header, footer, sprite)</span>
+    ├── <span class="dir">.github/workflows/</span>   <span class="cmt">GitHub Actions deploy.yml</span>
+    └── package.json</div>
+
+      <h2>Ключевые папки подробно</h2>
+
+      <h3><code>universal-rules\</code> — наш "закон"</h3>
+      <p>40+ markdown-файлов, каждый описывает один аспект работы. Названия начинаются с <code>RULE-</code> (например <code>RULE-HTML-STRUCTURE.md</code>, <code>RULE-FORMS.md</code>, <code>RULE-SCHEMA-DECISION.md</code>).</p>
+      <p><strong>Мастер-правило — <code>RULE-PAGE-CREATION-PIPELINE.md</code></strong>. Оно описывает Gate 0 → Gate 4 и ссылается на все остальные. Начинайте чтение с него.</p>
+      <p><strong>Правила не копируются в проекты.</strong> Клиентский проект ссылается на них через <code>@import</code> абсолютным путём в своём <code>CLAUDE.md</code>:</p>
+<pre><code>@C:\Users\{user}\.claude\seomachine\universal-rules\RULE-PAGE-CREATION-PIPELINE.md
+@C:\Users\{user}\.claude\seomachine\universal-rules\RULE-SUPERPOWERS.md
+@C:\Users\{user}\.claude\seomachine\universal-rules\NEW-SITE-CHECKLIST.md
+@C:\Users\{user}\.claude\seomachine\universal-rules\RULE-WEBSITE-CLONER.md
+@C:\Users\{user}\.claude\seomachine\universal-rules\RULE-DEEP-RESEARCH.md</code></pre>
+      <p>Это значит: обновили правило в <code>universal-rules\</code> — обновилось у всех активных проектов на следующей сессии.</p>
+
+      <h3><code>universal-rules\templates\</code> — шаблоны</h3>
+      <ul>
+        <li><code>CLAUDE-template.md</code> — шаблон для <code>CLAUDE.md</code> нового проекта</li>
+        <li><code>master-template.md</code> — шаблон для <code>master.md</code> нового проекта</li>
+        <li><code>deep-research-subagent-prompt.md</code> — Stage A (research)</li>
+        <li><code>structure-subagent-prompt.md</code> — Stage B (структура страницы)</li>
+        <li><code>content-subagent-prompt.md</code> — Stage C (финальный HTML)</li>
+        <li><code>audit-subagent-prompt.md</code> — site-wide SEO аудит</li>
+        <li><code>author-bio-subagent-prompt.md</code> — страницы авторов</li>
+        <li><code>translation-subagent-prompt.md</code> — перевод существующего сайта</li>
+        <li><code>subagent-context-template.md</code> — skeleton для project context pack</li>
+      </ul>
+
+      <h3><code>universal-rules\scripts\deep-research\</code> — pipeline для массового research</h3>
+      <p>Набор bash/python скриптов для batch-запуска DeerFlow research по 20+ страницам последовательно:</p>
+      <ul>
+        <li><code>stage-a-manifest.py</code> — строит TSV-manifest из <code>research/briefs/</code></li>
+        <li><code>stage-a-run.sh</code> — одна страница, v1 open-SERP prompt</li>
+        <li><code>stage-a-run-v2.sh</code> — одна страница, v2 prescribed-peer prompt</li>
+        <li><code>stage-a-batch.sh</code> — sequential orchestrator (v1)</li>
+        <li><code>stage-a-batch-v2.sh</code> — sequential orchestrator (v2)</li>
+        <li><code>stage-a-meta-pages.py</code> — meta-pages (about/contact/legal) без DeerFlow</li>
+      </ul>
+
+      <h3><code>knowledge-base\</code> — общий wiki</h3>
+      <p>Система: кладёте сырые PDF/брифы клиента в <code>raw/&lt;topic&gt;/</code>, запускаете <code>olw run</code>, получаете cross-linked wiki в <code>wiki/</code> с <code>[[wikilinks]]</code> между концептами.</p>
+      <p>Шаред для всей студии. Новый клиент в той же нише получает готовый контекст без повторного research. Подробнее в <a href="08-knowledge-base.html">08-knowledge-base</a>.</p>
+
+      <h3><code>deer-flow-main\</code> — research agent</h3>
+      <p>Docker-сервис, запускается командой <code>make docker-start</code>, слушает на <code>http://localhost:2026</code>. Один инстанс на всю машину (не копируется в проекты — привязан к портам 2026/8001 и к <code>.env</code> с ключами).</p>
+      <p>Использование — из любого клиентского проекта через HTTP API:</p>
+<pre><code>curl -X POST http://localhost:2026/api/chat -d '{...}'</code></pre>
+      <p>Подробнее в <code>RULE-DEEP-RESEARCH.md</code>.</p>
+
+      <h3><code>ai-website-cloner\</code> — template клонера</h3>
+      <p>Next.js template со скиллом <code>/clone-website</code>. <strong>Не работаем в нём in-place</strong> — при каждом прогоне создаём <strong>scratch-копию</strong> в папке <code>seomachine\projects\{client}-design-harvest-{competitor}\</code>, запускаем cloner там, после harvest — удаляем scratch.</p>
+      <p>Подробнее в <code>RULE-WEBSITE-CLONER.md</code> и <a href="07-design-workflow.html">07-design-workflow</a>.</p>
+
+      <h3><code>awesome-design-md\</code> — библиотека вдохновения</h3>
+      <p>Коллекция ~66 готовых <code>DESIGN.md</code> из реальных сайтов (Apple, BMW, Stripe, Linear, Notion, WIRED, Sanity, Ferrari, Lamborghini, Tesla и т.д.). Каждый проект <strong>обязан</strong> взять 1–3 из этой библиотеки как inspiration ПРИ создании своего <code>DESIGN.md</code>. Это предотвращает "одинаковый выглядящий Claude-template" эффект у 47 наших проектов.</p>
+
+      <h3><code>&lt;client-project-X&gt;\</code> — клиентский проект</h3>
+      <p>Каждый проект — отдельная папка, отдельный git-репозиторий, отдельный Cloudflare Pages project, отдельный Cloudflare API Token.</p>
+      <p>Обязательные файлы проекта:</p>
+      <ul>
+        <li><code>CLAUDE.md</code> — точка входа для Claude Code, содержит <code>@import</code>-блок</li>
+        <li><code>master.md</code> — бриф клиента, список конкурентов, credentials для deployment</li>
+        <li><code>DESIGN.md</code> — визуальная система</li>
+        <li><code>output/</code> или <code>public/</code> — production HTML</li>
+        <li><code>package.json</code> + <code>.github/workflows/deploy.yml</code> — CI/CD</li>
+      </ul>
+      <p>Детали — <a href="05-new-site-walkthrough.html">05-new-site-walkthrough</a>.</p>
+
+      <h2>Диаграмма связей</h2>
+<pre><code>┌─────────────────────────────────────────────────────────────┐
+│              C:\...\seomachine\universal-rules\              │
+│   ┌──────────┐  ┌──────────┐  ┌──────────┐  ┌────────────┐  │
+│   │ RULE-*.md│  │templates\│  │ scripts\ │  │ ONBOARDING │  │
+│   └──────────┘  └──────────┘  └──────────┘  └────────────┘  │
+└──────────────────────────┬──────────────────────────────────┘
+                           │ @import absolute path
+                           ▼
+        ┌──────────────────────────────────────────┐
+        │          &lt;client-project-X&gt;\             │
+        │  CLAUDE.md ─── DESIGN.md ─── master.md   │
+        │  output\   research\   drafts\           │
+        └─────────────┬────────────────────────────┘
+                      │ HTTP API / olw / file read
+                      ▼
+  ┌──────────────────────────────────────────────────────┐
+  │   Shared инструменты (одна копия на всю студию)       │
+  │                                                       │
+  │  knowledge-base\  ← olw run, olw query                │
+  │  deer-flow-main\  ← make docker-start (localhost:2026)│
+  │  ai-website-cloner\ ← scratch-copy, /clone-website    │
+  │  awesome-design-md\ ← pick 1–3 как inspiration        │
+  └──────────────────────────────────────────────────────┘</code></pre>
+
+      <h2>Что КАТЕГОРИЧЕСКИ нельзя делать</h2>
+      <div class="card danger">
+        <ol>
+          <li><strong>Копировать <code>universal-rules\</code> внутрь клиентского проекта.</strong> Старая convention, отменена. Используем только <code>@import</code>.</li>
+          <li><strong>Править <code>universal-rules\</code> под конкретного клиента.</strong> Правила одни на всех. Если нужна специфика клиента — она живёт в его <code>CLAUDE.md</code> / <code>master.md</code>.</li>
+          <li><strong>Работать в <code>ai-website-cloner\</code> in-place.</strong> Артефакты разных клиентов перемешаются. Только scratch-копии.</li>
+          <li><strong>Коммитить <code>knowledge-base\</code> в публичный git.</strong> Там могут быть материалы клиентов под NDA.</li>
+          <li><strong>Менять путь <code>C:\Users\&lt;user&gt;\.claude\seomachine\</code>.</strong> Всё поломается.</li>
+        </ol>
+      </div>
+
+    </article>
+
+    <nav class="prev-next">
+      <a class="prev" href="01-machine-setup.html"><span class="label">← Prev</span><span class="title">01. Подготовка компьютера</span></a>
+      <a class="next" href="03-tools.html"><span class="label">Next →</span><span class="title">03. Инструменты + git</span></a>
+    </nav>
+
+  </main>
+</div>
+
+<script src="onboarding.js"></script>
+</body>
+</html>

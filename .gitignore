@@ -1,0 +1,19 @@
+# macOS junk
+.DS_Store
+
+# Local Claude settings
+.claude/
+
+# Web page asset folders (contain files with names too long for git)
+*_files/
+
+# Credentials — NEVER commit
+dataforseo доступы.txt
+pexels-credentials.txt
+
+# Client-specific audits (not universal rules)
+seo_audit_checklist_drmax*.md
+
+# External tools (installed separately)
+n8n-workflows-main/
+ai-bom-main/

@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>05. Запуск нового сайта · Onboarding</title>
+  <link rel="stylesheet" href="onboarding.css">
+</head>
+<body>
+
+<header class="top">
+  <button class="burger" aria-label="Menu" onclick="document.querySelector('.sidebar').classList.toggle('open')">☰</button>
+  <a class="logo" href="index.html">Onboarding<span class="dot">.</span></a>
+  <span class="meta">05 · Запуск нового сайта</span>
+</header>
+
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="sec-label">Базовое</div>
+    <ol>
+      <li><a href="00-overview.html"><span class="num">00</span>Обзор студии</a></li>
+      <li><a href="01-machine-setup.html"><span class="num">01</span>Подготовка компьютера</a></li>
+      <li><a href="02-folder-structure.html"><span class="num">02</span>Карта папок</a></li>
+      <li><a href="03-tools.html"><span class="num">03</span>Инструменты + git</a></li>
+    </ol>
+    <div class="sec-label">Конвейер</div>
+    <ol>
+      <li><a href="04-pipeline-overview.html"><span class="num">04</span>Gate 0 → Gate 4</a></li>
+      <li><a class="current" href="05-new-site-walkthrough.html"><span class="num">05</span>Запуск нового сайта</a></li>
+      <li><a href="06-page-creation-deepdive.html"><span class="num">06</span>Создание страницы</a></li>
+      <li><a href="07-design-workflow.html"><span class="num">07</span>Дизайн-workflow</a></li>
+    </ol>
+    <div class="sec-label">Инфраструктура</div>
+    <ol>
+      <li><a href="08-knowledge-base.html"><span class="num">08</span>База знаний (olw)</a></li>
+      <li><a href="09-deployment.html"><span class="num">09</span>Деплой</a></li>
+      <li><a href="10-troubleshooting.html"><span class="num">10</span>Troubleshooting</a></li>
+    </ol>
+    <div class="sec-label">Справочники</div>
+    <ol>
+      <li><a href="11-glossary.html"><span class="num">11</span>Словарь терминов</a></li>
+      <li><a href="12-daily-checklist.html"><span class="num">12</span>Ежедневный чеклист</a></li>
+      <li><a href="13-rules-index.html"><span class="num">13</span>Индекс правил</a></li>
+    </ol>
+    <div class="sec-label">Форматы</div>
+    <ol>
+      <li><a href="index.html"><span class="num">H</span>Hub</a></li>
+      <li><a href="onboarding-full.html"><span class="num">F</span>Full single-file</a></li>
+    </ol>
+  </aside>
+
+  <main>
+
+    <nav class="breadcrumbs">
+      <a href="index.html">Onboarding</a> <span class="sep">/</span> 05. Запуск нового сайта
+    </nav>
+
+    <article>
+
+      <h1>05. Запуск нового сайта с нуля — пошаговый walkthrough</h1>
+
+      <p>Это главный практический файл. Он описывает <strong>полный цикл</strong> создания нового клиентского сайта от момента, когда клиент только прислал бриф, до момента, когда сайт работает на production-домене.</p>
+      <p>Типовой цикл — 1–4 недели в зависимости от объёма.</p>
+
+      <h2>0. Что вы получаете от клиента на входе</h2>
+      <p><strong>Обязательный минимум:</strong></p>
+      <ul>
+        <li>Идея и ниша проекта ("сайт-визитка для X в Y").</li>
+        <li>Домен (либо уже купленный, либо мы покупаем от имени клиента).</li>
+        <li>Email для приёма заявок (куда форма будет отправлять).</li>
+        <li>Контакты клиента в мессенджере для быстрых согласований.</li>
+      </ul>
+      <p><strong>Желательно:</strong></p>
+      <ul>
+        <li>Брендовые цвета / логотип (если нет — согласуем, что мы делаем сами).</li>
+        <li>3–5 конкурентов, чьим дизайном клиент вдохновляется (дают возможность запустить Gate 2.5).</li>
+        <li>3–5 SERP-конкурентов (реальные ранжирующиеся домены).</li>
+        <li>Список услуг / разделов (хотя бы черновой).</li>
+      </ul>
+      <p><strong>Credentials (выдаёт клиент или студия):</strong></p>
+      <ul>
+        <li>Доступ к domain-регистратору (для смены NS на Cloudflare).</li>
+        <li>Доступ к Cloudflare-аккаунту клиента (или создаём новый).</li>
+        <li>GitHub token от студии с правами на создание приватного репо в орг клиента.</li>
+      </ul>
+
+      <h2>Пошаговый сценарий</h2>
+
+      <ol class="steps">
+        <li>
+          <h4>Создание папки проекта</h4>
+          <p>Выберите короткое, стабильное имя папки — обычно домен без TLD.</p>
+<pre><code>cd "C:\Users\{user}\.claude\seomachine\"
+mkdir &lt;project-slug&gt;
+cd &lt;project-slug&gt;</code></pre>
+        </li>
+        <li>
+          <h4>Запуск Claude Code + подключение правил</h4>
+<pre><code>claude</code></pre>
+          <p>В сессии скажите одну из фраз:</p>
+          <ul>
+            <li>"создай CLAUDE.md, перелинкуй с universal-rules"</li>
+            <li>"подключи универсальные правила"</li>
+            <li>"это новый проект, подтяни правила"</li>
+            <li>"создай мастер-файл"</li>
+          </ul>
+          <p>Claude скопирует <code>universal-rules\templates\CLAUDE-template.md</code> → <code>{project}/CLAUDE.md</code> и <code>templates/master-template.md</code> → <code>{project}/master.md</code>. <strong>НЕ копирует</strong> саму папку <code>universal-rules\</code> (она подключается через <code>@import</code>).</p>
+        </li>
+        <li>
+          <h4>Заполнение <code>master.md §Client Brief</code></h4>
+<pre><code>## Client brief
+- **Domain:**            &lt;project-slug&gt;.com
+- **Industry / niche:**  &lt;одна короткая фраза о нише&gt;
+- **Primary jurisdiction:** &lt;страна или регион&gt;
+- **Audience:**          &lt;1 строка о целевой аудитории&gt;
+- **Core offering:**     &lt;что продаём / за что платят&gt;
+- **Languages:**         &lt;en / en+de / …&gt;
+- **Brandbook provided:** &lt;yes / no / partial&gt;
+- **Client design direction:** &lt;одна фраза&gt;
+- **Sister brands / brand silence rules:** &lt;список или "none"&gt;
+- **Commercial rules:** &lt;no prices / no phone / …&gt;</code></pre>
+        </li>
+        <li>
+          <h4>Заполнение <code>master.md §Competitors</code></h4>
+          <p>Формат фиксирован, читается клонером на Gate 2.5:</p>
+<pre><code>## Competitors
+- https://competitor-one.com/ [design-reference] — клиент указал как референс
+- https://competitor-one.com/services/ [design-reference]
+- https://competitor-one.com/about/ [design-reference]
+- https://competitor-one.com/blog/ [design-reference]
+- https://competitor-one.com/contact/ [design-reference]
+- https://competitor-two.com/ [design-reference, serp-competitor]
+- https://competitor-three.com/ [serp-competitor] — SERP only</code></pre>
+          <p>Теги: <code>[design-reference]</code> — для клонера, <code>[serp-competitor]</code> — для COMPETITORS.md. На каждого <code>[design-reference]</code> — 3–5 URL.</p>
+        </li>
+        <li>
+          <h4>Cloudflare Pages project</h4>
+<pre><code>wrangler pages project create &lt;project-slug&gt;</code></pre>
+          <p>Имя должно совпадать с доменом (без TLD), латиница, кебаб-кейс.</p>
+        </li>
+        <li>
+          <h4>API Token для этого проекта</h4>
+          <p>В Cloudflare Dashboard: My Profile → API Tokens → Create Token.</p>
+          <p>Для bootstrap — расширенные scope (см. <a href="09-deployment.html">09-deployment</a>):</p>
+          <ul>
+            <li>Account — Cloudflare Pages — Edit</li>
+            <li>Account — Zone — Edit</li>
+            <li>Zone — DNS — Edit</li>
+            <li>Zone — Email Routing Rules — Edit</li>
+            <li>Account — Email Routing Addresses — Edit</li>
+          </ul>
+          <p>TTL 90 дней. Токен → <code>master.md §Deployment</code> + <code>.env</code>.</p>
+        </li>
+        <li>
+          <h4>Зафиксировать credentials в <code>master.md §Deployment</code></h4>
+<pre><code>## Deployment
+- **Cloudflare project-name:**  &lt;project-slug&gt;
+- **Cloudflare Account ID:**    &lt;account-id-клиента&gt;
+- **Cloudflare API Token:**     &lt;только-что-созданный-токен&gt;
+- **Pages.dev URL:**            &lt;project-slug&gt;.pages.dev
+- **Custom domain:**            &lt;project-slug&gt;.com
+- **GitHub repo:**              github.com/&lt;org&gt;/&lt;repo-name&gt;
+- **GitHub branch:**            main
+- **Deploy directory:**         output</code></pre>
+          <p>Также в локальный <code>.env</code> (gitignored).</p>
+        </li>
+        <li>
+          <h4>GitHub приватный репо + Secrets</h4>
+<pre><code>gh repo create &lt;org&gt;/&lt;repo-name&gt; --private --source=. --remote=origin
+gh secret set CLOUDFLARE_API_TOKEN --body '&lt;токен&gt;' --repo &lt;org&gt;/&lt;repo-name&gt;
+gh secret set CLOUDFLARE_ACCOUNT_ID --body '&lt;id&gt;' --repo &lt;org&gt;/&lt;repo-name&gt;</code></pre>
+          <p>Проверить: <code>gh secret list --repo &lt;org&gt;/&lt;repo-name&gt;</code>.</p>
+        </li>
+        <li>
+          <h4>Scaffold проекта</h4>
+          <p>В Claude Code: <em>"Инициализируй проект как static HTML site, создай базовую структуру по RULE-PROJECT-INIT.md"</em>.</p>
+          <p>Claude создаст:</p>
+          <ul>
+            <li><code>package.json</code>, <code>.gitignore</code>, <code>.env.example</code></li>
+            <li>Папки: <code>output/</code>, <code>partials/</code>, <code>scripts/</code>, <code>context/</code>, <code>drafts/</code>, <code>published/</code>, <code>research/</code>, <code>topics/</code></li>
+            <li>Каркасные файлы: <code>output/404.html</code>, <code>output/robots.txt</code>, partials (header/footer/head-assets/svg-sprite), CSS layers (<code>tokens.css</code>, <code>base.css</code>, <code>components.css</code>, <code>pages.css</code>)</li>
+            <li>Скрипты: <code>build-partials.js</code>, <code>add_schema.js</code>, <code>generate_sitemap.js</code>, <code>generate_redirects.js</code>, <code>seo-checklist-audit.js</code></li>
+            <li><code>.github/workflows/deploy.yml</code></li>
+          </ul>
+        </li>
+        <li>
+          <h4>Первый коммит и push</h4>
+<pre><code>git add -A
+git commit -m "chore: initial project scaffold"
+git push -u origin main</code></pre>
+          <p>GitHub Actions запустится и <strong>упадёт</strong> — в <code>output/index.html</code> пока пусто. Это нормально.</p>
+        </li>
+        <li>
+          <h4>Gate 0 — Кластеризация</h4>
+          <p>В Claude Code: <em>"Начнём Gate 0 — keyword research и кластеризацию по RULE-KEYWORD-CLUSTERING"</em>.</p>
+          <p>Claude применит <code>superpowers:brainstorming</code> — уточнит с вами якоря (anchor queries), регион, объём.</p>
+          <p>Workflow:</p>
+          <ol>
+            <li>DataForSEO SERP API по 4–6 якорям → top-20 → список доменов + seed keywords</li>
+            <li>DataForSEO Labs для 10 T1-конкурентов → <code>ranked_keywords</code> + <code>relevant_pages</code></li>
+            <li>Фильтр 300–600 candidate keywords</li>
+            <li>SERP top-10 по каждому → кластеризация по overlap ≥ 5</li>
+            <li>Построить <code>research/clusters/CLUSTERS.md</code></li>
+          </ol>
+        </li>
+        <li>
+          <h4>Gate 1 — Batch research (Stage A)</h4>
+          <p>Используем shared pipeline:</p>
+<pre><code># Проверить DeerFlow
+curl http://localhost:2026/api/health
+
+# Manifest + meta-pages
+python3 "C:/Users/{user}/.claude/seomachine/universal-rules/scripts/deep-research/stage-a-manifest.py" &gt; /tmp/briefs-manifest.tsv
+python3 "C:/Users/{user}/.claude/seomachine/universal-rules/scripts/deep-research/stage-a-meta-pages.py"
+
+# v1 open-SERP — основной прогон
+bash "C:/Users/{user}/.claude/seomachine/universal-rules/scripts/deep-research/stage-a-batch.sh" slug1 slug2 slug3 ...
+
+# v2 prescribed-peer — для упавших
+bash "C:/Users/{user}/.claude/seomachine/universal-rules/scripts/deep-research/stage-a-batch-v2.sh" failed_slug1 failed_slug2</code></pre>
+          <div class="card warn"><strong>Критично:</strong> строго sequential; перед каждым call — <code>curl -X DELETE http://localhost:2026/api/memory</code> (иначе memory leak). Типовое время: 5–10 мин/страница. 25 страниц ≈ 2–3 часа.</div>
+        </li>
+        <li>
+          <h4>Gate 2 — Briefs</h4>
+          <p>Для batch — briefs создаются до Gate 1 (из Gate 0 clusters). В ходе Gate 1 briefs <strong>дополняются</strong>. После Gate 1 briefs полностью заполнены:</p>
+          <ul>
+            <li><code>drafts/briefs/{slug}.md</code> по шаблону</li>
+            <li>Все цифры / даты / статьи закона имеют cross-ref на <code>## Sources</code></li>
+            <li><code>Known unknowns</code> помечены</li>
+          </ul>
+        </li>
+        <li>
+          <h4>Gate 2.5 — Design reconnaissance</h4>
+          <p>Для каждого <code>[design-reference]</code> конкурента (sequential):</p>
+<pre><code>cp -r "C:/Users/{user}/.claude/seomachine/ai-website-cloner" \
+      "C:/Users/{user}/.claude/seomachine/projects/{client}-harvest-competitorA"
+cd "C:/Users/{user}/.claude/seomachine/projects/{client}-harvest-competitorA"
+npm install
+claude</code></pre>
+          <p>В Claude Code:</p>
+<pre><code>/clone-website https://competitor-one.com/ https://competitor-one.com/services/ https://competitor-one.com/about/ https://competitor-one.com/blog/ https://competitor-one.com/contact/
+
+ВАЖНО: Execute Phase 1–3 only. Do NOT proceed to Phase 4 (parallel builders) or Phase 5 (assembly).</code></pre>
+          <p>После Phase 3 → QA extraction → harvest:</p>
+<pre><code>mkdir -p "&lt;client-project&gt;/drafts/design-harvest/competitorA/screenshots"
+cp "scratch/docs/research/DESIGN_TOKENS.md"        "&lt;client&gt;/drafts/design-harvest/competitorA/tokens.md"
+cp "scratch/docs/research/COMPONENT_INVENTORY.md"  "&lt;client&gt;/drafts/design-harvest/competitorA/components.md"
+cp "scratch/docs/research/LAYOUT_ARCHITECTURE.md"  "&lt;client&gt;/drafts/design-harvest/competitorA/layout.md"
+cp -r "scratch/docs/design-references/"            "&lt;client&gt;/drafts/design-harvest/competitorA/screenshots/"
+# НЕ копируем public/images/ (IP) и src/ (React код)
+rm -rf "seomachine/projects/{client}-harvest-competitorA"</code></pre>
+          <p>Повторить для B, C. Потом synthesis:</p>
+          <p><em>"Собери единый DESIGN.md из drafts/design-harvest/ + 2–3 inspiration из awesome-design-md/, минимум 3 источника, tokens в oklch, по RULE-DESIGN-MD и RULE-DESIGN-DIVERSITY."</em></p>
+          <p>Если geo-anchored: <em>"также применить RULE-THEMATIC-DESIGN — flag palette страны &lt;X&gt; как --color-accent (interactive-only)"</em>.</p>
+        </li>
+        <li>
+          <h4>Gate 3 — Массовая генерация структур (Stage B)</h4>
+          <p>В Claude Code: <em>"Запусти Stage B (структуры) для всех страниц из CLUSTERS.md через dispatching-parallel-agents, батчи 4–6"</em>.</p>
+          <p>Claude:</p>
+          <ul>
+            <li>Создаст <code>research/_subagent-context.md</code> из шаблона</li>
+            <li>Для каждой страницы dispatch'ит subagent с полным текстом промта <code>promts/Промт для разработки структуры страницы.md</code> + бриф + deep-research + CLUSTERS + facts-pack</li>
+            <li>Параллельно 4–6 страниц</li>
+            <li>Выход: <code>research/structures/{slug}.md</code> (400–900 строк каждый)</li>
+          </ul>
+          <p><strong>QA после Stage B:</strong> все 13 элементов присутствуют, brand-silence rules соблюдены, VERIFY флаги зафиксированы.</p>
+        </li>
+        <li>
+          <h4>Gate 4 — Массовая вёрстка (Stage C)</h4>
+          <p>В Claude Code: <em>"Запусти Stage C (контент + HTML) через dispatching-parallel-agents, батчи 2–3, template — content-subagent-prompt.md"</em>.</p>
+          <p>Каждый subagent получает: context pack + brief + structure + deep-research + DESIGN.md + partials.</p>
+          <p>Выход — production HTML в <code>output/{slug}/index.html</code>, 1500+ слов / 2500+ для YMYL.</p>
+          <p><strong>QA после Stage C:</strong></p>
+<pre><code>node scripts/build-partials.js
+node scripts/add_schema.js
+node scripts/generate_sitemap.js
+node scripts/generate_redirects.js
+node scripts/seo-checklist-audit.js</code></pre>
+          <p>Если <code>seo-checklist-audit.js</code> падает — править страницы, повторять до зелёного.</p>
+        </li>
+        <li>
+          <h4>DNS, NS, Email Routing (параллельно)</h4>
+          <ol>
+            <li>Добавить зону клиента в Cloudflare → получить 2 NS</li>
+            <li>Клиент меняет NS у registrar → propagation → зона <code>active</code></li>
+            <li>DNS: <code>CNAME</code> apex → <code>&lt;project-slug&gt;.pages.dev</code> (proxied), <code>CNAME</code> www → то же</li>
+            <li>Email Routing: destination <code>info@&lt;studio-email&gt;</code> → verify email → catch-all <code>*@&lt;project-domain&gt;</code></li>
+            <li>Resend: Add domain → DKIM+MX+SPF в Cloudflare DNS → verify → контрольная отправка</li>
+          </ol>
+        </li>
+        <li>
+          <h4>Форма обратной связи</h4>
+          <p>В Claude Code: <em>"Создай /api/contact Cloudflare Pages Function с Resend + Telegram + Turnstile + honeypot по RULE-FORMS"</em>.</p>
+          <p>Env-переменные в Cloudflare Pages project settings:</p>
+<pre><code>RESEND_API_KEY=&lt;project-key&gt;
+TELEGRAM_BOT_TOKEN=&lt;project-bot&gt;
+TELEGRAM_CHAT_ID=&lt;project-chat&gt;
+TURNSTILE_SECRET_KEY=&lt;project-turnstile&gt;</code></pre>
+          <p>Публичный <code>TURNSTILE_SITE_KEY</code> прямо в HTML.</p>
+          <p>Тест: открыть <code>/contact/</code> на preview → заполнить → submit → проверить e-mail и Telegram.</p>
+        </li>
+        <li>
+          <h4>Первый production deploy</h4>
+          <p>Обычный flow — работаем в <code>dev</code>, мёржим в <code>main</code> через fast-forward:</p>
+<pre><code>git checkout -b dev
+git add -A && git commit -m "feat(content): initial production pages"
+git push -u origin dev
+
+# После ревью
+git checkout main
+git merge --ff-only dev
+git push origin main</code></pre>
+          <p>GitHub Actions подхватит push в <code>main</code> и задеплоит.</p>
+<pre><code>gh run list --repo &lt;org&gt;/&lt;repo-name&gt; --limit 3</code></pre>
+        </li>
+        <li>
+          <h4>Smoke-test production</h4>
+<pre><code>curl -I https://&lt;project-domain&gt;/
+curl -I https://&lt;project-domain&gt;/sitemap.xml
+curl -I https://&lt;project-domain&gt;/robots.txt
+curl https://&lt;project-domain&gt;/contact/ -d '{"invalid":"json"}'  # должно дать 400</code></pre>
+          <p>В браузере:</p>
+          <ul>
+            <li>Главная открывается, TLS валиден</li>
+            <li>Hero-картинка загружается, <code>fetchpriority="high"</code></li>
+            <li>Навигация + мобильный бургер работают</li>
+            <li>Форма отправляется — email + Telegram</li>
+            <li>Google Rich Results Test: <a href="https://search.google.com/test/rich-results">search.google.com/test/rich-results</a> — schema валидна</li>
+          </ul>
+        </li>
+      </ol>
+
+      <h2>Post-launch</h2>
+
+      <h3>GSC / Bing Webmaster Tools</h3>
+      <ul>
+        <li>Google Search Console: добавить domain property, верифицировать через DNS TXT (Cloudflare).</li>
+        <li>Bing Webmaster Tools: импорт из GSC.</li>
+      </ul>
+
+      <h3>Индексация</h3>
+      <p>GSC → Sitemaps → submit <code>sitemap.xml</code>. Через 1–3 недели первые страницы появляются в SERP.</p>
+
+      <h3>Пост-launch аудит</h3>
+      <p>Раз в месяц:</p>
+      <ul>
+        <li><code>SEO-CHECKLIST.md</code> — 11 critical blockers per page</li>
+        <li><code>seo_audit_checklist_drmax_2026.md</code> — T.E.E.A. аудит</li>
+        <li><code>seo_competitor_analysis.py</code> — раз в квартал gap-анализ</li>
+      </ul>
+
+      <h3>Knowledge base update</h3>
+      <p>Если получили крупный research-корпус — положить в <code>knowledge-base/raw/&lt;topic&gt;/</code> и прогнать <code>olw run</code>. Следующий проект в той же нише получит готовый контекст.</p>
+
+      <h2>Финальный чеклист "сайт запущен"</h2>
+      <div class="card ok">
+        <ul>
+          <li>[ ] <code>CLAUDE.md</code> + <code>master.md</code> + <code>DESIGN.md</code> существуют и заполнены</li>
+          <li>[ ] GitHub repo приватный, Actions secrets рабочие</li>
+          <li>[ ] Cloudflare Pages project, custom domain <code>active</code>, HTTPS</li>
+          <li>[ ] Email Routing catch-all, destination verified</li>
+          <li>[ ] Resend domain verified, контрольная отправка успешна</li>
+          <li>[ ] Все страницы из <code>CLUSTERS.md</code> написаны и задеплоены</li>
+          <li>[ ] <code>seo-checklist-audit.js</code> возвращает 0 issues</li>
+          <li>[ ] Schema валидна (Google Rich Results Test)</li>
+          <li>[ ] Форма протестирована end-to-end</li>
+          <li>[ ] GSC verified, sitemap submitted</li>
+          <li>[ ] <code>master.md §Project status tracker</code> полностью зачёркнут</li>
+        </ul>
+      </div>
+
+    </article>
+
+    <nav class="prev-next">
+      <a class="prev" href="04-pipeline-overview.html"><span class="label">← Prev</span><span class="title">04. Gate 0 → Gate 4</span></a>
+      <a class="next" href="06-page-creation-deepdive.html"><span class="label">Next →</span><span class="title">06. Создание страницы</span></a>
+    </nav>
+
+  </main>
+</div>
+
+<script src="onboarding.js"></script>
+</body>
+</html>
