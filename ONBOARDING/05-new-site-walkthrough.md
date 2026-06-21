@@ -50,23 +50,23 @@ claude
 Это откроет интерактивную сессию Claude Code с рабочей директорией = папке проекта.
 
 **В сессии скажите одну из фраз:**
-- "создай CLAUDE.md, перелинкуй с universal-rules"
+- "создай CLAUDE.md, перелинкуй с universal-rules-pbn"
 - "подключи универсальные правила"
 - "это новый проект, подтяни правила"
 - "создай мастер-файл"
 
 Claude:
-- Скопирует `universal-rules\templates\CLAUDE-template.md` → `{project}/CLAUDE.md`, подставив имя папки в `{PROJECT_NAME}`.
-- Скопирует `universal-rules\templates\master-template.md` → `{project}/master.md`.
-- **НЕ копирует** саму папку `universal-rules\` в проект (она подключается через `@import`).
+- Скопирует `universal-rules-pbn\templates\CLAUDE-template.md` → `{project}/CLAUDE.md`, подставив имя папки в `{PROJECT_NAME}`.
+- Скопирует `universal-rules-pbn\templates\master-template.md` → `{project}/master.md`.
+- **НЕ копирует** саму папку `universal-rules-pbn\` в проект (она подключается через `@import`).
 
 Проверьте, что в `CLAUDE.md` есть блок:
 ```markdown
-@C:\Users\{user}\.claude\seomachine\universal-rules\RULE-PAGE-CREATION-PIPELINE.md
-@C:\Users\{user}\.claude\seomachine\universal-rules\RULE-SUPERPOWERS.md
-@C:\Users\{user}\.claude\seomachine\universal-rules\NEW-SITE-CHECKLIST.md
-@C:\Users\{user}\.claude\seomachine\universal-rules\RULE-WEBSITE-CLONER.md
-@C:\Users\{user}\.claude\seomachine\universal-rules\RULE-DEEP-RESEARCH.md
+@C:\Users\{user}\.claude\seomachine\universal-rules-pbn\RULE-PAGE-CREATION-PIPELINE.md
+@C:\Users\{user}\.claude\seomachine\universal-rules-pbn\RULE-SUPERPOWERS.md
+@C:\Users\{user}\.claude\seomachine\universal-rules-pbn\NEW-SITE-CHECKLIST.md
+@C:\Users\{user}\.claude\seomachine\universal-rules-pbn\RULE-WEBSITE-CLONER.md
+@C:\Users\{user}\.claude\seomachine\universal-rules-pbn\RULE-DEEP-RESEARCH.md
 ```
 
 ---
@@ -297,16 +297,16 @@ curl http://localhost:2026/api/health
 # Если упал — cd "C:\Users\{user}\.claude\seomachine\deer-flow-main" && make docker-start
 
 # В клиентском проекте
-python3 "C:/Users/{user}/.claude/seomachine/universal-rules/scripts/deep-research/stage-a-manifest.py" > /tmp/briefs-manifest.tsv
+python3 "C:/Users/{user}/.claude/seomachine/universal-rules-pbn/scripts/deep-research/stage-a-manifest.py" > /tmp/briefs-manifest.tsv
 
 # Meta-pages (about/contact/legal) без DeerFlow
-python3 "C:/Users/{user}/.claude/seomachine/universal-rules/scripts/deep-research/stage-a-meta-pages.py"
+python3 "C:/Users/{user}/.claude/seomachine/universal-rules-pbn/scripts/deep-research/stage-a-meta-pages.py"
 
 # v1 open-SERP — основной прогон
-bash "C:/Users/{user}/.claude/seomachine/universal-rules/scripts/deep-research/stage-a-batch.sh" slug1 slug2 slug3 ...
+bash "C:/Users/{user}/.claude/seomachine/universal-rules-pbn/scripts/deep-research/stage-a-batch.sh" slug1 slug2 slug3 ...
 
 # Для упавших (rc=3) — v2 prescribed-peer
-bash "C:/Users/{user}/.claude/seomachine/universal-rules/scripts/deep-research/stage-a-batch-v2.sh" failed_slug1 failed_slug2
+bash "C:/Users/{user}/.claude/seomachine/universal-rules-pbn/scripts/deep-research/stage-a-batch-v2.sh" failed_slug1 failed_slug2
 ```
 
 **Критичные детали:**
@@ -324,7 +324,7 @@ bash "C:/Users/{user}/.claude/seomachine/universal-rules/scripts/deep-research/s
 
 ```bash
 olw query "какой capital threshold для company X in jurisdiction Y" \
-  --vault "C:/Users/{user}/.claude/seomachine/knowledge-base"
+  --vault "C:/Users/{user}/.claude/seomachine/universal-rules-pbn/knowledge-base"
 ```
 
 Или читаем напрямую `knowledge-base/wiki/<Concept>.md`. Если тема покрыта — используем это как первичный контекст, всё равно верифицируем 1–2 ключевых цифры через WebFetch.
@@ -351,7 +351,7 @@ olw query "какой capital threshold для company X in jurisdiction Y" \
 
 ```bash
 # Создать scratch-копию cloner
-cp -r "C:/Users/{user}/.claude/seomachine/ai-website-cloner" \
+cp -r "C:/Users/{user}/.claude/seomachine/universal-rules-pbn/ai-website-cloner" \
       "C:/Users/{user}/.claude/seomachine/projects/{client}-harvest-competitorA"
 
 cd "C:/Users/{user}/.claude/seomachine/projects/{client}-harvest-competitorA"
@@ -427,8 +427,8 @@ rm -rf "seomachine/projects/{client}-harvest-competitorA"
 - **"Запусти Stage B (структуры) для всех страниц из CLUSTERS.md через dispatching-parallel-agents, батчи 4–6"**.
 
 Claude:
-- Создаст `research/_subagent-context.md` из шаблона `universal-rules\templates\subagent-context-template.md` и заполнит project-specific инфу.
-- Для каждой страницы dispatch'ит subagent с полным текстом промта `universal-rules\promts\Промт для разработки структуры страницы.md` + ссылкой на бриф + deep-research + CLUSTERS + facts-pack.
+- Создаст `research/_subagent-context.md` из шаблона `universal-rules-pbn\templates\subagent-context-template.md` и заполнит project-specific инфу.
+- Для каждой страницы dispatch'ит subagent с полным текстом промта `universal-rules-pbn\promts\Промт для разработки структуры страницы.md` + ссылкой на бриф + deep-research + CLUSTERS + facts-pack.
 - Параллельно обрабатывает 4–6 страниц одновременно.
 - Выход — `research/structures/{slug}.md` (400–900 строк каждый).
 

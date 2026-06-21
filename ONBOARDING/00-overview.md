@@ -36,11 +36,15 @@
 
 Между этими этапами **нельзя перескакивать**. Gate 3 не стартует, пока не закрыт Gate 2. Это защищает от типичной болезни AI-контента: красивая структура без реальных фактов или наоборот — кучи фактов без читабельной структуры.
 
+**На практике каждый этап запускается отдельным скиллом** — цепочка из 7 скиллов плюс деплой:
+
+`/collect-queries` → `/plan-site` → `/page-research` → `/page-brief` → `/page-structure` → `/page-content` → `/design-site`, затем `/launch-site` (деплой на домен) → `/finalize-site` (формы, персонажи, post-launch), и периодически `/seo-audit`, `/quarterly-audit`. Скиллы ставятся один раз через `scripts/install-skills.sh` (см. [01-machine-setup.md](01-machine-setup.md)).
+
 Подробнее в [04-pipeline-overview.md](04-pipeline-overview.md) и [06-page-creation-deepdive.md](06-page-creation-deepdive.md).
 
 ## Роль AI в процессе
 
-Мы используем **Claude Code** (CLI от Anthropic) как основной инструмент. Claude Code делает большую часть работы: читает правила, пишет код, создаёт файлы, деплоит. Но он работает **по нашим правилам**, которые живут в `universal-rules\`.
+Мы используем **Claude Code** (CLI от Anthropic) как основной инструмент. Claude Code делает большую часть работы: читает правила, пишет код, создаёт файлы, деплоит. Но он работает **по нашим правилам**, которые живут в `universal-rules-pbn\`.
 
 Поверх Claude Code стоят:
 - **Superpowers plugin** — методологические "скиллы", которые заставляют Claude работать дисциплинированно (brainstorming перед кодом, TDD, verification перед объявлением готовности, parallel subagents для массового production).

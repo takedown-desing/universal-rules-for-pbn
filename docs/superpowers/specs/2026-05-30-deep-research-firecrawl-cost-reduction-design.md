@@ -132,7 +132,7 @@ Firecrawl** — split search → scrape.
 - Сохранить без изменений: per-page loop, progress/resume (`saved_slugs`),
   refresh OAuth-токена, заголовок и формат `{slug}.md`, промт на 9 секций.
 
-### 3. `universal-rules/scripts/deep-research/` + `templates/` (синхронизировать)
+### 3. `universal-rules-pbn/scripts/deep-research/` + `templates/` (синхронизировать)
 
 Текущие `stage-a-*.sh` / `stage-a-*.py` и `templates/deep-research-subagent-prompt.md`
 завязаны на DeerFlow. Варианты (решить на этапе плана):
@@ -163,5 +163,5 @@ Firecrawl** — split search → scrape.
 2. `direct_research.py` использует split search→scrape (1 query, limit=3, scrape
    ≤3 URL), ключи из env.
 3. Правило содержит чёткие железные правила экономии кредитов.
-4. Шаблоны/скрипты в `universal-rules/scripts/deep-research/` отражают новый путь.
+4. Шаблоны/скрипты в `universal-rules-pbn/scripts/deep-research/` отражают новый путь.
 5. Расчётный расход на 26-страничный batch — ~680 кредитов (−70%).

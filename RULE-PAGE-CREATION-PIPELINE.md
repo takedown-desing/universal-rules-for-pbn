@@ -56,21 +56,21 @@
 
 > **Готовые исследовательские источники в shared knowledge-base** (использовать как стартовые справочники, затем верифицировать первоисточниками):
 >
-> Путь: `~/seomachine/knowledge-base\raw\<topic>\`
+> Путь: `~/seomachine/universal-rules-pbn/knowledge-base\raw\<topic>\`
 >
-> Проверить наличие готовых материалов по теме проекта: `olw query "<concept>" --vault ~/seomachine/knowledge-base` или прочитать wiki-статьи напрямую. Если тема новая — собрать источники через WebFetch и опционально добавить в knowledge-base для будущих проектов. См. [RULE-KNOWLEDGE-BASE.md](RULE-KNOWLEDGE-BASE.md).
+> Проверить наличие готовых материалов по теме проекта: `olw query "<concept>" --vault ~/seomachine/universal-rules-pbn/knowledge-base` или прочитать wiki-статьи напрямую. Если тема новая — собрать источники через WebFetch и опционально добавить в knowledge-base для будущих проектов. См. [RULE-KNOWLEDGE-BASE.md](RULE-KNOWLEDGE-BASE.md).
 
 **Действия:**
 
 0. **Сначала проверить shared knowledge-base** (см. [RULE-KNOWLEDGE-BASE](RULE-KNOWLEDGE-BASE.md)) на наличие готовых концепт-статей по теме:
-   - `olw query "<concept>" --vault ~/seomachine/knowledge-base`, или
-   - прочитать `~/seomachine/knowledge-base\wiki\<Concept>.md` напрямую.
+   - `olw query "<concept>" --vault ~/seomachine/universal-rules-pbn/knowledge-base`, или
+   - прочитать `~/seomachine/universal-rules-pbn/knowledge-base\wiki\<Concept>.md` напрямую.
 
    Если wiki покрывает тему — использовать как первичный кеш research (с обязательной проверкой актуальности через регулятора на шаге 1). Если тема новая — продолжить с шага 1 как обычно, а после получения материалов — опционально закинуть их в `knowledge-base/raw/<тема>/` для будущих проектов.
 
    **Fast-path для совершенно новых тем / доменов / клиентов:** если wiki пустая по теме и нужен быстрый первичный проход по внешнему миру — использовать **Deep Research agent** (DeerFlow) — см. [RULE-DEEP-RESEARCH](RULE-DEEP-RESEARCH.md). Отчёт агента сохраняется в `knowledge-base/raw/<client|topic>/` и дальше идёт через обычный olw-pipeline. Первоисточники (регулятор, закон) всё равно верифицируются через WebFetch на шагах 1.1–1.2 ниже — DeerFlow их НЕ заменяет, только ускоряет scoping.
 
-   **Batch research pipeline (10+ страниц в проекте — SEO reboot, site launch):** вместо того чтобы делать Шаг 1 вручную page-by-page, использовать готовый shared-pipeline в `universal-rules/scripts/deep-research/` (шаблоны в `universal-rules/templates/`). Workflow:
+   **Batch research pipeline (10+ страниц в проекте — SEO reboot, site launch):** вместо того чтобы делать Шаг 1 вручную page-by-page, использовать готовый shared-pipeline в `universal-rules-pbn/scripts/deep-research/` (шаблоны в `universal-rules-pbn/templates/`). Workflow:
    - `python3 scripts/stage-a-manifest.py > /tmp/briefs-manifest.tsv` — строит TSV из `research/briefs/*.md`
    - `python3 scripts/stage-a-meta-pages.py` — meta-pages (brand/about/contact/team/legal) без DeerFlow
    - `bash scripts/stage-a-batch.sh slug1 slug2 …` — **v1 open-SERP** (для узких коммерческих queries)
@@ -190,11 +190,11 @@
 2. Валидация: ≥ 2 hostname, на каждый 3–5 URL. При нехватке — expand в master.md + git commit, потом продолжать.
 3. Клиент письменно подтвердил scope: «design language, not brand assets» (IP guardrail).
 4. Sequential по одному конкуренту за раз (не parallel — см. RULE-WEBSITE-CLONER §Workflow объяснение).
-5. `/clone-website` запускается из scratch-копии template'а в `seomachine/projects/{client}-design-harvest-{competitor}/`. Source template — `seomachine/ai-website-cloner/` (shared, не копируется в клиентский проект).
+5. `/clone-website` запускается из scratch-копии template'а в `seomachine/projects/{client}-design-harvest-{competitor}/`. Source template — `seomachine/universal-rules-pbn/ai-website-cloner/` (shared, не копируется в клиентский проект).
 6. Phase 1–3 only — в prompt'е явно: «Execute Phase 1–3. Do not proceed to Phase 4 (React builders) or Phase 5». Phase 4–5 производят Next.js-код — применимо только если проект задекларировал `nextjs` в `CLAUDE.md §Framework`. Для статических и Astro-проектов Phase 4–5 пропускаются.
 7. QA extraction артефактов после Phase 3 (токены ≥8 цветов, typography ≥6 tier, компонентов ≥8).
 8. Harvest в `{client-project}/drafts/design-harvest/competitor{X}/`. НЕ копировать `public/images/` (brand assets конкурента = IP violation).
-9. Synthesis (single-pass, не parallel) — merge всех competitor profiles + 2–3 inspiration DESIGN.md из `seomachine/awesome-design-md/` (по [RULE-DESIGN-DIVERSITY.md](RULE-DESIGN-DIVERSITY.md)) → единый `{client-project}/DESIGN.md` в oklch tokens.
+9. Synthesis (single-pass, не parallel) — merge всех competitor profiles + 2–3 inspiration DESIGN.md из `seomachine/universal-rules-pbn/awesome-design-md/` (по [RULE-DESIGN-DIVERSITY.md](RULE-DESIGN-DIVERSITY.md)) → единый `{client-project}/DESIGN.md` в oklch tokens.
 
 **Временные ориентиры:** 5 URL × 1 конкурент ≈ 15–25 минут до конца Phase 3. Три конкурента sequential ≈ 1–1.5 часа. Synthesis ≈ 10–15 минут. Итого 1.5–2 часа reconnaissance для среднего проекта — ОК, делаем один раз, потребляется всеми страницами.
 
@@ -209,7 +209,7 @@
 
 **Gate 2.5:** `{client-project}/DESIGN.md` существует; tokens в oklch; component catalogue описывает откуда взят каждый паттерн (≥3 источника с указанием); отвергнутые антипаттерны конкурентов зафиксированы; клиент просмотрел и утвердил (или явный waiver — клиент брендбука не даёт, Claude решает по awesome-design-md только).
 
-**Если клиент не дал конкурентов:** Шаг 2.5 упрощается до pick 2–3 inspiration из `seomachine/awesome-design-md/` → synthesis в DESIGN.md без cloner'а. См. [RULE-DESIGN-MD.md](RULE-DESIGN-MD.md).
+**Если клиент не дал конкурентов:** Шаг 2.5 упрощается до pick 2–3 inspiration из `seomachine/universal-rules-pbn/awesome-design-md/` → synthesis в DESIGN.md без cloner'а. См. [RULE-DESIGN-MD.md](RULE-DESIGN-MD.md).
 
 ---
 
@@ -321,7 +321,7 @@
 Правило: **один subagent = одна страница**. Запрет на "сжатые" многостраничные структуры в одном потоке — это приводит к потере H3-детализации, срезанной Schema/JSON-LD, опущенному микроразметочному плану. Каждая страница получает собственный изолированный контекст.
 
 Workflow:
-1. Для каждой страницы dispatch'ится subagent с **полным неурезанным текстом** промта [`universal-rules/promts/Промт для разработки структуры страницы.md`](promts/Промт%20для%20разработки%20структуры%20страницы.md). Не пересказ, не саммари — литерально.
+1. Для каждой страницы dispatch'ится subagent с **полным неурезанным текстом** промта [`universal-rules-pbn/promts/Промт для разработки структуры страницы.md`](promts/Промт%20для%20разработки%20структуры%20страницы.md). Не пересказ, не саммари — литерально.
 2. Subagent дополнительно получает на вход:
    - Project context pack (`research/_subagent-context.md`, заполненный из [`templates/subagent-context-template.md`](templates/subagent-context-template.md))
    - V1 бриф страницы (`research/briefs/{slug}.md`)
@@ -329,7 +329,7 @@ Workflow:
    - Relevant rows из `research/clusters.md` + skim `research/facts-{jurisdiction}.md`
 3. Subagent применяет промт литерально, выдавая **все 7 шагов** (Шаг 1 семантический анализ с 4 подсекциями + Шаг 2 applied recommendations с 5 подсекциями + полный H1→H2→H3 outline + Schema JSON-LD + meta + internal-link plan + image slots + open questions).
 4. Выход — `research/structures/{slug}.md`, 400–900 строк. Меньше = subagent урезал, пересмотреть.
-5. Готовый template инструкции subagent'у в [`universal-rules/templates/structure-subagent-prompt.md`](templates/structure-subagent-prompt.md).
+5. Готовый template инструкции subagent'у в [`universal-rules-pbn/templates/structure-subagent-prompt.md`](templates/structure-subagent-prompt.md).
 6. Батчи 4–6 параллельных subagent'ов безопасны — Stage B не бьёт в DeerFlow, только в LLM backend. См. [RULE-SUPERPOWERS §Массовое content production](RULE-SUPERPOWERS.md).
 
 Антипаттерн (ЗАПРЕЩЕНО):
@@ -378,7 +378,7 @@ Workflow:
 Правило: **один subagent = одна страница**. Запрет на "сжатые" многостраничные HTML-батчи в одном потоке — это приводит к обрезанному JSON-LD @graph, потерянным FAQ в конце, пропущенным `<img>` слотам, дропнутым inline citations и последней H2 без содержания.
 
 Workflow (Stage C):
-1. Для каждой страницы dispatch'ится subagent с **полным неурезанным текстом** промта [`universal-rules/templates/content-subagent-prompt.md`](templates/content-subagent-prompt.md). Не пересказ, не саммари — литерально.
+1. Для каждой страницы dispatch'ится subagent с **полным неурезанным текстом** промта [`universal-rules-pbn/templates/content-subagent-prompt.md`](templates/content-subagent-prompt.md). Не пересказ, не саммари — литерально.
 2. Subagent дополнительно получает на вход:
    - Project context pack (`research/_subagent-context.md`, заполненный из [`templates/subagent-context-template.md`](templates/subagent-context-template.md))
    - Бриф страницы (`research/briefs/{slug}.md` или `drafts/briefs/{slug}.md`) — единственный источник правды по цифрам

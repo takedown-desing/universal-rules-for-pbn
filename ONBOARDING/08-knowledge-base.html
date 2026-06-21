@@ -61,7 +61,7 @@
       <h1>08. База знаний: olw + wiki</h1>
 
       <p>В студии есть <strong>общая база знаний</strong> (shared vault), которая живёт в:</p>
-<pre><code>C:\Users\{user}\.claude\seomachine\knowledge-base\</code></pre>
+<pre><code>C:\Users\{user}\.claude\seomachine\universal-rules-pbn\knowledge-base\</code></pre>
       <p>Одна копия на всю студию. Не копируется в проекты. Используется всеми активными проектами для research-контекста.</p>
       <p>Каноническое правило — <code>RULE-KNOWLEDGE-BASE.md</code>. Инструмент — <code>obsidian-llm-wiki</code> (olw).</p>
 
@@ -138,17 +138,17 @@ api_key = "gsk_..."</code></pre>
         <li><strong>Положить <code>.md</code> в нужную подпапку.</strong></li>
         <li><strong>Проверить, что модели настроены</strong> (см. <code>wiki.toml</code>).</li>
         <li><strong>Запустить pipeline:</strong>
-<pre><code>olw run --vault "C:/Users/{user}/.claude/seomachine/knowledge-base"</code></pre>
+<pre><code>olw run --vault "C:/Users/{user}/.claude/seomachine/universal-rules-pbn/knowledge-base"</code></pre>
         Эта команда делает: ingest raw файлов → extract концепты → compile в <code>wiki/</code> (как draft в <code>wiki/.drafts/</code>) → lint.</li>
         <li><strong>Ревью draft'ов:</strong>
-<pre><code>olw review --vault "C:/Users/{user}/.claude/seomachine/knowledge-base"</code></pre></li>
+<pre><code>olw review --vault "C:/Users/{user}/.claude/seomachine/universal-rules-pbn/knowledge-base"</code></pre></li>
         <li><strong>Approve:</strong> <code>olw approve --all --vault &lt;path&gt;</code> или в review-режиме.</li>
         <li><strong>Reject с feedback:</strong> если draft плохой — <code>olw reject &lt;file&gt; --feedback "reason" --vault &lt;path&gt;</code>. Следующий <code>olw run</code> учтёт feedback.</li>
       </ol>
 
       <h3>Когда нужен факт из wiki в процессе проекта</h3>
 <pre><code>olw query "какой capital threshold для &lt;licence type&gt; в &lt;jurisdiction&gt;" \
-  --vault "C:/Users/{user}/.claude/seomachine/knowledge-base"</code></pre>
+  --vault "C:/Users/{user}/.claude/seomachine/universal-rules-pbn/knowledge-base"</code></pre>
       <p>Либо читать статью напрямую — в Claude Code: <em>"Прочитай wiki/&lt;Concept&gt;.md из shared knowledge-base"</em>.</p>
 
       <h3>При старте каждой новой страницы в проекте</h3>
@@ -204,7 +204,7 @@ api_key = "gsk_..."</code></pre>
         <table>
           <thead><tr><th>Действие</th><th>Команда</th></tr></thead>
           <tbody>
-            <tr><td>Полный прогон</td><td><code>olw run --vault C:/Users/{user}/.claude/seomachine/knowledge-base</code></td></tr>
+            <tr><td>Полный прогон</td><td><code>olw run --vault C:/Users/{user}/.claude/seomachine/universal-rules-pbn/knowledge-base</code></td></tr>
             <tr><td>Один файл</td><td><code>olw ingest &lt;file&gt; --vault &lt;path&gt;</code></td></tr>
             <tr><td>Только compile</td><td><code>olw compile --vault &lt;path&gt;</code></td></tr>
             <tr><td>Interactive review</td><td><code>olw review --vault &lt;path&gt;</code></td></tr>

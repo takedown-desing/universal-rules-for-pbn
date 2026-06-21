@@ -70,11 +70,11 @@
             <tr><td><strong>Claude Code</strong></td><td>Главный AI-CLI, выполняет всю работу</td><td><a href="https://docs.anthropic.com/en/docs/claude-code">docs.anthropic.com</a></td><td>глобально (<code>npm -g</code>)</td><td><code>npm update -g @anthropic-ai/claude-code</code></td></tr>
             <tr><td><strong>Superpowers plugin</strong></td><td>14 скиллов дисциплины поверх Claude Code</td><td><a href="https://claude.com/plugins/superpowers">claude.com/plugins/superpowers</a></td><td>внутри Claude Code</td><td><code>/plugin update superpowers@claude-plugins-official</code></td></tr>
             <tr><td><strong>DeerFlow</strong></td><td>Autonomous research agent (deep web research)</td><td><a href="https://github.com/bytedance/deer-flow">github.com/bytedance/deer-flow</a></td><td><code>seomachine\deer-flow-main\</code></td><td><code>git pull</code> в source + <code>make docker-init</code></td></tr>
-            <tr><td><strong>ai-website-cloner</strong></td><td>Extract design language с сайтов конкурентов</td><td><a href="https://github.com/JCodesMore/ai-website-cloner-template">github.com/JCodesMore/ai-website-cloner-template</a></td><td><code>seomachine\ai-website-cloner\</code></td><td><code>git pull</code></td></tr>
-            <tr><td><strong>awesome-design-md</strong></td><td>Библиотека 66+ inspiration DESIGN.md</td><td><a href="https://github.com/VoltAgent/awesome-design-md">github.com/VoltAgent/awesome-design-md</a></td><td><code>seomachine\awesome-design-md\</code></td><td><code>git pull</code></td></tr>
+            <tr><td><strong>ai-website-cloner</strong></td><td>Extract design language с сайтов конкурентов</td><td><a href="https://github.com/JCodesMore/ai-website-cloner-template">github.com/JCodesMore/ai-website-cloner-template</a></td><td><code>seomachine\universal-rules-pbn\ai-website-cloner\</code></td><td><code>git pull</code></td></tr>
+            <tr><td><strong>awesome-design-md</strong></td><td>Библиотека 66+ inspiration DESIGN.md</td><td><a href="https://github.com/VoltAgent/awesome-design-md">github.com/VoltAgent/awesome-design-md</a></td><td><code>seomachine\universal-rules-pbn\awesome-design-md\</code></td><td><code>git pull</code></td></tr>
             <tr><td><strong>obsidian-llm-wiki (olw)</strong></td><td>Компилирует raw-заметки в cross-linked wiki</td><td><a href="https://github.com/kytmanov/obsidian-llm-wiki-local">github.com/kytmanov/obsidian-llm-wiki-local</a></td><td>pip install</td><td><code>pip install -U obsidian-llm-wiki</code></td></tr>
             <tr><td><strong>Ollama</strong></td><td>Локальная LLM (для olw, без интернета)</td><td><a href="https://ollama.com/download/windows">ollama.com</a></td><td>Windows-приложение</td><td>через сам Ollama</td></tr>
-            <tr><td><strong>Paperclip</strong> (не установлен)</td><td>Оркестратор AI-команд (tickets, budgets, heartbeats)</td><td><a href="https://github.com/paperclipai/paperclip">github.com/paperclipai/paperclip</a></td><td><code>seomachine\paperclip-master\</code></td><td><code>pnpm install</code> когда нужен</td></tr>
+            <tr><td><strong>Paperclip</strong> (не установлен)</td><td>Оркестратор AI-команд (tickets, budgets, heartbeats)</td><td><a href="https://github.com/paperclipai/paperclip">github.com/paperclipai/paperclip</a></td><td><code>seomachine\universal-rules-pbn\paperclip-master\</code></td><td><code>pnpm install</code> когда нужен</td></tr>
             <tr><td><strong>Cloudflare Pages</strong></td><td>Hosting production-сайтов</td><td><a href="https://pages.cloudflare.com/">pages.cloudflare.com</a></td><td>облако</td><td>—</td></tr>
             <tr><td><strong>Wrangler CLI</strong></td><td>Client для Cloudflare Pages / Workers</td><td><a href="https://developers.cloudflare.com/workers/wrangler/">developers.cloudflare.com/workers/wrangler</a></td><td>глобально (<code>npm -g</code>)</td><td><code>npm update -g wrangler</code></td></tr>
             <tr><td><strong>GitHub</strong></td><td>Хранение кода, CI/CD через Actions</td><td><a href="https://github.com/">github.com</a></td><td>облако</td><td>—</td></tr>
@@ -94,7 +94,7 @@
       <h2>Что делает каждый слой</h2>
 
       <h3>Ядро: Claude Code</h3>
-      <p>Читает ваши запросы на обычном языке, применяет правила из <code>universal-rules\</code>, пишет код, создаёт файлы, запускает команды в shell, делает git commits, деплоит.</p>
+      <p>Читает ваши запросы на обычном языке, применяет правила из <code>universal-rules-pbn\</code>, пишет код, создаёт файлы, запускает команды в shell, делает git commits, деплоит.</p>
       <p><strong>Критично:</strong> Claude Code не просто "chat + терминал", это <strong>агент со многими tools</strong>. Он может читать и писать файлы, запускать WebFetch, вызывать HTTP API (например, DeerFlow на localhost:2026), запускать subagents параллельно, делать deep research. Ваша задача — <strong>правильно задавать задачу и правильно ревьюить результат</strong>.</p>
 
       <h3>Дисциплина: Superpowers plugin</h3>
@@ -160,7 +160,7 @@ curl http://localhost:2026/api/health   # health check</code></pre>
       <h4>Путь A — Ollama (офлайн)</h4>
 <pre><code>ollama pull gemma3:4b qwen2.5:14b
 # В wiki.toml раскомментировать [ollama], удалить [provider]
-olw run --vault C:/Users/{user}/.claude/seomachine/knowledge-base</code></pre>
+olw run --vault C:/Users/{user}/.claude/seomachine/universal-rules-pbn/knowledge-base</code></pre>
 
       <h4>Путь B — Groq API (облако, бесплатный tier)</h4>
 <pre><code># Регистрация на https://console.groq.com → получить ключ
@@ -208,7 +208,7 @@ DATAFORSEO_PASSWORD=...</code></pre>
       <h3>Оркестратор: Paperclip (пока не ставим)</h3>
       <p>Устанавливаем только когда: <strong>5+ активных клиентов</strong> ИЛИ <strong>много recurring tasks</strong> (daily rankings check, weekly content audit и т.д.). До этого — текущий workflow достаточен.</p>
       <p>Когда будет нужно:</p>
-<pre><code>cd "C:\Users\{user}\.claude\seomachine\paperclip-master"
+<pre><code>cd "C:\Users\{user}\.claude\seomachine\universal-rules-pbn\paperclip-master"
 pnpm install    # 300 MB deps, 3–5 мин
 pnpm dev        # API + UI на http://localhost:3100</code></pre>
       <p>Детали — <code>RULE-PAPERCLIP.md</code>.</p>
@@ -256,7 +256,7 @@ pnpm dev        # API + UI на http://localhost:3100</code></pre>
           </tbody>
         </table>
       </div>
-      <p><strong>universal-rules</strong> — обновляется постоянно студией, сотрудники просто делают <code>git pull</code> в этой папке раз в день.</p>
+      <p><strong>universal-rules-pbn</strong> — обновляется постоянно студией, сотрудники просто делают <code>git pull</code> в этой папке раз в день.</p>
 
     </article>
 

@@ -8,7 +8,7 @@ description: Этап 4 цепочки — бриф каждой страниц�
 Этап 4/7 цепочки. Фиксирует все факты страницы в одном структурированном файле.
 
 ```
-UNIVERSAL_RULES = ~/seomachine/universal-rules
+UNIVERSAL_RULES = ~/seomachine/universal-rules-pbn
 ```
 
 **Правило-источник:** `RULE-PAGE-CREATION-PIPELINE.md §ШАГ 2` (полный шаблон брифа там).

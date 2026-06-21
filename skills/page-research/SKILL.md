@@ -9,7 +9,7 @@ description: Этап 3 цепочки — deep research по страницам
 не конкуренты, не память.
 
 ```
-UNIVERSAL_RULES = ~/seomachine/universal-rules
+UNIVERSAL_RULES = ~/seomachine/universal-rules-pbn
 ```
 
 **Правила-источники:** `RULE-PAGE-CREATION-PIPELINE.md §ШАГ 1` + `RULE-KNOWLEDGE-BASE.md` +
@@ -27,7 +27,7 @@ UNIVERSAL_RULES = ~/seomachine/universal-rules
 ## Порядок (на страницу)
 
 1. **Сначала — shared knowledge-base:**
-   `olw query "<concept>" --vault ~/seomachine/knowledge-base`
+   `olw query "<concept>" --vault ~/seomachine/universal-rules-pbn/knowledge-base`
    или `knowledge-base/wiki/<Concept>.md`. Wiki покрывает → использовать как первичный кеш
    (с обязательной проверкой актуальности у регулятора ниже).
 2. **Fast-path для совершенно новых тем/доменов** → стандалон-скилл **`/deep-research`** (DeerFlow).

@@ -264,7 +264,7 @@ If the German form appears anywhere in HTML, rename the files or update the refe
 **Problem:** on Windows the default MAX_PATH is 260 characters. Saved HTML pages (e.g. archived articles, .html + _files folders from browser "Save as") often generate filenames that exceed this limit when combined with a project path. `git init && git add -A` fails with:
 
 ```
-error: open("universal-rules/...long filename..."): Filename too long
+error: open("universal-rules-pbn/...long filename..."): Filename too long
 fatal: adding files failed
 ```
 

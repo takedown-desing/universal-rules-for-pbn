@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 #
-# install-skills.sh — подключает скиллы из universal-rules глобально в ~/.claude/skills/
+# install-skills.sh — подключает скиллы из universal-rules-pbn глобально в ~/.claude/skills/
 # через симлинки. Запускать ОДИН РАЗ на машине (и после добавления новых скиллов).
 #
 # Что делает:
-#   для каждой папки universal-rules/skills/<name>/  создаёт симлинк
+#   для каждой папки universal-rules-pbn/skills/<name>/  создаёт симлинк
 #   ~/.claude/skills/<name>  ->  <repo>/skills/<name>
 #
-# Источник истины — git-репозиторий universal-rules. Симлинк = и версионирование, и
+# Источник истины — git-репозиторий universal-rules-pbn. Симлинк = и версионирование, и
 # глобальная доступность во всех проектах. Правка в репо сразу видна везде.
 #
 # Безопасно и идемпотентно: существующие корректные симлинки пропускаются;
@@ -15,7 +15,7 @@
 
 set -euo pipefail
 
-# --- расположение репозитория (скрипт лежит в universal-rules/scripts/) ---
+# --- расположение репозитория (скрипт лежит в universal-rules-pbn/scripts/) ---
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
 SRC_DIR="$REPO_DIR/skills"

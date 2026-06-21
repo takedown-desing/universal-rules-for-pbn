@@ -12,12 +12,12 @@ Related rules: [RULE-PAGE-CREATION-PIPELINE](RULE-PAGE-CREATION-PIPELINE.md) (re
 
 **Путь:**
 ```
-~/seomachine/knowledge-base\
+~/seomachine/universal-rules-pbn/knowledge-base\
 ```
 
 **Куда класть новые исходники:**
 ```
-~/seomachine/knowledge-base\raw\<тема-или-клиент>\
+~/seomachine/universal-rules-pbn/knowledge-base\raw\<тема-или-клиент>\
 ```
 
 ---
@@ -37,7 +37,7 @@ Wiki-статьи компилируются из сырых материало�
 - State/concept canonical names/aliases должны быть едины.
 - Размер со временем растёт до сотен МБ — дублировать бессмысленно.
 
-Правила (`universal-rules/`) копируются — это метод работы, может дрифтить. База знаний — факты, должна быть единой.
+Правила (`universal-rules-pbn/`) копируются — это метод работы, может дрифтить. База знаний — факты, должна быть единой.
 
 ---
 
@@ -81,7 +81,7 @@ knowledge-base/
 4. **Проверить модели настроены** (см. `knowledge-base/README.md` → статус). Если секция `[provider]` без API-ключа и секция `[ollama]` закомментирована — предупредить пользователя и попросить выбрать путь A (Ollama 19 GB) или путь B (Groq API).
 5. **Запустить pipeline:**
    ```
-   olw run --vault ~/seomachine/knowledge-base
+   olw run --vault ~/seomachine/universal-rules-pbn/knowledge-base
    ```
 6. **После approve** — читать `wiki/*.md` как research-контекст для [RULE-PAGE-CREATION-PIPELINE](RULE-PAGE-CREATION-PIPELINE.md) шаг 1 (research).
 
@@ -90,7 +90,7 @@ knowledge-base/
 Перед тем как отвечать или выдумывать — проверить wiki:
 
 ```
-olw query "что такое [concept]?" --vault ~/seomachine/knowledge-base
+olw query "что такое [concept]?" --vault ~/seomachine/universal-rules-pbn/knowledge-base
 ```
 
 Или просто прочитать `wiki/<Concept>.md` напрямую (это обычный markdown).
@@ -102,7 +102,7 @@ olw query "что такое [concept]?" --vault ~/seomachine/knowledge-base
 ```markdown
 ## Knowledge base
 
-Shared vault: `~/seomachine/knowledge-base\`
+Shared vault: `~/seomachine/universal-rules-pbn/knowledge-base\`
 
 Перед этапом research в RULE-PAGE-CREATION-PIPELINE — проверить `wiki/` на наличие релевантных концептов. Для этого проекта релевантные темы: <список>.
 ```
@@ -148,7 +148,7 @@ Structure subagents читают `knowledge-base/wiki/` для уточнени�
 
 ```
 <project-folder>/
-├── universal-rules/          ← копия правил
+├── universal-rules-pbn/          ← копия правил
 └── knowledge-base/           ← приватный vault только для этого клиента
     └── raw/
 ```

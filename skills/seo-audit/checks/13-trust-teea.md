@@ -3,7 +3,7 @@
 **Цель**: оценить сайт по модели **T.E.E.A.** (Trust & Technical · Experience · Expertise · Authoritativeness)
 из методологии drmax-2026. Только то, что проверяемо из HTML/curl — без выдумывания.
 
-**Источник методологии**: `seo_audit_checklist_drmax_2026.md` в корне universal-rules (локальный, в `.gitignore`).
+**Источник методологии**: `seo_audit_checklist_drmax_2026.md` в корне universal-rules-pbn (локальный, в `.gitignore`).
 Если файла нет — выполнить по чек-листу ниже.
 
 ## Вход

@@ -67,7 +67,7 @@
       <h2>Корневая структура</h2>
 <div class="tree"><span class="dir">seomachine/</span>
 │
-├── <span class="dir">universal-rules/</span>         <span class="cmt">★ правила + инструменты (не копируются в проекты)</span>
+├── <span class="dir">universal-rules-pbn/</span>         <span class="cmt">★ правила + инструменты (не копируются в проекты)</span>
 │   ├── RULE-*.md            <span class="cmt">40+ правил по всем аспектам</span>
 │   ├── NEW-SITE-CHECKLIST.md
 │   ├── SEO-CHECKLIST.md
@@ -104,7 +104,7 @@
 ├── <span class="dir">obsidian-llm-wiki-local-master/</span>  <span class="cmt">source olw (установлен через pip)</span>
 │
 └── <span class="dir">&lt;client-project-X&gt;/</span>     <span class="cmt">папки клиентских проектов</span>
-    ├── CLAUDE.md            <span class="cmt">проектная инструкция для Claude (@imports universal-rules)</span>
+    ├── CLAUDE.md            <span class="cmt">проектная инструкция для Claude (@imports universal-rules-pbn)</span>
     ├── master.md            <span class="cmt">бриф клиента + конкуренты + deployment credentials</span>
     ├── DESIGN.md            <span class="cmt">визуальная дизайн-система проекта</span>
     ├── .env                 <span class="cmt">credentials (gitignored)</span>
@@ -119,18 +119,18 @@
 
       <h2>Ключевые папки подробно</h2>
 
-      <h3><code>universal-rules\</code> — наш "закон"</h3>
+      <h3><code>universal-rules-pbn\</code> — наш "закон"</h3>
       <p>40+ markdown-файлов, каждый описывает один аспект работы. Названия начинаются с <code>RULE-</code> (например <code>RULE-HTML-STRUCTURE.md</code>, <code>RULE-FORMS.md</code>, <code>RULE-SCHEMA-DECISION.md</code>).</p>
       <p><strong>Мастер-правило — <code>RULE-PAGE-CREATION-PIPELINE.md</code></strong>. Оно описывает Gate 0 → Gate 4 и ссылается на все остальные. Начинайте чтение с него.</p>
       <p><strong>Правила не копируются в проекты.</strong> Клиентский проект ссылается на них через <code>@import</code> абсолютным путём в своём <code>CLAUDE.md</code>:</p>
-<pre><code>@C:\Users\{user}\.claude\seomachine\universal-rules\RULE-PAGE-CREATION-PIPELINE.md
-@C:\Users\{user}\.claude\seomachine\universal-rules\RULE-SUPERPOWERS.md
-@C:\Users\{user}\.claude\seomachine\universal-rules\NEW-SITE-CHECKLIST.md
-@C:\Users\{user}\.claude\seomachine\universal-rules\RULE-WEBSITE-CLONER.md
-@C:\Users\{user}\.claude\seomachine\universal-rules\RULE-DEEP-RESEARCH.md</code></pre>
-      <p>Это значит: обновили правило в <code>universal-rules\</code> — обновилось у всех активных проектов на следующей сессии.</p>
+<pre><code>@C:\Users\{user}\.claude\seomachine\universal-rules-pbn\RULE-PAGE-CREATION-PIPELINE.md
+@C:\Users\{user}\.claude\seomachine\universal-rules-pbn\RULE-SUPERPOWERS.md
+@C:\Users\{user}\.claude\seomachine\universal-rules-pbn\NEW-SITE-CHECKLIST.md
+@C:\Users\{user}\.claude\seomachine\universal-rules-pbn\RULE-WEBSITE-CLONER.md
+@C:\Users\{user}\.claude\seomachine\universal-rules-pbn\RULE-DEEP-RESEARCH.md</code></pre>
+      <p>Это значит: обновили правило в <code>universal-rules-pbn\</code> — обновилось у всех активных проектов на следующей сессии.</p>
 
-      <h3><code>universal-rules\templates\</code> — шаблоны</h3>
+      <h3><code>universal-rules-pbn\templates\</code> — шаблоны</h3>
       <ul>
         <li><code>CLAUDE-template.md</code> — шаблон для <code>CLAUDE.md</code> нового проекта</li>
         <li><code>master-template.md</code> — шаблон для <code>master.md</code> нового проекта</li>
@@ -143,7 +143,7 @@
         <li><code>subagent-context-template.md</code> — skeleton для project context pack</li>
       </ul>
 
-      <h3><code>universal-rules\scripts\deep-research\</code> — pipeline для массового research</h3>
+      <h3><code>universal-rules-pbn\scripts\deep-research\</code> — pipeline для массового research</h3>
       <p>Набор bash/python скриптов для batch-запуска DeerFlow research по 20+ страницам последовательно:</p>
       <ul>
         <li><code>stage-a-manifest.py</code> — строит TSV-manifest из <code>research/briefs/</code></li>
@@ -185,7 +185,7 @@
 
       <h2>Диаграмма связей</h2>
 <pre><code>┌─────────────────────────────────────────────────────────────┐
-│              C:\...\seomachine\universal-rules\              │
+│              C:\...\seomachine\universal-rules-pbn\              │
 │   ┌──────────┐  ┌──────────┐  ┌──────────┐  ┌────────────┐  │
 │   │ RULE-*.md│  │templates\│  │ scripts\ │  │ ONBOARDING │  │
 │   └──────────┘  └──────────┘  └──────────┘  └────────────┘  │
@@ -211,8 +211,8 @@
       <h2>Что КАТЕГОРИЧЕСКИ нельзя делать</h2>
       <div class="card danger">
         <ol>
-          <li><strong>Копировать <code>universal-rules\</code> внутрь клиентского проекта.</strong> Старая convention, отменена. Используем только <code>@import</code>.</li>
-          <li><strong>Править <code>universal-rules\</code> под конкретного клиента.</strong> Правила одни на всех. Если нужна специфика клиента — она живёт в его <code>CLAUDE.md</code> / <code>master.md</code>.</li>
+          <li><strong>Копировать <code>universal-rules-pbn\</code> внутрь клиентского проекта.</strong> Старая convention, отменена. Используем только <code>@import</code>.</li>
+          <li><strong>Править <code>universal-rules-pbn\</code> под конкретного клиента.</strong> Правила одни на всех. Если нужна специфика клиента — она живёт в его <code>CLAUDE.md</code> / <code>master.md</code>.</li>
           <li><strong>Работать в <code>ai-website-cloner\</code> in-place.</strong> Артефакты разных клиентов перемешаются. Только scratch-копии.</li>
           <li><strong>Коммитить <code>knowledge-base\</code> в публичный git.</strong> Там могут быть материалы клиентов под NDA.</li>
           <li><strong>Менять путь <code>C:\Users\&lt;user&gt;\.claude\seomachine\</code>.</strong> Всё поломается.</li>

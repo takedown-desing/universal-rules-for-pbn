@@ -16,7 +16,7 @@ description: Post-launch доводка сайта ПОСЛЕ выхода на 
 ## Канонический источник
 
 ```
-UNIVERSAL_RULES = ~/seomachine/universal-rules
+UNIVERSAL_RULES = ~/seomachine/universal-rules-pbn
 ```
 
 Полный текст — `$UNIVERSAL_RULES/website-final-rules.md`. Модули `steps/*.md` ниже **ссылаются** на его

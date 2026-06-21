@@ -11,11 +11,11 @@
 | **Claude Code** | Главный AI-CLI, выполняет всю работу | https://docs.anthropic.com/en/docs/claude-code | глобально (npm -g) | `npm update -g @anthropic-ai/claude-code` |
 | **Superpowers plugin** | 14 скиллов дисциплины поверх Claude Code | https://claude.com/plugins/superpowers | внутри Claude Code | `/plugin update superpowers@claude-plugins-official` |
 | **DeerFlow** | Autonomous research agent (deep web research) | https://github.com/bytedance/deer-flow | `seomachine\deer-flow-main\` | `git pull` в source + `make docker-init` |
-| **ai-website-cloner** | Extract design language с сайтов конкурентов | https://github.com/JCodesMore/ai-website-cloner-template | `seomachine\ai-website-cloner\` | `git pull` |
-| **awesome-design-md** | Библиотека 66+ inspiration DESIGN.md | https://github.com/VoltAgent/awesome-design-md | `seomachine\awesome-design-md\` | `git pull` |
+| **ai-website-cloner** | Extract design language с сайтов конкурентов | https://github.com/JCodesMore/ai-website-cloner-template | `seomachine\universal-rules-pbn\ai-website-cloner\` | `git pull` |
+| **awesome-design-md** | Библиотека 66+ inspiration DESIGN.md | https://github.com/VoltAgent/awesome-design-md | `seomachine\universal-rules-pbn\awesome-design-md\` | `git pull` |
 | **obsidian-llm-wiki (olw)** | Компилирует raw-заметки в cross-linked wiki | https://github.com/kytmanov/obsidian-llm-wiki-local | pip install | `pip install -U obsidian-llm-wiki` |
 | **Ollama** | Локальная LLM (для olw, без интернета) | https://ollama.com/download/windows | как Windows-приложение | через сам Ollama |
-| **Paperclip** (не установлен) | Оркестратор AI-команд (tickets, budgets, heartbeats) | https://github.com/paperclipai/paperclip | `seomachine\paperclip-master\` | `pnpm install` когда нужен |
+| **Paperclip** (не установлен) | Оркестратор AI-команд (tickets, budgets, heartbeats) | https://github.com/paperclipai/paperclip | `seomachine\universal-rules-pbn\paperclip-master\` | `pnpm install` когда нужен |
 | **Cloudflare Pages** | Hosting production-сайтов | https://pages.cloudflare.com/ | облако | — |
 | **Wrangler CLI** | Client для Cloudflare Pages / Workers | https://developers.cloudflare.com/workers/wrangler/ | глобально (npm -g) | `npm update -g wrangler` |
 | **GitHub** | Хранение кода, CI/CD через Actions | https://github.com/ | облако | — |
@@ -35,7 +35,7 @@
 
 ### Ядро: Claude Code
 
-Читает ваши запросы на обычном языке, применяет правила из `universal-rules\`, пишет код, создаёт файлы, запускает команды в shell, делает git commits, деплоит.
+Читает ваши запросы на обычном языке, применяет правила из `universal-rules-pbn\`, пишет код, создаёт файлы, запускает команды в shell, делает git commits, деплоит.
 
 **Критично:** Claude Code не просто "chat + терминал", это **агент со многими tools**. Он может читать и писать файлы, запускать WebFetch, вызывать HTTP API (например, DeerFlow на localhost:2026), запускать subagents параллельно, делать deep research. Ваша задача — **правильно задавать задачу и правильно ревьюить результат**.
 
@@ -114,7 +114,7 @@ curl http://localhost:2026/api/health   # health check
 ```bash
 ollama pull gemma3:4b qwen2.5:14b
 # В wiki.toml раскомментировать [ollama], удалить [provider]
-olw run --vault C:/Users/{user}/.claude/seomachine/knowledge-base
+olw run --vault C:/Users/{user}/.claude/seomachine/universal-rules-pbn/knowledge-base
 ```
 
 **Путь B — Groq API (облако, бесплатный tier):**
@@ -184,7 +184,7 @@ DATAFORSEO_PASSWORD=...
 
 Когда будет нужно:
 ```bash
-cd "C:\Users\{user}\.claude\seomachine\paperclip-master"
+cd "C:\Users\{user}\.claude\seomachine\universal-rules-pbn\paperclip-master"
 pnpm install    # 300 MB deps, 3–5 мин
 pnpm dev        # API + UI на http://localhost:3100
 ```
@@ -239,7 +239,7 @@ Claude Code координирует всё. Остальные инструме
 | wrangler | раз в неделю | `npm update -g wrangler` |
 | Ollama + модели | модели — когда вышла новая | `ollama pull <name>:<tag>` |
 
-**universal-rules** — обновляется постоянно студией, сотрудники просто делают `git pull` в этой папке раз в день.
+**universal-rules-pbn** — обновляется постоянно студией, сотрудники просто делают `git pull` в этой папке раз в день.
 
 ---
 

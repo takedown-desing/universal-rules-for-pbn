@@ -4,12 +4,12 @@
 
 **Goal:** Заменить монолитные скиллы `build-site` и `create-page` цепочкой из 7 этапных скиллов (`collect-queries` → `plan-site` → `page-research` → `page-brief` → `page-structure` → `page-content` → `design-site`) с трекингом статусов в `master.md`.
 
-**Architecture:** Каждый скилл — папка в `universal-rules/skills/<name>/` с `SKILL.md` (+ `steps/*.md` у `plan-site` и `design-site`), симлинк в `~/.claude/skills/`. Скиллы — тонкие оркестраторы: ссылаются на RULE-файлы и промпты из `promts/`, не дублируют их. Прогресс цепочки — таблица страниц в `master.md` проекта со статусами `queries → researched → brief → structure → content → built → live`.
+**Architecture:** Каждый скилл — папка в `universal-rules-pbn/skills/<name>/` с `SKILL.md` (+ `steps/*.md` у `plan-site` и `design-site`), симлинк в `~/.claude/skills/`. Скиллы — тонкие оркестраторы: ссылаются на RULE-файлы и промпты из `promts/`, не дублируют их. Прогресс цепочки — таблица страниц в `master.md` проекта со статусами `queries → researched → brief → structure → content → built → live`.
 
 **Tech Stack:** Markdown-скиллы Claude Code, симлинки macOS, git. Спека: `docs/superpowers/specs/2026-06-10-skill-split-pipeline-design.md`.
 
 **Контекст для исполнителя:**
-- Репозиторий: `~/seomachine/universal-rules` (далее — корень; все пути относительные).
+- Репозиторий: `~/seomachine/universal-rules-pbn` (далее — корень; все пути относительные).
 - Скиллы подключаются симлинками: `~/.claude/skills/<name>` → `<корень>/skills/<name>`.
 - Старые скиллы НЕ удалять до Task 11 — их steps-файлы нужны как источник при проверках.
 - Не трогать: `skills/seo-audit/`, `skills/finalize-site/` (кроме 2 строк ссылок в Task 9), `skills/launch-site/` (кроме ссылок), `skills/deploy/` (кроме ссылки), `skills/interlink/` (кроме ссылки), `skills/page-qa/`, `skills/quarterly-audit/`, папку `promts/`.
@@ -116,7 +116,7 @@ description: Этап 1 цепочки сборки сайта — сбор за
 почищенную семантику на входе.
 
 ```
-UNIVERSAL_RULES = ~/seomachine/universal-rules
+UNIVERSAL_RULES = ~/seomachine/universal-rules-pbn
 ```
 
 **Правила-источники:** `RULE-KEYWORD-CLUSTERING.md` · `promts/00-INDEX.md §Блок 0`.
@@ -195,7 +195,7 @@ description: Этап 2 цепочки сборки сайта — проект�
 перелинковка, мастер-файл. Дизайн здесь НЕ делается (→ `/design-site`).
 
 ```
-UNIVERSAL_RULES = ~/seomachine/universal-rules
+UNIVERSAL_RULES = ~/seomachine/universal-rules-pbn
 ```
 
 **Правила-источники:** `RULE-URL-STRUCTURE.md` · `RULE-INTERNAL-LINKING.md` ·
@@ -345,7 +345,7 @@ description: Этап 3 цепочки — deep research по страницам
 не конкуренты, не память.
 
 ```
-UNIVERSAL_RULES = ~/seomachine/universal-rules
+UNIVERSAL_RULES = ~/seomachine/universal-rules-pbn
 ```
 
 **Правила-источники:** `RULE-PAGE-CREATION-PIPELINE.md §ШАГ 1` + `RULE-KNOWLEDGE-BASE.md` +
@@ -363,7 +363,7 @@ UNIVERSAL_RULES = ~/seomachine/universal-rules
 ## Порядок (на страницу)
 
 1. **Сначала — shared knowledge-base:**
-   `olw query "<concept>" --vault ~/seomachine/knowledge-base`
+   `olw query "<concept>" --vault ~/seomachine/universal-rules-pbn/knowledge-base`
    или `knowledge-base/wiki/<Concept>.md`. Wiki покрывает → использовать как первичный кеш
    (с обязательной проверкой актуальности у регулятора ниже).
 2. **Fast-path для совершенно новых тем/доменов** → стандалон-скилл **`/deep-research`** (DeerFlow).
@@ -425,7 +425,7 @@ description: Этап 4 цепочки — бриф каждой страниц�
 Этап 4/7 цепочки. Фиксирует все факты страницы в одном структурированном файле.
 
 ```
-UNIVERSAL_RULES = ~/seomachine/universal-rules
+UNIVERSAL_RULES = ~/seomachine/universal-rules-pbn
 ```
 
 **Правило-источник:** `RULE-PAGE-CREATION-PIPELINE.md §ШАГ 2` (полный шаблон брифа там).
@@ -496,7 +496,7 @@ description: Этап 5 цепочки — файл структуры кажд�
 и имела микроразметку — **ДО написания единой строки текста**.
 
 ```
-UNIVERSAL_RULES = ~/seomachine/universal-rules
+UNIVERSAL_RULES = ~/seomachine/universal-rules-pbn
 ```
 
 **Правило-источник:** `RULE-PAGE-CREATION-PIPELINE.md §ШАГ 3` (полные 13 элементов + батч-workflow).
@@ -594,7 +594,7 @@ description: Этап 6 цепочки — написание текста ко�
 **Выход — markdown-черновик, не HTML.** Вёрстка происходит в `/design-site` после утверждения дизайна.
 
 ```
-UNIVERSAL_RULES = ~/seomachine/universal-rules
+UNIVERSAL_RULES = ~/seomachine/universal-rules-pbn
 ```
 
 **Правило-источник:** `RULE-PAGE-CREATION-PIPELINE.md §ШАГ 4` (контентные требования; правила
@@ -689,7 +689,7 @@ description: Этап 7 цепочки — дизайн и вёрстка. Фа�
 **Фаза 2 — вёрстка** (полностью автономно, без вопросов до конца).
 
 ```
-UNIVERSAL_RULES = ~/seomachine/universal-rules
+UNIVERSAL_RULES = ~/seomachine/universal-rules-pbn
 ```
 
 **Ограничения:** `$UNIVERSAL_RULES/skills/_shared/constraints.md` — подмешивать в фазу 2.
@@ -1074,7 +1074,7 @@ git commit -m "docs(rules): карта этапов пайплайна на но
 
 ```bash
 rm ~/.claude/skills/build-site ~/.claude/skills/create-page
-R=~/seomachine/universal-rules/skills
+R=~/seomachine/universal-rules-pbn/skills
 for s in collect-queries plan-site page-research page-brief page-structure page-content design-site; do
   ln -s "$R/$s" ~/.claude/skills/$s
 done

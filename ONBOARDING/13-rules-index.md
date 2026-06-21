@@ -1,6 +1,6 @@
 # 13. Индекс всех правил
 
-Полный список `RULE-*.md` + служебных файлов из `universal-rules\`. Для каждого — краткое описание и "когда открыть".
+Полный список `RULE-*.md` + служебных файлов из `universal-rules-pbn\`. Для каждого — краткое описание и "когда открыть".
 
 Основной master-файл — `RULE-PAGE-CREATION-PIPELINE.md`. В нём есть "ИНТЕГРАЦИЯ С ОСТАЛЬНЫМИ ПРАВИЛАМИ" table, которая раскидывает все правила по фазам. Этот файл — упрощённая карта для нового сотрудника.
 
@@ -107,7 +107,7 @@
 
 ---
 
-## Templates (`universal-rules\templates\`)
+## Templates (`universal-rules-pbn\templates\`)
 
 | Файл | Что |
 |---|---|
@@ -123,7 +123,7 @@
 
 ---
 
-## Scripts (`universal-rules\scripts\`)
+## Scripts (`universal-rules-pbn\scripts\`)
 
 | Файл | Что |
 |---|---|
@@ -137,7 +137,7 @@
 
 ---
 
-## Promts (`universal-rules\promts\`)
+## Promts (`universal-rules-pbn\promts\`)
 
 | Файл | Что |
 |---|---|

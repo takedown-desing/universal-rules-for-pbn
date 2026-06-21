@@ -220,7 +220,7 @@ C:\Users\<имя-пользователя>\.claude\seomachine\
 
 ```
 seomachine\
-├── universal-rules\      ← canonical правила, не копируются в проекты
+├── universal-rules-pbn\      ← canonical правила, не копируются в проекты
 ├── knowledge-base\       ← общая wiki, один на всю студию
 ├── deer-flow-main\       ← DeerFlow source, одна копия
 ├── ai-website-cloner\    ← template клонера, одна копия
@@ -232,7 +232,14 @@ seomachine\
     <client-project-3>\
 ```
 
-Если у вас эта папка пустая — студия передаст вам **архив `seomachine.zip`** с полностью настроенной иерархией. Распакуйте в `C:\Users\<user>\.claude\`.
+Публичная редакция комплекта правил ставится через `git clone` (без архива от студии). В Git Bash:
+
+```bash
+git clone https://github.com/takedown-desing/universal-rules-for-pbn.git ~/seomachine/universal-rules-pbn
+bash ~/seomachine/universal-rules-pbn/scripts/install-skills.sh
+```
+
+`install-skills.sh` создаёт симлинки `~/.claude/skills/* → universal-rules-pbn/skills/*` — все скиллы (`/collect-queries`, `/seo-audit` и др.) становятся доступны во всех проектах. Внешние инструменты (`knowledge-base`, `deer-flow-main`, `paperclip-master`) в публичную редакцию **не входят** и ставятся отдельно при необходимости.
 
 **Почему именно такой путь?** Потому что все правила и скрипты ссылаются на absolute path с этим корнем. Если сменить путь, всё сломается (пути в `@imports` CLAUDE.md, пути в скриптах DeerFlow pipeline, пути в wiki.toml). Не меняйте.
 

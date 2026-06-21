@@ -9,7 +9,7 @@ description: Этап 5 цепочки — файл структуры кажд�
 и имела микроразметку — **ДО написания единой строки текста**.
 
 ```
-UNIVERSAL_RULES = ~/seomachine/universal-rules
+UNIVERSAL_RULES = ~/seomachine/universal-rules-pbn
 ```
 
 **Правило-источник:** `RULE-PAGE-CREATION-PIPELINE.md §ШАГ 3` (полные 13 элементов + батч-workflow).

@@ -8,7 +8,7 @@ description: Pre-deploy QA одной страницы по SEO-чеклисту
 Исполняемая форма `SEO-CHECKLIST.md` — pre-deploy проверка одной страницы. Read-only: находит блокеры, не правит.
 
 ```
-UNIVERSAL_RULES = ~/seomachine/universal-rules
+UNIVERSAL_RULES = ~/seomachine/universal-rules-pbn
 ```
 
 Канонический чеклист — `$UNIVERSAL_RULES/SEO-CHECKLIST.md` (11 блоков: meta/head, структура, ссылки, schema, images, контент, FAQ, дизайн, технические, URL, post-deploy).

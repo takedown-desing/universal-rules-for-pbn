@@ -9,7 +9,7 @@ description: Квартальный прогон периодических пр
 Дополняет `/seo-audit` (технический разовый аудит) — здесь циклы поддержки/обновления.
 
 ```
-UNIVERSAL_RULES = ~/seomachine/universal-rules
+UNIVERSAL_RULES = ~/seomachine/universal-rules-pbn
 ```
 
 ## Когда вызывать

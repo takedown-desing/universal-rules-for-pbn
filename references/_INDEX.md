@@ -5,7 +5,7 @@
 Цель — не засорять контекст тем, что нужно ситуативно.
 
 > В мастер-файл проекта `references/` **не** импортируется. При необходимости читать конкретный файл по пути
-> `~/seomachine/universal-rules/RULE-<NAME>.md`.
+> `~/seomachine/universal-rules-pbn/RULE-<NAME>.md`.
 
 ## Каталог
 

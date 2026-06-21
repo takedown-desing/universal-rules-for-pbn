@@ -15,7 +15,7 @@
 Template расположен по абсолютному пути:
 
 ```
-~/seomachine/ai-website-cloner\
+~/seomachine/universal-rules-pbn/ai-website-cloner\
 ```
 
 Shared shared ресурс — **не копируется** в проекты, cloner'ская workspace создаётся per-project scratch-копированием (см. §Workflow).
@@ -110,7 +110,7 @@ Cloner-README прямо запрещает:
 Для каждого конкурента создаётся изолированная рабочая копия:
 
 ```bash
-cp -r "~/seomachine/ai-website-cloner" \
+cp -r "~/seomachine/universal-rules-pbn/ai-website-cloner" \
       "~/seomachine/projects/{client}-design-harvest-competitorA"
 
 cd "~/seomachine/projects/{client}-design-harvest-competitorA"
@@ -118,7 +118,7 @@ npm install
 ```
 
 **Зачем scratch-копия, а не работа in-place:**
-- Cloner пишет в `docs/research/` и `public/images/` — если работать в `seomachine/ai-website-cloner/` напрямую, артефакты разных клиентов перемешаются.
+- Cloner пишет в `docs/research/` и `public/images/` — если работать в `seomachine/universal-rules-pbn/ai-website-cloner/` напрямую, артефакты разных клиентов перемешаются.
 - Template `.claude/`, `CLAUDE.md`, `AGENTS.md` cloner'a могут конфликтовать с клиентским проектом. Scratch-папка вне клиентского проекта — это isolation.
 
 ### Шаг 2 — Прочитать URL из `master.md §Competitors`
@@ -228,13 +228,13 @@ rm -rf "seomachine/projects/{client}-design-harvest-competitorA"
 
 ### Шаг 9 — Synthesis (после всех конкурентов)
 
-**Один synthesis subagent** (через [`superpowers:dispatching-parallel-agents`](RULE-SUPERPOWERS.md) НЕ нужен — это single-pass задача) делает merge всех harvested profiles + inspiration из `seomachine/awesome-design-md/`:
+**Один synthesis subagent** (через [`superpowers:dispatching-parallel-agents`](RULE-SUPERPOWERS.md) НЕ нужен — это single-pass задача) делает merge всех harvested profiles + inspiration из `seomachine/universal-rules-pbn/awesome-design-md/`:
 
 Inputs:
 - `{client-project}/drafts/design-harvest/competitorA/tokens.md` + `components.md` + `layout.md`
 - `{client-project}/drafts/design-harvest/competitorB/…`
 - `{client-project}/drafts/design-harvest/competitorC/…`
-- 2–3 inspiration DESIGN.md из `seomachine/awesome-design-md/` (pick по instruction в [RULE-DESIGN-MD.md](RULE-DESIGN-MD.md) и [RULE-DESIGN-DIVERSITY.md](RULE-DESIGN-DIVERSITY.md))
+- 2–3 inspiration DESIGN.md из `seomachine/universal-rules-pbn/awesome-design-md/` (pick по instruction в [RULE-DESIGN-MD.md](RULE-DESIGN-MD.md) и [RULE-DESIGN-DIVERSITY.md](RULE-DESIGN-DIVERSITY.md))
 
 Output:
 - `{client-project}/DESIGN.md` — единая design system файла с:
@@ -274,8 +274,8 @@ Output:
 4. **Pixel-perfect копия одного конкурента.** См. [RULE-DESIGN-DIVERSITY](RULE-DESIGN-DIVERSITY.md). Синтез минимум 3 источников.
 5. **Parallel launch 3+ конкурентов без QA.** Тихие сбои, rate limits, нет iteration опции.
 6. **Harvest без QA.** Пустые component specs = synthesis будет догадываться → неконсистентный DESIGN.md.
-7. **Работа cloner'a in-place в `seomachine/ai-website-cloner/`.** Артефакты клиента A перемешаются с клиентом B. Всегда scratch-copy per client × competitor.
-8. **Копирование cloner template в клиентский проект (`universal-rules` copy convention).** Template не копируется — только absolute-path reference.
+7. **Работа cloner'a in-place в `seomachine/universal-rules-pbn/ai-website-cloner/`.** Артефакты клиента A перемешаются с клиентом B. Всегда scratch-copy per client × competitor.
+8. **Копирование cloner template в клиентский проект (`universal-rules-pbn` copy convention).** Template не копируется — только absolute-path reference.
 9. **Спрашивать URL конкурентов у пользователя в каждой сессии.** URL живут в `master.md §Competitors` — читать оттуда, не задавать вопрос. Если master.md пуст / нет `[design-reference]` — НЕ запускать cloner, флагить клиенту что brief неполный.
 10. **Silently добавлять URL не из master.md.** Все expand'ы списка (1 корневой → 5 страниц конкурента) вписываются в master.md с git commit, не передаются напрямую в `/clone-website`. Это сохраняет audit trail и консистентность master.md.
 
@@ -375,5 +375,5 @@ Design reconnaissance можно выполнять **параллельно Ш�
 
 ---
 
-*Этот файл описывает интеграцию внешнего инструмента `ai-website-cloner` в SEO Machine. Не дублировать в клиентских проектах — ссылаться на absolute path `seomachine/ai-website-cloner/`.*
+*Этот файл описывает интеграцию внешнего инструмента `ai-website-cloner` в SEO Machine. Не дублировать в клиентских проектах — ссылаться на absolute path `seomachine/universal-rules-pbn/ai-website-cloner/`.*
 *Обновление 2026-04-24: добавлена секция «BROWSER MCP SETUP» — обязательная pre-flight-проверка; добавлен curl-fallback как временный compromise, когда MCP не настроен. MCP должен быть настроен до старта дизайн-фазы.*

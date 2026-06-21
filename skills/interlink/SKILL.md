@@ -8,7 +8,7 @@ description: Внутренняя перелинковка — силоизац�
 Исполняемая форма `RULE-INTERNAL-LINKING.md`. 4 фазы; артефакт — `INTERLINKING.md`.
 
 ```
-UNIVERSAL_RULES = ~/seomachine/universal-rules
+UNIVERSAL_RULES = ~/seomachine/universal-rules-pbn
 ```
 
 Канонический текст (anchor-матрица, silo-принцип) — `$UNIVERSAL_RULES/RULE-INTERNAL-LINKING.md`. Вход — `CLUSTERS.md`.

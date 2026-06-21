@@ -8,7 +8,7 @@ description: Запускает канонический deploy-pipeline про�
 Исполняемая форма `RULE-AUTOMATION.md`. Порядок обязателен — каждый шаг готовит вход следующего.
 
 ```
-UNIVERSAL_RULES = ~/seomachine/universal-rules
+UNIVERSAL_RULES = ~/seomachine/universal-rules-pbn
 ```
 
 Канонический текст — `$UNIVERSAL_RULES/RULE-AUTOMATION.md`. Astro-специфика (sitemap через `@astrojs/sitemap`) — там же.

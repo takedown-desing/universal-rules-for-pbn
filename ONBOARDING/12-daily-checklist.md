@@ -6,10 +6,10 @@
 
 ## В начале рабочего дня
 
-### 1. Обновить universal-rules (1 минута)
+### 1. Обновить universal-rules-pbn (1 минута)
 
 ```bash
-cd "C:\Users\{user}\.claude\seomachine\universal-rules"
+cd "C:\Users\{user}\.claude\seomachine\universal-rules-pbn"
 git pull
 ```
 

@@ -1,4 +1,4 @@
-# План миграции universal-rules в Skills + Rules + References
+# План миграции universal-rules-pbn в Skills + Rules + References
 
 > **⚠️ Частично устарело (2026-06-10):** `/create-page` и `/build-site` заменены цепочкой из 7 этапных
 > скиллов — см. `docs/superpowers/specs/2026-06-10-skill-split-pipeline-design.md`. Упоминания этих
@@ -25,13 +25,13 @@
 
 ## 1. Как это работает технически (под твой workflow)
 
-Ты держишь `universal-rules/` в одной папке, проекты создаёшь в **других** папках и линкуешь мастер-файл через `@import`.
+Ты держишь `universal-rules-pbn/` в одной папке, проекты создаёшь в **других** папках и линкуешь мастер-файл через `@import`.
 Важные факты (подтверждены документацией Claude Code):
 
 | Факт | Следствие для нас |
 |---|---|
 | Skills ищутся в `~/.claude/skills/` (глобально, **все проекты**) и в `.claude/skills/` (только этот проект). | Чтобы `/seo-audit` работал из любой папки проекта — скилл должен быть **глобальным**. |
-| Авто-поиск идёт также вверх по родительским папкам. Но твои проекты **не дочерние** к `universal-rules`. | На авто-поиск по родителю рассчитывать нельзя → только глобальная установка или симлинк. |
+| Авто-поиск идёт также вверх по родительским папкам. Но твои проекты **не дочерние** к `universal-rules-pbn`. | На авто-поиск по родителю рассчитывать нельзя → только глобальная установка или симлинк. |
 | `@import` в CLAUDE.md тянет **только текст** (правила/memory), **не** skills. | Skill нельзя «заимпортить» из чужой папки. Он обязан физически лежать в `~/.claude/skills/` или `.claude/skills/`. |
 | Skills в `~/.claude/` — **локальные файлы** на машине, не в облаке. | На другую машину — через git + симлинк или plugin. В cloud-сессии (web) локальные скиллы не видны. |
 | `.claude/`-механизмы корректно резолвят **симлинки**. | Можно держать исходник в git-репо и симлинкать в `~/.claude/skills/`. |
@@ -40,7 +40,7 @@
 ### Выбранная схема дистрибуции
 
 ```
-universal-rules/                      ← git source of truth (как сейчас)
+universal-rules-pbn/                      ← git source of truth (как сейчас)
 ├── skills/                           ← НОВОЕ: канонические исходники скиллов (версионируются)
 │   ├── seo-audit/
 │   │   ├── SKILL.md
@@ -53,8 +53,8 @@ universal-rules/                      ← git source of truth (как сейча
 ├── RULE-*.md                         ← пока остаются на месте (переезд по фазам, без потерь)
 └── scripts/install-skills.sh         ← НОВОЕ: делает симлинки в ~/.claude/skills/
 
-~/.claude/skills/                     ← симлинки на universal-rules/skills/* (глобально, во всех проектах)
-├── seo-audit -> …/universal-rules/skills/seo-audit
+~/.claude/skills/                     ← симлинки на universal-rules-pbn/skills/* (глобально, во всех проектах)
+├── seo-audit -> …/universal-rules-pbn/skills/seo-audit
 └── …
 ```
 
@@ -163,7 +163,7 @@ universal-rules/                      ← git source of truth (как сейча
 
 ## 5. Зафиксированные решения
 
-- [x] **Глобальная установка через симлинки** `~/.claude/skills/` ← `universal-rules/skills/`. Скиллы видны во всех проектах, версионируются в git.
+- [x] **Глобальная установка через симлинки** `~/.claude/skills/` ← `universal-rules-pbn/skills/`. Скиллы видны во всех проектах, версионируются в git.
 - [x] **Файлы правил остаются на месте.** `RULE-*.md` не двигаем; в `rules/`/`references/` кладём **тонкие обёртки-ссылки** (1–3 строки: назначение + `@import`/ссылка на оригинал). Источник истины — существующие `RULE-*.md`.
 - [x] Имена скиллов и их файлов — **латиницей** (NFD-safe для git на macOS).
 - [x] На старте — **симлинки**, не plugin. Plugin — опция на будущее для раздачи на другие машины.
@@ -189,7 +189,7 @@ universal-rules/                      ← git source of truth (как сейча
 
 | | Проволока A — ПРАВИЛА (текст-контекст) | Проволока B — СКИЛЛЫ (запуск по команде) |
 |---|---|---|
-| Подключение | `@import` в мастер-файле проекта → `universal-rules` | симлинк `~/.claude/skills/*` → `universal-rules/skills/*` |
+| Подключение | `@import` в мастер-файле проекта → `universal-rules-pbn` | симлинк `~/.claude/skills/*` → `universal-rules-pbn/skills/*` |
 | Когда настраивать | в **каждом** новом проекте (как сейчас) | **один раз** на машину (`install-skills.sh`) |
 | Где живёт | мастер-файл проекта | глобально, видно во всех папках |
 
@@ -197,7 +197,7 @@ universal-rules/                      ← git source of truth (как сейча
 ```
 /create-page
   → скилл (глобальный, Проволока B) стартует
-  → читает CLAUDE.md/master.md текущего проекта (Проволока A: @import → universal-rules)
+  → читает CLAUDE.md/master.md текущего проекта (Проволока A: @import → universal-rules-pbn)
   → подтягивает нужные RULE-*.md
   → идёт по gate'ам со СТОП-паузами на каждом
 ```
@@ -205,11 +205,11 @@ universal-rules/                      ← git source of truth (как сейча
 **Указания пользователю:**
 
 *Один раз на машине:*
-1. `bash universal-rules/scripts/install-skills.sh` — создаёт симлинки в `~/.claude/skills/`.
+1. `bash universal-rules-pbn/scripts/install-skills.sh` — создаёт симлинки в `~/.claude/skills/`.
 2. Перезапустить Claude Code (`Ctrl+Shift+P` → `Claude Code: Restart`), проверить `/` — скиллы в списке.
 
 *В каждом новом проекте (без изменений к текущему):*
-1. Создать мастер-файл, `@import` universal-rules (как сейчас).
+1. Создать мастер-файл, `@import` universal-rules-pbn (как сейчас).
 2. Набрать `/create-page` / `/seo-audit` — работает, скилл уже глобальный.
 
 ---

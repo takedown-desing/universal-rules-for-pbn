@@ -60,10 +60,10 @@
 ## Где лежат все эти файлы физически
 
 ```
-C:\Users\<имя-пользователя>\.claude\seomachine\universal-rules\ONBOARDING\
+C:\Users\<имя-пользователя>\.claude\seomachine\universal-rules-pbn\ONBOARDING\
 ```
 
-Путь к `universal-rules\` — это **canonical location** наших правил. Правила **не копируются** в проекты. Проекты ссылаются на них через `@import` в своём `CLAUDE.md`.
+Путь к `universal-rules-pbn\` — это **canonical location** наших правил. Правила **не копируются** в проекты. Проекты ссылаются на них через `@import` в своём `CLAUDE.md`.
 
 ---
 

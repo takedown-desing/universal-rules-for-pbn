@@ -566,20 +566,20 @@
           <h5>Как используется</h5>
           <p>Каждый проектный <code>CLAUDE.md</code> начинается с <code>@import</code>-блока на 5 канонических файлов
           по абсолютному пути. Остальные 45+ правил подгружаются on-demand через ссылки из мастер-пайплайна.
-          После любой ошибки, которой можно было избежать — push fix в universal-rules, не в проектный CLAUDE.md.</p>
+          После любой ошибки, которой можно было избежать — push fix в universal-rules-pbn, не в проектный CLAUDE.md.</p>
 
-          <div class="tip"><strong>Workflow:</strong> правила копируются НЕ в проект, а импортируются. Один git pull в universal-rules — апдейт у всех клиентов.</div>
+          <div class="tip"><strong>Workflow:</strong> правила копируются НЕ в проект, а импортируются. Один git pull в universal-rules-pbn — апдейт у всех клиентов.</div>
         </div>
         <details class="install">
           <summary>Как подключить</summary>
-<pre><code>git clone &lt;repo-url&gt; universal-rules/
+<pre><code>git clone &lt;repo-url&gt; universal-rules-pbn/
 
 # В CLAUDE.md проекта добавить @import блок:
-@&lt;workspace&gt;/universal-rules/RULE-PAGE-CREATION-PIPELINE.md
-@&lt;workspace&gt;/universal-rules/RULE-SUPERPOWERS.md
-@&lt;workspace&gt;/universal-rules/NEW-SITE-CHECKLIST.md
-@&lt;workspace&gt;/universal-rules/RULE-WEBSITE-CLONER.md
-@&lt;workspace&gt;/universal-rules/RULE-DEEP-RESEARCH.md</code></pre>
+@&lt;workspace&gt;/universal-rules-pbn/RULE-PAGE-CREATION-PIPELINE.md
+@&lt;workspace&gt;/universal-rules-pbn/RULE-SUPERPOWERS.md
+@&lt;workspace&gt;/universal-rules-pbn/NEW-SITE-CHECKLIST.md
+@&lt;workspace&gt;/universal-rules-pbn/RULE-WEBSITE-CLONER.md
+@&lt;workspace&gt;/universal-rules-pbn/RULE-DEEP-RESEARCH.md</code></pre>
         </details>
       </article>
 
@@ -872,7 +872,7 @@ git clone &lt;awesome-design-md-repo&gt; awesome-design-md/
           <p>GA4 (трафик), Google Search Console (rankings), DataForSEO (SERP/keywords),
           WordPress REST API (публикация с Yoast SEO метаданными через custom MU-plugin).</p>
 
-          <div class="tip"><strong>Где использовать:</strong> для блог-публикаций в WordPress параллельно с custom universal-rules. Для статичных сайтов на Cloudflare Pages — selective: только slash-команды для research/write, публикация через свой build.</div>
+          <div class="tip"><strong>Где использовать:</strong> для блог-публикаций в WordPress параллельно с custom universal-rules-pbn. Для статичных сайтов на Cloudflare Pages — selective: только slash-команды для research/write, публикация через свой build.</div>
         </div>
         <details class="install">
           <summary>Как подключить</summary>
@@ -1041,7 +1041,7 @@ git push -u origin main
           ОДИН РАЗ, кеш переиспользуется. Не запускать SERP API на одни и те же ключи для каждого
           проекта заново.</p>
 
-          <div class="tip"><strong>Output формат:</strong> структурированный JSON. Легко парсится Python-скриптами в universal-rules (<code>seo_competitor_analysis.py</code>) для compatibility.</div>
+          <div class="tip"><strong>Output формат:</strong> структурированный JSON. Легко парсится Python-скриптами в universal-rules-pbn (<code>seo_competitor_analysis.py</code>) для compatibility.</div>
         </div>
         <details class="install">
           <summary>Как подключить</summary>
@@ -1298,7 +1298,7 @@ curl http://localhost:11434/api/tags
           <ul>
             <li><strong>awesome-design-md</strong> (2–3 inspiration)</li>
             <li><strong>ai-website-cloner</strong> (3+ конкурента)</li>
-            <li><strong>universal-rules</strong> (CLAUDE-MD, DESIGN-MD, FRAMEWORK-SELECTION)</li>
+            <li><strong>universal-rules-pbn</strong> (CLAUDE-MD, DESIGN-MD, FRAMEWORK-SELECTION)</li>
             <li>CF / GitHub / Resend setup</li>
           </ul>
         </div>
@@ -1306,7 +1306,7 @@ curl http://localhost:11434/api/tags
           <h5>Что подключаем</h5>
           <ul>
             <li><strong>DataForSEO</strong> Labs / SERP / PAA</li>
-            <li><strong>universal-rules</strong> (KEYWORD-CLUSTERING, COMPETITOR-ANALYSIS, INTERNAL-LINKING)</li>
+            <li><strong>universal-rules-pbn</strong> (KEYWORD-CLUSTERING, COMPETITOR-ANALYSIS, INTERNAL-LINKING)</li>
             <li>seomachine <code>/research</code> (опционально)</li>
           </ul>
         </div>
@@ -1317,13 +1317,13 @@ curl http://localhost:11434/api/tags
             <li><strong>knowledge-base + olw</strong> (Ollama)</li>
             <li><strong>SEO Machine</strong> agents + sub-agents</li>
             <li><strong>Superpowers</strong> dispatching-parallel-agents</li>
-            <li><strong>universal-rules</strong> (PAGE-CREATION-PIPELINE 4 gates)</li>
+            <li><strong>universal-rules-pbn</strong> (PAGE-CREATION-PIPELINE 4 gates)</li>
           </ul>
         </div>
         <div class="flow-cell tool-cell">
           <h5>Что подключаем</h5>
           <ul>
-            <li><strong>universal-rules</strong> (PARTIALS, ADVANCED-STACKS, COMMON-PITFALLS, NEVER-DO)</li>
+            <li><strong>universal-rules-pbn</strong> (PARTIALS, ADVANCED-STACKS, COMMON-PITFALLS, NEVER-DO)</li>
             <li>Vite + React + Tailwind + framer-motion (опц.)</li>
             <li>CF Turnstile + KV + Resend (формы)</li>
           </ul>
@@ -1333,7 +1333,7 @@ curl http://localhost:11434/api/tags
           <ul>
             <li><strong>wrangler CLI</strong> (CF Pages deploy)</li>
             <li><strong>GitHub Actions</strong> (CI + cron)</li>
-            <li><strong>universal-rules</strong> (AUTOMATION, DEPLOYMENT, website-final-rules)</li>
+            <li><strong>universal-rules-pbn</strong> (AUTOMATION, DEPLOYMENT, website-final-rules)</li>
             <li><strong>SEO checklist</strong> (T.E.E.A. аудит)</li>
           </ul>
         </div>
@@ -1605,7 +1605,7 @@ curl http://localhost:11434/api/tags
       <div class="panel">
         <h3>Что shared, что per-project</h3>
         <ul>
-          <li><strong>Shared</strong> (один экземпляр на студию): universal-rules, knowledge-base,
+          <li><strong>Shared</strong> (один экземпляр на студию): universal-rules-pbn, knowledge-base,
           DeerFlow, ai-website-cloner, awesome-design-md, Ollama, Superpowers</li>
           <li><strong>Per-project</strong> (свой экземпляр на каждый сайт): Cloudflare аккаунт, GitHub репо,
           Resend аккаунт, Telegram bot/chat, домен, CLAUDE.md, DESIGN.md, master.md</li>
@@ -1650,13 +1650,13 @@ curl http://localhost:11434/api/tags
         для этого клиента: CLAUDE.md, DESIGN.md, master.md, research/, drafts/, output/, scripts/.
         Universal-rules, knowledge-base, DeerFlow и другие shared-инструменты <strong>НЕ копируются внутрь</strong> —
         они тянутся по абсолютному пути из воркспейса.</p>
-        <span class="meta-line"><span class="out-tag">Output:</span> пустая папка проекта · <span class="pit-tag">Гoчa:</span> не размещать клиентские проекты внутри universal-rules / knowledge-base.</span>
+        <span class="meta-line"><span class="out-tag">Output:</span> пустая папка проекта · <span class="pit-tag">Гoчa:</span> не размещать клиентские проекты внутри universal-rules-pbn / knowledge-base.</span>
       </li>
 
       <li>
         <h4>Создать CLAUDE.md с @import-блоком</h4>
         <p>Минимальный <code>CLAUDE.md</code> состоит из трёх секций: (1) <code>@import</code> блок на 5 канонических
-        файлов universal-rules по абсолютному пути; (2) project-specific блок (Domain, Stack, Brand voice,
+        файлов universal-rules-pbn по абсолютному пути; (2) project-specific блок (Domain, Stack, Brand voice,
         Compact instructions); (3) project NEVER list (5–10 hard constraints для этого клиента). Размер —
         не больше 2500 токенов project-specific контента. Всё остальное — через @import или внешние файлы.</p>
         <span class="meta-line"><span class="out-tag">Output:</span> <code>CLAUDE.md</code> ~50–80 строк · <span class="pit-tag">Гoчa:</span> не дублировать содержимое правил внутрь CLAUDE.md — только ссылки.</span>
@@ -1674,7 +1674,7 @@ curl http://localhost:11434/api/tags
 
       <li>
         <h4>Выбрать дизайн-источники + design reconnaissance</h4>
-        <p>Открыть <code>seomachine/awesome-design-md/</code>, выбрать 2–3 файла, чьи принципы подходят брифу
+        <p>Открыть <code>seomachine/universal-rules-pbn/awesome-design-md/</code>, выбрать 2–3 файла, чьи принципы подходят брифу
         (например: typography от editorial-бренда + color discipline от tech-бренда + section rhythm от luxury).
         Параллельно — запустить <code>/clone-website</code> по 1–2 топовым конкурентам из SERP (Phase 1–3 only,
         без React-build). Получить harvest-отчёты с дизайн-токенами конкурентов. Сделать synthesis всех 3+ источников

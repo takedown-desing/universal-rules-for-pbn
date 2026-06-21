@@ -15,7 +15,7 @@ C:\Users\{user}\.claude\seomachine\
 ```
 seomachine\
 │
-├── universal-rules\         ← ★ правила + инструменты (не копируются в проекты)
+├── universal-rules-pbn\         ← ★ правила + инструменты (не копируются в проекты)
 │   ├── RULE-*.md            ← 40+ правил по всем аспектам
 │   ├── NEW-SITE-CHECKLIST.md
 │   ├── SEO-CHECKLIST.md
@@ -52,7 +52,7 @@ seomachine\
 ├── obsidian-llm-wiki-local-master\  ← source olw (установлен через pip)
 │
 └── <client-project-X>\      ← папки клиентских проектов
-    ├── CLAUDE.md            ← проектная инструкция для Claude (@imports universal-rules)
+    ├── CLAUDE.md            ← проектная инструкция для Claude (@imports universal-rules-pbn)
     ├── master.md            ← бриф клиента + конкуренты + deployment credentials
     ├── DESIGN.md            ← визуальная дизайн-система проекта
     ├── .env                 ← credentials (gitignored)
@@ -70,7 +70,7 @@ seomachine\
 
 ## Ключевые папки подробно
 
-### `universal-rules\` — наш "закон"
+### `universal-rules-pbn\` — наш "закон"
 
 40+ markdown-файлов, каждый описывает один аспект работы. Названия начинаются с `RULE-` (например `RULE-HTML-STRUCTURE.md`, `RULE-FORMS.md`, `RULE-SCHEMA-DECISION.md`).
 
@@ -79,16 +79,16 @@ seomachine\
 **Правила не копируются в проекты.** Клиентский проект ссылается на них через `@import` абсолютным путём в своём `CLAUDE.md`:
 
 ```markdown
-@C:\Users\{user}\.claude\seomachine\universal-rules\RULE-PAGE-CREATION-PIPELINE.md
-@C:\Users\{user}\.claude\seomachine\universal-rules\RULE-SUPERPOWERS.md
-@C:\Users\{user}\.claude\seomachine\universal-rules\NEW-SITE-CHECKLIST.md
-@C:\Users\{user}\.claude\seomachine\universal-rules\RULE-WEBSITE-CLONER.md
-@C:\Users\{user}\.claude\seomachine\universal-rules\RULE-DEEP-RESEARCH.md
+@C:\Users\{user}\.claude\seomachine\universal-rules-pbn\RULE-PAGE-CREATION-PIPELINE.md
+@C:\Users\{user}\.claude\seomachine\universal-rules-pbn\RULE-SUPERPOWERS.md
+@C:\Users\{user}\.claude\seomachine\universal-rules-pbn\NEW-SITE-CHECKLIST.md
+@C:\Users\{user}\.claude\seomachine\universal-rules-pbn\RULE-WEBSITE-CLONER.md
+@C:\Users\{user}\.claude\seomachine\universal-rules-pbn\RULE-DEEP-RESEARCH.md
 ```
 
-Это значит: обновили правило в `universal-rules\` — обновилось у всех активных проектов на следующей сессии.
+Это значит: обновили правило в `universal-rules-pbn\` — обновилось у всех активных проектов на следующей сессии.
 
-### `universal-rules\templates\` — шаблоны
+### `universal-rules-pbn\templates\` — шаблоны
 
 - `CLAUDE-template.md` — шаблон для `CLAUDE.md` нового проекта
 - `master-template.md` — шаблон для `master.md` нового проекта
@@ -100,7 +100,7 @@ seomachine\
 - `translation-subagent-prompt.md` — инструкция для перевода существующего сайта
 - `subagent-context-template.md` — skeleton для project context pack
 
-### `universal-rules\scripts\deep-research\` — pipeline для массового research
+### `universal-rules-pbn\scripts\deep-research\` — pipeline для массового research
 
 Набор bash/python скриптов для batch-запуска DeerFlow research по 20+ страницам последовательно:
 
@@ -157,7 +157,7 @@ Next.js template со скиллом `/clone-website`. **Не работаем �
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
-│              C:\...\seomachine\universal-rules\              │
+│              C:\...\seomachine\universal-rules-pbn\              │
 │   ┌──────────┐  ┌──────────┐  ┌──────────┐  ┌────────────┐  │
 │   │ RULE-*.md│  │templates\│  │ scripts\ │  │ ONBOARDING │  │
 │   └──────────┘  └──────────┘  └──────────┘  └────────────┘  │
@@ -185,8 +185,8 @@ Next.js template со скиллом `/clone-website`. **Не работаем �
 
 ## Что КАТЕГОРИЧЕСКИ нельзя делать
 
-1. **Копировать `universal-rules\` внутрь клиентского проекта.** Старая convention, отменена. Используем только `@import`.
-2. **Править `universal-rules\` под конкретного клиента.** Правила одни на всех. Если нужна специфика клиента — она живёт в его `CLAUDE.md` / `master.md`.
+1. **Копировать `universal-rules-pbn\` внутрь клиентского проекта.** Старая convention, отменена. Используем только `@import`.
+2. **Править `universal-rules-pbn\` под конкретного клиента.** Правила одни на всех. Если нужна специфика клиента — она живёт в его `CLAUDE.md` / `master.md`.
 3. **Работать в `ai-website-cloner\` in-place.** Артефакты разных клиентов перемешаются. Только scratch-копии.
 4. **Коммитить `knowledge-base\` в публичный git.** Там могут быть материалы клиентов под NDA.
 5. **Менять путь `C:\Users\<user>\.claude\seomachine\`.** Всё поломается.

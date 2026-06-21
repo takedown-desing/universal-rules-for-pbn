@@ -17,3 +17,9 @@ seo_audit_checklist_drmax*.md
 # External tools (installed separately)
 n8n-workflows-main/
 ai-bom-main/
+
+# Не входит в публичную редакцию: клиентские данные и тяжёлые внешние инструменты
+knowledge-base/
+paperclip-master/
+deer-flow-main/
+ui-ux-pro-max-skill/

@@ -26,10 +26,10 @@ Fixed format — одна строка на URL, тег в квадратных 
 
 Теги:
 - `[design-reference]` — клиент указал этот сайт как design-референс. Читается cloner'ом на Gate 2.5.
-- `[serp-competitor]` — реальный SERP-конкурент (по данным ранжирования). Анализируется в [RULE-COMPETITOR-ANALYSIS](~/seomachine/universal-rules/RULE-COMPETITOR-ANALYSIS.md) → `COMPETITORS.md`.
+- `[serp-competitor]` — реальный SERP-конкурент (по данным ранжирования). Анализируется в [RULE-COMPETITOR-ANALYSIS](~/seomachine/universal-rules-pbn/RULE-COMPETITOR-ANALYSIS.md) → `COMPETITORS.md`.
 - Один URL может иметь оба тега (через запятую): `[design-reference, serp-competitor]`.
 
-Минимум 2 hostname с `[design-reference]` для запуска cloner'а (по [RULE-DESIGN-DIVERSITY](~/seomachine/universal-rules/RULE-DESIGN-DIVERSITY.md)). На каждого `[design-reference]` конкурента — 3–5 ключевых URL (home + service + listing + contact + long-form). Если клиент дал только корневой — расширь до 5 URL здесь же (git commit `chore: expand competitor URLs for design reconnaissance`).
+Минимум 2 hostname с `[design-reference]` для запуска cloner'а (по [RULE-DESIGN-DIVERSITY](~/seomachine/universal-rules-pbn/RULE-DESIGN-DIVERSITY.md)). На каждого `[design-reference]` конкурента — 3–5 ключевых URL (home + service + listing + contact + long-form). Если клиент дал только корневой — расширь до 5 URL здесь же (git commit `chore: expand competitor URLs for design reconnaissance`).
 
 ```
 # Example — заполняется при kickoff по данным клиента
@@ -77,7 +77,7 @@ npx wrangler pages deploy output \
 
 ## Project status tracker (обновляется по ходу работ)
 
-- [ ] CLAUDE.md создан с @imports canonical universal-rules
+- [ ] CLAUDE.md создан с @imports canonical universal-rules-pbn
 - [ ] master.md §Client Brief заполнен
 - [ ] master.md §Competitors заполнена (или явный "none provided")
 - [ ] master.md §Deployment заполнен (после создания CF project)
@@ -91,4 +91,4 @@ npx wrangler pages deploy output \
 
 ---
 
-*This master.md is generated from `universal-rules/templates/master-template.md` during project bootstrap. Fill the Client Brief + Competitors at kickoff; fill Deployment after creating the CF Pages project per NEW-SITE-CHECKLIST §1.*
+*This master.md is generated from `universal-rules-pbn/templates/master-template.md` during project bootstrap. Fill the Client Brief + Competitors at kickoff; fill Deployment after creating the CF Pages project per NEW-SITE-CHECKLIST §1.*

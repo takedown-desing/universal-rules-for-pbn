@@ -5,28 +5,28 @@
 
 ---
 
-## ШАГ 0 — BOOTSTRAP: создать CLAUDE.md + master.md, привязать к canonical universal-rules
+## ШАГ 0 — BOOTSTRAP: создать CLAUDE.md + master.md, привязать к canonical universal-rules-pbn
 
-**Convention (2026-04-24+):** universal-rules **не копируется** в новый проект. Вместо этого CLAUDE.md проекта ссылается на `~/seomachine/universal-rules\` абсолютным путём через `@import`. Правки canonical прилетают во все активные проекты автоматически на следующей сессии.
+**Convention (2026-04-24+):** universal-rules-pbn **не копируется** в новый проект. Вместо этого CLAUDE.md проекта ссылается на `~/seomachine/universal-rules-pbn\` абсолютным путём через `@import`. Правки canonical прилетают во все активные проекты автоматически на следующей сессии.
 
 **Твой workflow (естественным языком в Claude Code):**
 
 1. Создал папку нового проекта любым способом — File Explorer, распаковка архива из starter-template, `git clone`, неважно.
 2. Открыл Claude Code в этой папке.
 3. Сказал Claude Code одну из фраз:
-   - «создай CLAUDE.md, перелинкуй с universal-rules»
+   - «создай CLAUDE.md, перелинкуй с universal-rules-pbn»
    - «подключи универсальные правила»
    - «это новый проект, подтяни правила»
    - «создай мастер-файл»
 4. Claude Code:
-   - Копирует `~/seomachine/universal-rules\templates\CLAUDE-template.md` → `{new-project}/CLAUDE.md`, подменяя `{PROJECT_NAME}` на имя папки.
-   - Копирует `~/seomachine/universal-rules\templates\master-template.md` → `{new-project}/master.md`.
-   - Никаких других файлов из universal-rules не копирует.
+   - Копирует `~/seomachine/universal-rules-pbn\templates\CLAUDE-template.md` → `{new-project}/CLAUDE.md`, подменяя `{PROJECT_NAME}` на имя папки.
+   - Копирует `~/seomachine/universal-rules-pbn\templates\master-template.md` → `{new-project}/master.md`.
+   - Никаких других файлов из universal-rules-pbn не копирует.
 5. Ты открываешь `master.md` и заполняешь §Client Brief + §Competitors по brief'у клиента. §Deployment оставляешь пустой — заполнишь в Шаге 1–4 ниже после создания CF project + GH repo.
 6. Дальше работаешь как обычно — Claude Code при старте каждой сессии читает CLAUDE.md → видит @imports → подтягивает все канонические rules в контекст.
 
 **Что НЕ делать:**
-- ❌ Копировать `universal-rules/` целиком в папку проекта (старая convention, отменена)
+- ❌ Копировать `universal-rules-pbn/` целиком в папку проекта (старая convention, отменена)
 - ❌ Дублировать содержимое RULE-*.md внутрь project-specific CLAUDE.md
 - ❌ Пропускать заполнение `master.md §Competitors` если клиент дал дизайн-референсы — cloner (Gate 2.5) читает оттуда
 

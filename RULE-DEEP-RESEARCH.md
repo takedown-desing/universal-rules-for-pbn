@@ -145,7 +145,7 @@ cd ~/seomachine/deer-flow-main && bash scripts/docker.sh start
 
 ## КАК ВЫЗЫВАТЬ ИЗ ЛЮБОГО ПРОЕКТА
 
-`universal-rules/` копируется в каждый проект, но **сам DeerFlow не копируется** — он слушает на известном локальном адресе. Из любого cwd работают одинаково:
+`universal-rules-pbn/` копируется в каждый проект, но **сам DeerFlow не копируется** — он слушает на известном локальном адресе. Из любого cwd работают одинаково:
 
 ### Вариант 1 — HTTP Gateway API (preferred для скриптов и для Claude)
 
@@ -239,12 +239,12 @@ response = client.chat(
 3. Отправить в DeerFlow через HTTP API.
 4. Получить markdown-отчёт. Сохранить:
    ```
-   ~/seomachine/knowledge-base\raw\client-<slug>\deerflow-research-YYYY-MM-DD.md
+   ~/seomachine/universal-rules-pbn/knowledge-base\raw\client-<slug>\deerflow-research-YYYY-MM-DD.md
    ```
    Подпапка `client-<slug>/` — создать если нет.
 5. Запустить olw pipeline (см. [RULE-KNOWLEDGE-BASE §Workflow](RULE-KNOWLEDGE-BASE.md)):
    ```
-   "$OLW" run --vault "~/seomachine/knowledge-base"
+   "$OLW" run --vault "~/seomachine/universal-rules-pbn/knowledge-base"
    ```
 6. После compile — reject/approve drafts.
 7. Использовать готовые wiki-статьи как research-контекст в Шаге 1 [RULE-PAGE-CREATION-PIPELINE](RULE-PAGE-CREATION-PIPELINE.md).
@@ -470,7 +470,7 @@ The `stage-a-run*.sh` scripts handle this automatically (mtime-filtered so they 
 
 ## BATCH SEO RESEARCH — READY-TO-USE RECIPE (2026-04-24+)
 
-For any new project that needs deep-research docs for N SEO pages, use the pipeline in `scripts/deep-research/` (shipped with this universal-rules folder):
+For any new project that needs deep-research docs for N SEO pages, use the pipeline in `scripts/deep-research/` (shipped with this universal-rules-pbn folder):
 
 ### One-time per project
 1. Fill `templates/subagent-context-template.md` → save as `research/_subagent-context.md` in the project.
@@ -493,7 +493,7 @@ cat /tmp/briefs-manifest.tsv | bash scripts/stage-a-batch-v2.sh failed_slug1 fai
 
 Expected result: 100% coverage after v1+v2. Typical runtime: 5–10 min per page sequential. 25-page batch ≈ 2–3 h wall-clock.
 
-### Full file inventory shipped in this universal-rules
+### Full file inventory shipped in this universal-rules-pbn
 
 ```
 scripts/deep-research/

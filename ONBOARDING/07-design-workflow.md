@@ -41,7 +41,7 @@ Agent читает `DESIGN.md` → генерит UI по этому контр�
 
 ### Источник 1 — `awesome-design-md` (всегда применяется)
 
-Папка `seomachine\awesome-design-md\design-md\<name>\`. 66+ готовых `DESIGN.md` из реальных сайтов: Apple, BMW, Stripe, Linear, Notion, WIRED, Sanity, Claude (Anthropic), Cohere, Vercel, Framer, Airbnb, Nike, Ferrari, Lamborghini, Tesla, и т.д.
+Папка `seomachine\universal-rules-pbn\awesome-design-md\design-md\<name>\`. 66+ готовых `DESIGN.md` из реальных сайтов: Apple, BMW, Stripe, Linear, Notion, WIRED, Sanity, Claude (Anthropic), Cohere, Vercel, Framer, Airbnb, Nike, Ferrari, Lamborghini, Tesla, и т.д.
 
 **Правило:** на каждый проект — **pick 1–3 inspiration system**, blend их свойства:
 - Палитру от одного (BMW — дисциплина "single accent color, interactive-only").
@@ -68,7 +68,7 @@ npx getdesign@latest add sanity
 mv DESIGN.md inspiration-bmw.md    # после add bmw
 ```
 
-Или просто читать напрямую `seomachine\awesome-design-md\design-md\<name>\DESIGN.md`.
+Или просто читать напрямую `seomachine\universal-rules-pbn\awesome-design-md\design-md\<name>\DESIGN.md`.
 
 Git-источник: https://github.com/VoltAgent/awesome-design-md.
 
@@ -82,7 +82,7 @@ Git-источник: https://github.com/VoltAgent/awesome-design-md.
 Для каждого конкурента последовательно (не параллельно):
 
 1. Scratch-копия template
-   cp -r seomachine/ai-website-cloner  seomachine/projects/{client}-harvest-{competitor}
+   cp -r seomachine/universal-rules-pbn/ai-website-cloner  seomachine/projects/{client}-harvest-{competitor}
    cd seomachine/projects/{client}-harvest-{competitor}
    npm install
 

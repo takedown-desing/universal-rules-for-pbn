@@ -3,7 +3,7 @@
 В студии есть **общая база знаний** (shared vault), которая живёт в:
 
 ```
-C:\Users\{user}\.claude\seomachine\knowledge-base\
+C:\Users\{user}\.claude\seomachine\universal-rules-pbn\knowledge-base\
 ```
 
 Одна копия на всю студию. Не копируется в проекты. Используется всеми активными проектами для research-контекста.
@@ -96,12 +96,12 @@ olw нужна LLM для семантического анализа. Два п
 4. **Проверить, что модели настроены** (см. `wiki.toml`).
 5. **Запустить pipeline:**
    ```bash
-   olw run --vault "C:/Users/{user}/.claude/seomachine/knowledge-base"
+   olw run --vault "C:/Users/{user}/.claude/seomachine/universal-rules-pbn/knowledge-base"
    ```
    Эта команда делает: ingest raw файлов → extract концепты → compile в `wiki/` (как draft в `wiki/.drafts/`) → lint.
 6. **Ревью draft'ов:**
    ```bash
-   olw review --vault "C:/Users/{user}/.claude/seomachine/knowledge-base"
+   olw review --vault "C:/Users/{user}/.claude/seomachine/universal-rules-pbn/knowledge-base"
    ```
    Интерактивный просмотр: смотрите draft, принимаете/отклоняете.
 7. **Approve:** `olw approve --all --vault <path>` или в review-режиме.
@@ -111,7 +111,7 @@ olw нужна LLM для семантического анализа. Два п
 
 ```bash
 olw query "какой capital threshold для <licence type> в <jurisdiction>" \
-  --vault "C:/Users/{user}/.claude/seomachine/knowledge-base"
+  --vault "C:/Users/{user}/.claude/seomachine/universal-rules-pbn/knowledge-base"
 ```
 
 Либо просто читать статью напрямую:
@@ -186,7 +186,7 @@ DeerFlow agent →
 
 | Действие | Команда |
 |---|---|
-| Полный прогон | `olw run --vault C:/Users/{user}/.claude/seomachine/knowledge-base` |
+| Полный прогон | `olw run --vault C:/Users/{user}/.claude/seomachine/universal-rules-pbn/knowledge-base` |
 | Один файл | `olw ingest <file> --vault <path>` |
 | Только compile | `olw compile --vault <path>` |
 | Interactive review | `olw review --vault <path>` |

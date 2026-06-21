@@ -4,7 +4,7 @@
 
 **Goal:** Add RULE-ADVANCED-STACKS.md (6 stack sections), update pipeline with pre-project phase and QA loop, fix DESIGN.md for multi-stack tokens, nav-block website-final-rules.md, update README + promts index.
 
-**Architecture:** All changes are markdown documentation files in `universal-rules/`. No build step. Each task is a file write/edit + commit. Cross-links use relative markdown paths.
+**Architecture:** All changes are markdown documentation files in `universal-rules-pbn/`. No build step. Each task is a file write/edit + commit. Cross-links use relative markdown paths.
 
 **Tech Stack:** Markdown, Claude Code Edit/Write tools, git
 

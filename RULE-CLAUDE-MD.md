@@ -4,7 +4,7 @@ Use when: initializing a new project, setting up Claude Code workspace.
 
 Related rules: [PROJECT-INIT](RULE-PROJECT-INIT.md), [DESIGN-MD](RULE-DESIGN-MD.md), [PAGE-CREATION-PIPELINE](RULE-PAGE-CREATION-PIPELINE.md), [KNOWLEDGE-BASE](RULE-KNOWLEDGE-BASE.md), [NEW-SITE-CHECKLIST](NEW-SITE-CHECKLIST.md)
 
-> **Absolute-path reference convention (2026-04-24+).** `universal-rules/` живёт в **одном** canonical-месте — `~/seomachine/universal-rules\` — и ссылается абсолютным путём из каждого проекта через `@import` в CLAUDE.md. **НЕ копируется** в проекты. Правка в canonical автоматически подхватывается во всех активных проектах на следующей сессии (CLAUDE.md перечитывается). Это заменяет старую «copy-in convention» — больше нет drift'а между проектами.
+> **Absolute-path reference convention (2026-04-24+).** `universal-rules-pbn/` живёт в **одном** canonical-месте — `~/seomachine/universal-rules-pbn\` — и ссылается абсолютным путём из каждого проекта через `@import` в CLAUDE.md. **НЕ копируется** в проекты. Правка в canonical автоматически подхватывается во всех активных проектах на следующей сессии (CLAUDE.md перечитывается). Это заменяет старую «copy-in convention» — больше нет drift'а между проектами.
 >
 > **MUST be in every CLAUDE.md:** короткий @imports блок канонических rules (минимум PAGE-CREATION-PIPELINE + SUPERPOWERS + NEW-SITE-CHECKLIST + WEBSITE-CLONER + DEEP-RESEARCH). Остальные RULE-*.md подгружаются Claude'ом по мере надобности через Read tool, не @import'ятся (иначе токены в контексте).
 >
@@ -41,11 +41,11 @@ CLAUDE.md is the collaboration contract between Claude Code and you. Claude Code
 Эти 5 файлов всегда @import'ятся в CLAUDE.md проекта:
 
 ```markdown
-@~/seomachine/universal-rules\RULE-PAGE-CREATION-PIPELINE.md
-@~/seomachine/universal-rules\RULE-SUPERPOWERS.md
-@~/seomachine/universal-rules\NEW-SITE-CHECKLIST.md
-@~/seomachine/universal-rules\RULE-WEBSITE-CLONER.md
-@~/seomachine/universal-rules\RULE-DEEP-RESEARCH.md
+@~/seomachine/universal-rules-pbn\RULE-PAGE-CREATION-PIPELINE.md
+@~/seomachine/universal-rules-pbn\RULE-SUPERPOWERS.md
+@~/seomachine/universal-rules-pbn\NEW-SITE-CHECKLIST.md
+@~/seomachine/universal-rules-pbn\RULE-WEBSITE-CLONER.md
+@~/seomachine/universal-rules-pbn\RULE-DEEP-RESEARCH.md
 ```
 
 Почему эти 5:
@@ -64,8 +64,8 @@ CLAUDE.md is the collaboration contract between Claude Code and you. Claude Code
 **Проекты со shelf-companies-страницей** (`swiss-company.example`, `german-company.example`, `business-formation.example`, future central-brand satellites):
 
 ```markdown
-@~/seomachine/universal-rules\website-final-rules.md
-@~/seomachine/knowledge-base\raw\swiss-shelf-companies\README.md
+@~/seomachine/universal-rules-pbn\website-final-rules.md
+@~/seomachine/universal-rules-pbn/knowledge-base\raw\swiss-shelf-companies\README.md
 ```
 
 И **в теле проектного CLAUDE.md** зафиксировать differentiation strategy (см. [website-final-rules §10a Cross-site differentiation](website-final-rules.md)):
@@ -81,7 +81,7 @@ Sync: npm run sync:shelf  (scripts/sync-shelf-inventory.mjs reads KB)
 
 **Проекты с heavy domain knowledge (Swiss legal/tax)** — добавить:
 ```markdown
-@~/seomachine/universal-rules\RULE-KNOWLEDGE-BASE.md
+@~/seomachine/universal-rules-pbn\RULE-KNOWLEDGE-BASE.md
 ```
 
 ## What MUST Be in CLAUDE.md (project-specific)
@@ -107,7 +107,7 @@ Sync: npm run sync:shelf  (scripts/sync-shelf-inventory.mjs reads KB)
 
 - **Ideal:** 1500–2500 tokens of **project-specific** content (~50–80 строк). @imports не считаются — они resolved at load и не раздувают файл.
 - **Maximum:** 5000 tokens project-specific.
-- Если раздувается → выносить в `context/` или `.claude/rules/`, либо pushing вверх в canonical universal-rules если это generic.
+- Если раздувается → выносить в `context/` или `.claude/rules/`, либо pushing вверх в canonical universal-rules-pbn если это generic.
 
 ## CLAUDE.md vs Other Files
 
@@ -118,7 +118,7 @@ Sync: npm run sync:shelf  (scripts/sync-shelf-inventory.mjs reads KB)
 | @imports of canonical rules | CLAUDE.md |
 | Client brief + competitors + deploy credentials | master.md |
 | Visual design rules | DESIGN.md |
-| Domain knowledge, workflows | canonical universal-rules (or .claude/skills/) |
+| Domain knowledge, workflows | canonical universal-rules-pbn (or .claude/skills/) |
 | Brand voice, style guide | context/ |
 | Keyword research, content strategy | context/ or research/ |
 
@@ -127,15 +127,15 @@ Sync: npm run sync:shelf  (scripts/sync-shelf-inventory.mjs reads KB)
 After every major session where Claude made a mistake it should have avoided:
 > «Update CLAUDE.md so this mistake doesn't repeat».
 
-If the mistake is **generic** (could happen on any project) — push fix up to canonical rules in `seomachine/universal-rules/`. Then every project picks it up on next session.
+If the mistake is **generic** (could happen on any project) — push fix up to canonical rules in `seomachine/universal-rules-pbn/`. Then every project picks it up on next session.
 If the mistake is **project-specific** — update this project's CLAUDE.md NEVER list.
 
 Review CLAUDE.md monthly — remove outdated rules, tighten unclear ones.
 
 ## NEVER (про сам CLAUDE.md)
 
-- Never дублировать содержимое canonical universal-rules — используй @import
-- Never копировать universal-rules/ внутрь проекта (старая convention, отменена 2026-04-24)
+- Never дублировать содержимое canonical universal-rules-pbn — используй @import
+- Never копировать universal-rules-pbn/ внутрь проекта (старая convention, отменена 2026-04-24)
 - Never make the project-specific section longer than 5000 tokens
 - Never put content strategy / keyword lists in CLAUDE.md
 - Never put visual design rules in CLAUDE.md (use DESIGN.md)

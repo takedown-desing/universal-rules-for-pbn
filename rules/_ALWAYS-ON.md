@@ -4,7 +4,7 @@
 подключения. В мастер-файле проекта достаточно одной строки:
 
 ```
-@import ~/seomachine/universal-rules/rules/_ALWAYS-ON.md
+@import ~/seomachine/universal-rules-pbn/rules/_ALWAYS-ON.md
 ```
 
 — и проект получает все поведенческие правила сразу. Справочники (читаются по требованию) сюда НЕ входят —

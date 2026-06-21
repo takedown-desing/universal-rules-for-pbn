@@ -1,6 +1,6 @@
 # CLAUDE.md — {PROJECT_NAME}
 
-> **Bootstrap convention (2026-04-24+):** Universal rules live in a single canonical location — `~/seomachine/universal-rules/` — and are referenced by absolute path, NOT copied into each project. When rules are updated in the canonical folder, this project picks them up automatically on the next Claude Code session.
+> **Bootstrap convention (2026-04-24+):** Universal rules live in a single canonical location — `~/seomachine/universal-rules-pbn/` — and are referenced by absolute path, NOT copied into each project. When rules are updated in the canonical folder, this project picks them up automatically on the next Claude Code session.
 >
 > This file is the project-specific entry point. It imports the core canonical rules, then adds project-only context (deploy commands, directory map, NEVER list).
 
@@ -10,11 +10,11 @@
 
 Core pipeline + process + bootstrap — always load these:
 
-@~/seomachine/universal-rules/RULE-PAGE-CREATION-PIPELINE.md
-@~/seomachine/universal-rules/RULE-SUPERPOWERS.md
-@~/seomachine/universal-rules/NEW-SITE-CHECKLIST.md
-@~/seomachine/universal-rules/RULE-WEBSITE-CLONER.md
-@~/seomachine/universal-rules/RULE-DEEP-RESEARCH.md
+@~/seomachine/universal-rules-pbn/RULE-PAGE-CREATION-PIPELINE.md
+@~/seomachine/universal-rules-pbn/RULE-SUPERPOWERS.md
+@~/seomachine/universal-rules-pbn/NEW-SITE-CHECKLIST.md
+@~/seomachine/universal-rules-pbn/RULE-WEBSITE-CLONER.md
+@~/seomachine/universal-rules-pbn/RULE-DEEP-RESEARCH.md
 
 **Everything else** lives in the canonical folder, referenced on-demand via Read tool:
 
@@ -40,11 +40,11 @@ Canonical source: @master.md
 - §Competitors (tagged `[design-reference]` / `[serp-competitor]`)
 - §Deployment (Cloudflare project, API token, GH repo, deploy command)
 
-See [NEW-SITE-CHECKLIST §4](~/seomachine/universal-rules/NEW-SITE-CHECKLIST.md) for the master.md format.
+See [NEW-SITE-CHECKLIST §4](~/seomachine/universal-rules-pbn/NEW-SITE-CHECKLIST.md) for the master.md format.
 
 ### Design system
 
-Project `DESIGN.md` (at repo root) is the single source of visual truth. Built per [RULE-DESIGN-MD §Step 0](~/seomachine/universal-rules/RULE-DESIGN-MD.md) — inspiration + (optionally) competitor harvest → merged tokens.
+Project `DESIGN.md` (at repo root) is the single source of visual truth. Built per [RULE-DESIGN-MD §Step 0](~/seomachine/universal-rules-pbn/RULE-DESIGN-MD.md) — inspiration + (optionally) competitor harvest → merged tokens.
 
 ### Build & Deploy
 
@@ -103,11 +103,11 @@ When compressing context, preserve in priority order:
 
 ## Knowledge Base (shared)
 
-- Shared domain wiki: `~/seomachine/knowledge-base/`
-- Before WebFetch research — check `wiki/<Concept>.md` or run `olw query "..." --vault ~/seomachine/knowledge-base`
+- Shared domain wiki: `~/seomachine/universal-rules-pbn/knowledge-base/`
+- Before WebFetch research — check `wiki/<Concept>.md` or run `olw query "..." --vault ~/seomachine/universal-rules-pbn/knowledge-base`
 - New client / domain materials (PDFs, briefs) → drop into `knowledge-base/raw/<client-or-topic>/`, run `olw run`
-- Full details: `RULE-KNOWLEDGE-BASE.md` in canonical universal-rules
+- Full details: `RULE-KNOWLEDGE-BASE.md` in canonical universal-rules-pbn
 
 ---
 
-*This CLAUDE.md is generated from `universal-rules/templates/CLAUDE-template.md` during project bootstrap. Customize the "Project-specific" section; leave the "Universal rules" @imports block as-is so canonical updates flow automatically.*
+*This CLAUDE.md is generated from `universal-rules-pbn/templates/CLAUDE-template.md` during project bootstrap. Customize the "Project-specific" section; leave the "Universal rules" @imports block as-is so canonical updates flow automatically.*

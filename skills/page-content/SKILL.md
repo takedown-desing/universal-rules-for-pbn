@@ -9,7 +9,7 @@ description: Этап 6 цепочки — написание текста ко�
 **Выход — markdown-черновик, не HTML.** Вёрстка происходит в `/design-site` после утверждения дизайна.
 
 ```
-UNIVERSAL_RULES = ~/seomachine/universal-rules
+UNIVERSAL_RULES = ~/seomachine/universal-rules-pbn
 ```
 
 **Правило-источник:** `RULE-PAGE-CREATION-PIPELINE.md §ШАГ 4` (контентные требования; правила

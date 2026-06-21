@@ -3,6 +3,46 @@
 System of rules for creating and managing static SEO-optimized websites.
 Each project gets its own CLAUDE.md, DESIGN.md, git repository, and Cloudflare Pages deployment.
 
+## Quick Start (после скачивания)
+
+Это **самодостаточный комплект правил + скиллов** для сборки SEO-сайтов через Claude Code. Скачиваешь один раз, подключаешь к Claude Code — дальше работаешь из любого проекта. Папка **не копируется** в проекты: правка в этом репо автоматически подхватывается везде.
+
+```bash
+# 1. Склонировать (рекомендуемый путь — внутри ~/seomachine/)
+git clone https://github.com/takedown-desing/universal-rules-for-pbn.git ~/seomachine/universal-rules-pbn
+cd ~/seomachine/universal-rules-pbn
+
+# 2. Подключить скиллы глобально (симлинки в ~/.claude/skills/)
+bash scripts/install-skills.sh
+
+# 3. Внутри сессии Claude Code — поставить методологический плагин Superpowers:
+#    /plugin install superpowers@claude-plugins-official
+```
+
+Затем в каждом проекте создаёшь `CLAUDE.md`, который подключает правила абсолютным путём через `@import`:
+
+```
+@~/seomachine/universal-rules-pbn/RULE-PAGE-CREATION-PIPELINE.md
+@~/seomachine/universal-rules-pbn/RULE-SUPERPOWERS.md
+# … остальные нужные RULE-файлы (см. RULE-CLAUDE-MD.md)
+```
+
+Полная установка машины с нуля (Node, Python, gh, wrangler, MCP) — [ONBOARDING/01-machine-setup.md](ONBOARDING/01-machine-setup.md).
+
+### Пайплайн сборки сайта — цепочка из 7 скиллов
+
+| # | Скилл | Этап |
+|---|---|---|
+| 1 | `/collect-queries` | Сбор запросов → чистка → кластеризация → `CLUSTERS.md` |
+| 2 | `/plan-site` | Таксономия, дерево сайта, URL, перелинковка → `master.md` |
+| 3 | `/page-research` | Deep research по страницам (первоисточники) |
+| 4 | `/page-brief` | Брифы страниц (`drafts/briefs/{slug}.md`) |
+| 5 | `/page-structure` | Структура страниц (13 элементов, промпт P01) |
+| 6 | `/page-content` | Тексты страниц (без HTML) |
+| 7 | `/design-site` | Направление дизайна + автономная вёрстка с QA-loop |
+
+Дальше: `/launch-site` (деплой-bootstrap на домен) → `/finalize-site` (формы, персонажи, post-launch) → периодически `/seo-audit` и `/quarterly-audit`. Подробный обзор — [ONBOARDING/04-pipeline-overview.md](ONBOARDING/04-pipeline-overview.md).
+
 ## Architecture
 
 Rules are organized by concern. Each rule file is self-contained but references related rules.
@@ -83,11 +123,11 @@ Rules are organized by concern. Each rule file is self-contained but references 
 |---|---|
 | [NEVER-DO](RULE-NEVER-DO.md) | Anti-patterns, forbidden practices |
 | [COMMON-PITFALLS](RULE-COMMON-PITFALLS.md) | Known bugs + working fixes (staggered publishing, Windows git, CF token scopes, **§10 React+Vite+Tailwind+framer-motion pitfalls**, **§11 PowerShell vs bash**) |
-| [KNOWLEDGE-BASE](RULE-KNOWLEDGE-BASE.md) | Shared domain wiki (`obsidian-llm-wiki`) at `seomachine/knowledge-base/` — single vault across all projects; drop client PDFs into `raw/<client>/` |
+| [KNOWLEDGE-BASE](RULE-KNOWLEDGE-BASE.md) | Shared domain wiki (`obsidian-llm-wiki`) at `seomachine/universal-rules-pbn/knowledge-base/` — single vault across all projects; drop client PDFs into `raw/<client>/` |
 | [DEEP-RESEARCH](RULE-DEEP-RESEARCH.md) | Autonomous research agent (DeerFlow 2.0) at `seomachine/deer-flow-main/` — HTTP API on localhost for domain/competitor research; output feeds `knowledge-base/raw/` |
-| [PAPERCLIP](RULE-PAPERCLIP.md) | Orchestration layer (Paperclip) at `seomachine/paperclip-master/` — управление командой AI-агентов (org chart, тикеты, бюджеты, heartbeats). **НЕ установлен** — ставить когда 5+ клиентов или много recurring tasks |
+| [PAPERCLIP](RULE-PAPERCLIP.md) | Orchestration layer (Paperclip) at `seomachine/universal-rules-pbn/paperclip-master/` — управление командой AI-агентов (org chart, тикеты, бюджеты, heartbeats). **НЕ установлен** — ставить когда 5+ клиентов или много recurring tasks |
 | [SUPERPOWERS](RULE-SUPERPOWERS.md) | Development methodology plugin (Superpowers v5.0.7) — 14 process/engineering/git skills активируются автоматически (brainstorming, writing-plans, TDD, systematic-debugging, verification-before-completion, dispatching-parallel-agents, using-git-worktrees и др.). **✅ установлен глобально** через `/plugin install superpowers@claude-plugins-official` |
-| [WEBSITE-CLONER](RULE-WEBSITE-CLONER.md) | `ai-website-cloner` template at `seomachine/ai-website-cloner/` + глобальный скилл `/clone-website` — design reconnaissance конкурентов на Шаге 2.5 pipeline; harvest tokens/components (Phase 1–3 only, React build Phase 4–5 не запускаем); sequential по 1 конкуренту 3–5 URL; synthesis в DESIGN.md ≥3 источника |
+| [WEBSITE-CLONER](RULE-WEBSITE-CLONER.md) | `ai-website-cloner` template at `seomachine/universal-rules-pbn/ai-website-cloner/` + глобальный скилл `/clone-website` — design reconnaissance конкурентов на Шаге 2.5 pipeline; harvest tokens/components (Phase 1–3 only, React build Phase 4–5 не запускаем); sequential по 1 конкуренту 3–5 URL; synthesis в DESIGN.md ≥3 источника |
 
 ## Prompts Library (`promts/`)
 
@@ -110,8 +150,7 @@ Rules are organized by concern. Each rule file is self-contained but references 
 | File | Purpose | When to use |
 |------|---------|-------------|
 | [SEO-CHECKLIST.md](SEO-CHECKLIST.md) | Pre-deploy page-level QA | Before publishing any page |
-| [seo_audit_checklist_drmax_2026.md](seo_audit_checklist_drmax_2026.md) | Full-site SEO audit (automated, T.E.E.A.) | Monthly site audit via Claude Code |
-| [seo_audit_checklist_drmax_2026_v1_manual.md](seo_audit_checklist_drmax_2026_v1_manual.md) | Full-site SEO audit (manual, T.E.E.A.) | Manual audit by SEO specialist |
+| Full-site SEO audit (T.E.E.A.) | Методология вшита в скилл `/seo-audit` (фаза 13) | Monthly site audit via Claude Code |
 | [seo_competitor_analysis.py](seo_competitor_analysis.py) | Competitor keyword ranking analysis | Competitive analysis, keyword gaps |
 
 ### Audit Workflow (через скиллы)
@@ -119,25 +158,13 @@ Rules are organized by concern. Each rule file is self-contained but references 
 > Чеклисты ниже — **методология**; точки запуска — скиллы (фазы со СТОП-паузами, отчёт P1/P2/P3).
 
 1. **Per-page (before deploy):** скилл **`/page-qa`** (методология — [SEO-CHECKLIST.md](SEO-CHECKLIST.md), 11 блокеров).
-2. **Full-site:** скилл **`/seo-audit <домен>`** — профили `quick`/`standard`/`deep`. Профиль **`deep`** консолидирует:
-   - T.E.E.A. scoring (drmax) — фаза 13 (методология — [seo_audit_checklist_drmax_2026.md](seo_audit_checklist_drmax_2026.md));
-   - Индексация и техаудит (RU) — фаза 14 (методология — [Чек лист…индексации.md](Чек%20лист%20на%20технический,%20SEO%20аудит%20сайта%20и%20аудит%20индексации.md)).
-   - `seo_audit_checklist_drmax_2026_v1_manual.md` — расширенная **ручная** версия для SEO-специалиста (не автоматизируется).
+2. **Full-site:** скилл **`/seo-audit <домен>`** — профили `quick`/`standard`/`deep`. Профиль **`deep`** консолидирует T.E.E.A. scoring (фаза 13) и индексацию/техаудит (фаза 14) — вся методология вшита в скилл и его `checks/`.
 3. **Periodic (quarterly):** скилл **`/quarterly-audit`** — authority refresh, AI-citability, zero-result, redirect/links, interlink, crawl budget.
 4. **Competitors:** [seo_competitor_analysis.py](seo_competitor_analysis.py) — BOFU/MOFU keyword gaps.
 
 ## External Reference Materials
 
-Сторонние справочники (не правила), методологические материалы, оставшиеся в universal-rules:
-
-| File | Content | Used from |
-|---|---|---|
-| [Чек лист на технический, SEO аудит сайта и аудит индексации.md](Чек%20лист%20на%20технический,%20SEO%20аудит%20сайта%20и%20аудит%20индексации.md) / [.pdf](Чек%20лист%20на%20технический,%20SEO%20аудит%20сайта%20и%20аудит%20индексации.pdf) | Технический/индексация SEO-чеклист (RU) — **методология**, применима ко всем проектам | SEO-CHECKLIST.md + drmax_2026.md (полный техаудит) |
-| [DESIGN.md — дизайн-система в одном файле для AI-кодинга.html](DESIGN.md%20%E2%80%94%20%D0%B4%D0%B8%D0%B7%D0%B0%D0%B9%D0%BD-%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0%20%D0%B2%20%D0%BE%D0%B4%D0%BD%D0%BE%D0%BC%20%D1%84%D0%B0%D0%B9%D0%BB%D0%B5%20%D0%B4%D0%BB%D1%8F%20AI-%D0%BA%D0%BE%D0%B4%D0%B8%D0%BD%D0%B3%D0%B0.html) | Гайд по AI-дизайн-системам в одном файле — методология | RULE-DESIGN-MD.md |
-| [Что вы не знали о Claude Code_ архитектура, управление и инженерные практики _ Хабр.html](Что%20вы%20не%20знали%20о%20Claude%20Code_%20архитектура,%20управление%20и%20инженерные%20практики%20_%20Хабр.html) | Хабр — архитектура и engineering practices Claude Code | RULE-CLAUDE-MD.md |
-| [dataforseo доступы.txt](dataforseo%20%D0%B4%D0%BE%D1%81%D1%82%D1%83%D0%BF%D1%8B.txt) | DataForSEO credentials (login + password + Base64) | RULE-SERP-DRIVEN-CONTENT.md (шаг 1 — SERP API) |
-
-> **Policy:** эти материалы — справочники, не правила. Правила изменяются коллективно; справочники просто обновляются при появлении новой версии источника.
+> Внутренние справочные материалы студии (статья на Хабре про Claude Code, гайд по DESIGN.md, большие PDF-чеклисты, DataForSEO-доступы) **не входят** в публичную редакцию репозитория. Их методология уже вшита в соответствующие `RULE-*.md` и скиллы. DataForSEO login/password и любые ключи держите локально в `.env` проекта (см. [01-machine-setup.md](ONBOARDING/01-machine-setup.md) §6) — никогда не коммитьте credentials в git.
 
 ### Shared studio tools (установлены один раз, не копируются в проекты)
 
@@ -145,28 +172,30 @@ Rules are organized by concern. Each rule file is self-contained but references 
 
 | Инструмент | Путь | Назначение | Rule |
 |---|---|---|---|
-| `knowledge-base/` | `seomachine/knowledge-base/` | Shared wiki vault (olw) с кросс-связанными концепт-статьями | [RULE-KNOWLEDGE-BASE](RULE-KNOWLEDGE-BASE.md) |
+| `knowledge-base/` | `seomachine/universal-rules-pbn/knowledge-base/` | Shared wiki vault (olw) с кросс-связанными концепт-статьями | [RULE-KNOWLEDGE-BASE](RULE-KNOWLEDGE-BASE.md) |
 | `deer-flow-main/` | `seomachine/deer-flow-main/` | DeerFlow 2.0 — autonomous research agent, web-search + sub-agents | [RULE-DEEP-RESEARCH](RULE-DEEP-RESEARCH.md) |
-| `paperclip-master/` | `seomachine/paperclip-master/` | Paperclip — orchestration layer для AI-компаний (не установлен, source only) | [RULE-PAPERCLIP](RULE-PAPERCLIP.md) |
-| `awesome-design-md/` | `seomachine/awesome-design-md/` | 59+ inspiration DESIGN.md (Apple, BMW, Stripe, Linear, WIRED, Ferrari...) — MANDATORY на Step 0 каждого проекта (pick 2–3, mix) | [RULE-DESIGN-MD](RULE-DESIGN-MD.md) · [RULE-DESIGN-DIVERSITY](RULE-DESIGN-DIVERSITY.md) |
+| `paperclip-master/` | `seomachine/universal-rules-pbn/paperclip-master/` | Paperclip — orchestration layer для AI-компаний (не установлен, source only) | [RULE-PAPERCLIP](RULE-PAPERCLIP.md) |
+| `awesome-design-md/` | `seomachine/universal-rules-pbn/awesome-design-md/` | 59+ inspiration DESIGN.md (Apple, BMW, Stripe, Linear, WIRED, Ferrari...) — MANDATORY на Step 0 каждого проекта (pick 2–3, mix) | [RULE-DESIGN-MD](RULE-DESIGN-MD.md) · [RULE-DESIGN-DIVERSITY](RULE-DESIGN-DIVERSITY.md) |
 | `ui-ux-pro-max-skill/` | `seomachine/ui-ux-pro-max-skill/` | Design-intelligence (67 стилей, 161 палитра, 57 пар шрифтов, 162 industry-правила, 99 UX-гайдов) + 3-слойные токены. **Input-вектор в DESIGN.md** (Step 0.B); shadcn/Tailwind-слой не берём для статики. Безопасность скриптов проверена (token-ген локальный) | [RULE-DESIGN-MD §Step 0.B](RULE-DESIGN-MD.md) |
 | `olw` | `~/.local/bin/olw` (uv tool, macOS) | CLI для knowledge-base pipeline | [RULE-KNOWLEDGE-BASE](RULE-KNOWLEDGE-BASE.md) |
 
 **Почему shared, а не копия-в-проект:** сервисы привязаны к локальным портам (DeerFlow 2026/8001, Ollama 11434), массивные dependencies (GB-размер), один state на всех. См. подробно в каждом RULE-файле.
 
-### Доменные материалы (Swiss, industry research) — переехали в shared knowledge-base
+> **Что входит в публичную редакцию:** вшиты `awesome-design-md/` и `ai-website-cloner/`. Инструменты `knowledge-base/` (клиентская wiki), `deer-flow-main/` (DeerFlow), `paperclip-master/`, `ui-ux-pro-max-skill/` **не входят** — это внешние сервисы и клиентские данные, ставятся отдельно при необходимости (инструкции в соответствующих RULE-файлах). Без них пайплайн работает: research-этапы используют `WebFetch` и `/deep-research` напрямую.
 
-Всё что является **фактами о домене** (регуляторика, корпоративные формы, налоги) перенесено из universal-rules в общий knowledge-base vault:
+### Доменные материалы (Swiss, industry research) — в shared knowledge-base (не входят в публичную редакцию)
+
+Всё что является **фактами о домене** (регуляторика, корпоративные формы, налоги) живёт в отдельном `knowledge-base` vault, который **не входит** в этот репозиторий (клиентские данные). Структура для справки:
 
 ```
-~/seomachine/knowledge-base/raw/swiss-general/
+~/seomachine/universal-rules-pbn/knowledge-base/raw/swiss-general/
 ├── Financial_Services_Regulation_2025_Switzerland.md      ← Chambers FSR guide
 ├── Financial Services Regulation 2025 - ... .mhtml        ← web archive
 ├── ihb_2020_5_ru.md / .pdf                                ← S-GE corporate forms
 └── Руководство_по_ведению_бизнеса_..._русский.md / .pdf   ← Osec investor handbook
 ```
 
-**Почему переехало:** universal-rules копируется в каждый проект (см. `RULE-CLAUDE-MD.md` → copy-in convention). Доменные факты одинаковы для всех Swiss-проектов и не должны дублироваться. Shared vault + olw = кросс-связанная wiki с compounding-эффектом. См. [RULE-KNOWLEDGE-BASE.md](RULE-KNOWLEDGE-BASE.md).
+**Почему переехало:** universal-rules-pbn копируется в каждый проект (см. `RULE-CLAUDE-MD.md` → copy-in convention). Доменные факты одинаковы для всех Swiss-проектов и не должны дублироваться. Shared vault + olw = кросс-связанная wiki с compounding-эффектом. См. [RULE-KNOWLEDGE-BASE.md](RULE-KNOWLEDGE-BASE.md).
 
 **Как использовать:** см. `RULE-PAGE-CREATION-PIPELINE.md` шаг 1 (research) или `RULE-KNOWLEDGE-BASE.md`.
 

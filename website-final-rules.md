@@ -328,7 +328,7 @@ Use as a basis when building site structure and semantics:
 > Применимо к проектам, где есть страница «готовые компании» / shelf companies (`swiss-company.example`, `german-company.example`, `business-formation.example`). Источник инвентаря — общая база знаний:
 >
 > ```
-> seomachine/knowledge-base/raw/swiss-shelf-companies/shelf-inventory-YYYY-MM-DD.md
+> seomachine/universal-rules-pbn/knowledge-base/raw/swiss-shelf-companies/shelf-inventory-YYYY-MM-DD.md
 > ```
 >
 > **См. также:** [RULE-NEVER-DO § Shelf companies](./RULE-NEVER-DO.md) · [RULE-KNOWLEDGE-BASE](./RULE-KNOWLEDGE-BASE.md) · [RULE-PAGE-CREATION-PIPELINE](./RULE-PAGE-CREATION-PIPELINE.md).
@@ -361,7 +361,7 @@ Use as a basis when building site structure and semantics:
 
 ### Sync-скрипт (KB → project data)
 
-Шаблон лежит в `universal-rules/scripts/sync-shelf-inventory.mjs`. Каждый central-brand-сайт со shelf-страницей копирует его в `scripts/sync-shelf-inventory.mjs` и подключает к build-команде (`npm run build:data` или префикс `prebuild`).
+Шаблон лежит в `universal-rules-pbn/scripts/sync-shelf-inventory.mjs`. Каждый central-brand-сайт со shelf-страницей копирует его в `scripts/sync-shelf-inventory.mjs` и подключает к build-команде (`npm run build:data` или префикс `prebuild`).
 
 **Что делает:**
 1. Находит **самый свежий** `shelf-inventory-YYYY-MM-DD.md` в KB.
@@ -374,7 +374,7 @@ Use as a basis when building site structure and semantics:
 **Запуск:**
 ```bash
 node scripts/sync-shelf-inventory.mjs \
-  --kb "~/seomachine/knowledge-base" \
+  --kb "~/seomachine/universal-rules-pbn/knowledge-base" \
   --out ./site/src/data
 # либо через env:
 KB_ROOT=... OUT_DIR=... node scripts/sync-shelf-inventory.mjs

@@ -1,6 +1,6 @@
 ---
 name: launch-site
-description: Технический деплой-bootstrap нового сайта на домен — CLAUDE.md+master.md и привязка к universal-rules, Cloudflare Pages проект, GitHub репозиторий + secrets, GitHub Actions (deploy + auto-publish cron), блоки master.md, финальная проверка CI/CD. Триггеры — «разверни сайт на домен», «настрой деплой/CI», «подключи Cloudflare и GitHub Actions», «/launch-site». НЕ путать с post-launch доводкой форм/персонажей (→ /finalize-site).
+description: Технический деплой-bootstrap нового сайта на домен — CLAUDE.md+master.md и привязка к universal-rules-pbn, Cloudflare Pages проект, GitHub репозиторий + secrets, GitHub Actions (deploy + auto-publish cron), блоки master.md, финальная проверка CI/CD. Триггеры — «разверни сайт на домен», «настрой деплой/CI», «подключи Cloudflare и GitHub Actions», «/launch-site». НЕ путать с post-launch доводкой форм/персонажей (→ /finalize-site).
 ---
 
 # Skill: launch-site
@@ -10,7 +10,7 @@ GitHub → Actions → master.md → проверка. Это инфрастру
 домена — отдельный `/finalize-site`.
 
 ```
-UNIVERSAL_RULES = ~/seomachine/universal-rules
+UNIVERSAL_RULES = ~/seomachine/universal-rules-pbn
 ```
 
 Канонический текст — `$UNIVERSAL_RULES/NEW-SITE-CHECKLIST.md` (+ `CHECKLIST-LAUNCH.md §1–2` по инфре/ключам).
@@ -30,7 +30,7 @@ DO-работа с инфраструктурой и секретами. `constr
 
 | # | Шаг | Модуль | Артефакт / gate |
 |---|---|---|---|
-| 0 | Bootstrap + привязка к universal-rules | `steps/00-bootstrap.md` | `CLAUDE.md` + `master.md`, @import universal-rules |
+| 0 | Bootstrap + привязка к universal-rules-pbn | `steps/00-bootstrap.md` | `CLAUDE.md` + `master.md`, @import universal-rules-pbn |
 | 1 | Cloudflare Pages проект | `steps/01-cloudflare.md` | проект создан, домен привязан, API token |
 | 2 | GitHub репо + secrets | `steps/02-github.md` | приватный репо, secrets (CF token/account_id) |
 | 3 | GitHub Actions (deploy + auto-publish) | `steps/03-actions.md` | `deploy.yml` + `auto-publish.yml` |

@@ -2,7 +2,7 @@
 
 **Что это:** open-source self-hosted платформа (Node.js + React), которая управляет командой AI-агентов как сотрудниками компании — org charts, тикеты, бюджеты, heartbeats, governance. Не chatbot, не agent-framework. Поверх существующих агентов (Claude Code, DeerFlow, Codex, Cursor).
 
-**Source (shared, вне universal-rules):** `~/seomachine/paperclip-master\`
+**Source (shared, вне universal-rules-pbn):** `~/seomachine/universal-rules-pbn/paperclip-master\`
 
 **Зачем в SEO-бизнесе:**
 - Multi-client setup: каждый клиент = "company" в Paperclip, изолированные данные, свои бюджеты
@@ -21,7 +21,7 @@
 **Когда пользователь скажет "установи paperclip" / "настрой оркестратор":**
 
 ```bash
-cd "~/seomachine/paperclip-master"
+cd "~/seomachine/universal-rules-pbn/paperclip-master"
 pnpm install          # ~300 MB deps, 3-5 мин
 pnpm dev              # поднимет API+UI на http://localhost:3100
                       # embedded PGlite создаётся автоматически
@@ -59,7 +59,7 @@ npx paperclipai onboard --yes
 
 ## КАК ВЫЗЫВАТЬ ИЗ ЛЮБОГО ПРОЕКТА
 
-`universal-rules/` копируется в каждый проект, но сам Paperclip — shared сервис (как DeerFlow). Из любого cwd:
+`universal-rules-pbn/` копируется в каждый проект, но сам Paperclip — shared сервис (как DeerFlow). Из любого cwd:
 
 ```bash
 # Health check (всегда первым)
@@ -71,7 +71,7 @@ curl -s http://localhost:3100/api/companies
 
 Если сервис не отвечает:
 1. `docker ps` (если Paperclip в Docker) или `ps aux | grep paperclip` (если `pnpm dev`)
-2. Если мёртв — попросить пользователя поднять: `cd seomachine/paperclip-master && pnpm dev`
+2. Если мёртв — попросить пользователя поднять: `cd seomachine/universal-rules-pbn/paperclip-master && pnpm dev`
 
 ---
 

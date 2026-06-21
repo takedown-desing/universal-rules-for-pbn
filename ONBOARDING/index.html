@@ -540,7 +540,7 @@ git config --global core.longpaths true</code></pre>
       <pre><code>C:\Users\&lt;имя-пользователя&gt;\.claude\seomachine\</code></pre>
 
       <div class="tree"><span class="dir">seomachine/</span>
-├── <span class="dir">universal-rules/</span>         <span class="cmt">★ правила + инструменты (canonical)</span>
+├── <span class="dir">universal-rules-pbn/</span>         <span class="cmt">★ правила + инструменты (canonical)</span>
 │   ├── RULE-*.md              <span class="cmt">40+ правил, группируются по фазам</span>
 │   ├── NEW-SITE-CHECKLIST.md
 │   ├── SEO-CHECKLIST.md
@@ -562,7 +562,7 @@ git config --global core.longpaths true</code></pre>
 ├── <span class="dir">obsidian-llm-wiki-local-master/</span>
 │
 └── <span class="dir">&lt;client-project-X&gt;/</span>       <span class="cmt">клиентские проекты</span>
-    ├── CLAUDE.md              <span class="cmt">@import universal-rules</span>
+    ├── CLAUDE.md              <span class="cmt">@import universal-rules-pbn</span>
     ├── master.md              <span class="cmt">бриф + конкуренты + deployment</span>
     ├── DESIGN.md              <span class="cmt">визуальная система проекта</span>
     ├── output/                <span class="cmt">production HTML</span>
@@ -573,7 +573,7 @@ git config --global core.longpaths true</code></pre>
     └── .github/workflows/     <span class="cmt">deploy.yml</span></div>
 
       <div class="card warn">
-        <strong>Никогда:</strong> не копировать <code>universal-rules/</code> в клиентский проект (старая convention, отменена);
+        <strong>Никогда:</strong> не копировать <code>universal-rules-pbn/</code> в клиентский проект (старая convention, отменена);
         не работать в <code>ai-website-cloner/</code> in-place (всегда scratch-копия per competitor);
         не коммитить <code>knowledge-base/</code> в публичный git (NDA-материалы);
         не менять путь <code>~\.claude\seomachine\</code> (всё поломается).
@@ -799,7 +799,7 @@ flowchart LR
           <pre><code>cd "C:\Users\{user}\.claude\seomachine\"
 mkdir &lt;project-slug&gt; && cd &lt;project-slug&gt;
 claude</code></pre>
-          В сессии: <em>"создай CLAUDE.md, перелинкуй с universal-rules"</em>. Claude скопирует <code>templates/CLAUDE-template.md</code> и <code>templates/master-template.md</code>.
+          В сессии: <em>"создай CLAUDE.md, перелинкуй с universal-rules-pbn"</em>. Claude скопирует <code>templates/CLAUDE-template.md</code> и <code>templates/master-template.md</code>.
         </li>
         <li>
           <h4>Заполнить <code>master.md §Client Brief</code></h4>
@@ -997,7 +997,7 @@ flowchart TB
     <!-- 08. KB -->
     <section id="kb" class="block">
       <h2>08 · База знаний (olw + wiki)</h2>
-      <p>Общий vault — <code>seomachine/knowledge-base/</code>. Один на всю студию.</p>
+      <p>Общий vault — <code>seomachine/universal-rules-pbn/knowledge-base/</code>. Один на всю студию.</p>
 
       <div class="mermaid">
 flowchart LR
@@ -1192,7 +1192,7 @@ npx wrangler pages deploy output \
             <tr><td><code>Scratch-copy</code></td><td>Временная копия template'а (обычно клонера) для изоляции.</td></tr>
             <tr><td><code>Prescribed-peer strategy</code></td><td>v2 промт DeerFlow: передать список peer-доменов вместо "найди SERP".</td></tr>
             <tr><td><code>Thematic design</code></td><td>Для geo-anchored проектов: flag palette + country-themed photography.</td></tr>
-            <tr><td><code>@import</code> (CLAUDE.md)</td><td>Абсолютный путь к правилу из canonical <code>universal-rules/</code>. Не копия.</td></tr>
+            <tr><td><code>@import</code> (CLAUDE.md)</td><td>Абсолютный путь к правилу из canonical <code>universal-rules-pbn/</code>. Не копия.</td></tr>
             <tr><td><code>Subagent</code></td><td>Изолированный Claude-instance, запускаемый через <code>dispatching-parallel-agents</code>.</td></tr>
             <tr><td><code>VERIFY флаг</code></td><td>Маркер "факт не верифицирован" в prose. Каждый = провал discipline. Проверять KB первым.</td></tr>
           </tbody>
@@ -1212,7 +1212,7 @@ npx wrangler pages deploy output \
         <div class="card">
           <div class="kicker">В начале дня</div>
           <ol>
-            <li><code>git pull</code> в <code>universal-rules/</code></li>
+            <li><code>git pull</code> в <code>universal-rules-pbn/</code></li>
             <li>Docker Desktop → зелёный кит</li>
             <li>DeerFlow: <code>make docker-start</code> + health check</li>
             <li><code>git pull</code> + <code>git status</code> в клиентском проекте</li>
@@ -1275,7 +1275,7 @@ npx wrangler pages deploy output \
     <!-- 13. RULES INDEX -->
     <section id="rules" class="block">
       <h2>13 · Индекс всех правил</h2>
-      <p>В <code>universal-rules/</code> ~40 <code>RULE-*.md</code>, сгруппированы по фазам. Master-файл — <code>RULE-PAGE-CREATION-PIPELINE.md</code>.</p>
+      <p>В <code>universal-rules-pbn/</code> ~40 <code>RULE-*.md</code>, сгруппированы по фазам. Master-файл — <code>RULE-PAGE-CREATION-PIPELINE.md</code>.</p>
 
       <div class="grid-cards">
         <div class="card">

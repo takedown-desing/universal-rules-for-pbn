@@ -2,15 +2,15 @@
 
 Use when: building any new project. **Default static-site templates produce visually identical sites** — same hero + 4 bignums + 3 cards + FAQ + form. SEO sites that all look the same waste their structural quality. This rule defines the **minimum visual variety** every project must build.
 
-Related: [RULE-DESIGN-MD](RULE-DESIGN-MD.md) · [RULE-CSS-DESIGN](RULE-CSS-DESIGN.md) · [RULE-HTML-STRUCTURE](RULE-HTML-STRUCTURE.md) · [RULE-IMAGES](RULE-IMAGES.md) · [RULE-WEBSITE-CLONER](RULE-WEBSITE-CLONER.md) (competitor harvest — обязательно минимум 3 источника при synthesis, запрет pixel-perfect копии одного конкурента) · **shared library:** `seomachine/awesome-design-md/` — 59+ inspiration systems (single copy for all projects, see [RULE-DESIGN-MD §Step 0](RULE-DESIGN-MD.md#step-0--mandatory-pick-13-inspiration-design-systems-first))
+Related: [RULE-DESIGN-MD](RULE-DESIGN-MD.md) · [RULE-CSS-DESIGN](RULE-CSS-DESIGN.md) · [RULE-HTML-STRUCTURE](RULE-HTML-STRUCTURE.md) · [RULE-IMAGES](RULE-IMAGES.md) · [RULE-WEBSITE-CLONER](RULE-WEBSITE-CLONER.md) (competitor harvest — обязательно минимум 3 источника при synthesis, запрет pixel-perfect копии одного конкурента) · **shared library:** `seomachine/universal-rules-pbn/awesome-design-md/` — 59+ inspiration systems (single copy for all projects, see [RULE-DESIGN-MD §Step 0](RULE-DESIGN-MD.md#step-0--mandatory-pick-13-inspiration-design-systems-first))
 
 ---
 
 ## 0. Inspiration source — `awesome-design-md/` is the cure for templated-look
 
-The single biggest reason SEO-machine sites blur together is this: every project starts DESIGN.md from the same blank template, so every project ends up with the same color palette philosophy, the same typography hierarchy, the same component shapes. The fix is structural — at project bootstrap, **pull 2–3 different reference design systems from the shared `seomachine/awesome-design-md/` collection** and synthesize a unique mix.
+The single biggest reason SEO-machine sites blur together is this: every project starts DESIGN.md from the same blank template, so every project ends up with the same color palette philosophy, the same typography hierarchy, the same component shapes. The fix is structural — at project bootstrap, **pull 2–3 different reference design systems from the shared `seomachine/universal-rules-pbn/awesome-design-md/` collection** and synthesize a unique mix.
 
-**The collection has 59+ real DESIGN.md files** extracted from Apple, BMW, Stripe, Linear, Notion, WIRED, Sanity, Ferrari, Lamborghini, Tesla, Vercel, Cohere, Claude, Spotify, Nike, Pinterest, etc. Each one is 8–12 KB of structured tokens, hierarchy, and component patterns. Browse locally: `~/seomachine/awesome-design-md\design-md\<name>\`. Or fetch the latest version online: `npx getdesign@latest add <name>` (writes a DESIGN.md into the current directory).
+**The collection has 59+ real DESIGN.md files** extracted from Apple, BMW, Stripe, Linear, Notion, WIRED, Sanity, Ferrari, Lamborghini, Tesla, Vercel, Cohere, Claude, Spotify, Nike, Pinterest, etc. Each one is 8–12 KB of structured tokens, hierarchy, and component patterns. Browse locally: `~/seomachine/universal-rules-pbn/awesome-design-md\design-md\<name>\`. Or fetch the latest version online: `npx getdesign@latest add <name>` (writes a DESIGN.md into the current directory).
 
 **Per-project rule:**
 - Pick **a different combination** every project — never reuse the same mix twice across two sister sites

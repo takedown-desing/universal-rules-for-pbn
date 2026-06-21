@@ -10,7 +10,7 @@ description: Этап 7 цепочки — дизайн и вёрстка. Фа�
 **Фаза 2 — вёрстка** (полностью автономно, без вопросов до конца).
 
 ```
-UNIVERSAL_RULES = ~/seomachine/universal-rules
+UNIVERSAL_RULES = ~/seomachine/universal-rules-pbn
 ```
 
 **Ограничения:** `$UNIVERSAL_RULES/skills/_shared/constraints.md` — подмешивать в фазу 2.

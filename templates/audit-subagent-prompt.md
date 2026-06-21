@@ -17,8 +17,8 @@ Audit is a trust exercise. The client will act on these findings. Three non-nego
 ## Inputs you must load (read fully, in order)
 
 1. `audit/_audit-context.md` — project audit scope: domain, locales, jurisdiction, page types, known-bad URLs, what's already been flagged by the parent. Source of truth for project-specific rules.
-2. `universal-rules/seo_audit_checklist_drmax_2026.md` — THE audit checklist. Sections T → E¹ → E² → A. Apply every applicable check to this URL.
-3. `universal-rules/Чек лист на технический, SEO аудит сайта и аудит индексации.md` — deeper technical/indexation checklist. Apply §Trust & Technical section especially.
+2. `universal-rules-pbn/seo_audit_checklist_drmax_2026.md` — THE audit checklist. Sections T → E¹ → E² → A. Apply every applicable check to this URL.
+3. `universal-rules-pbn/Чек лист на технический, SEO аудит сайта и аудит индексации.md` — deeper technical/indexation checklist. Apply §Trust & Technical section especially.
 4. If this URL is present in `research/structures/` — load the structure doc to compare against (has FAQ count / schema plan / word count target actually been implemented?).
 5. `research/facts-{jurisdiction}.md` — for factual-accuracy spot checks on 3–5 numbers on the page.
 
@@ -30,7 +30,7 @@ Write `audit/findings/{SLUG}.md` in UTF-8. Structure:
 # Audit: {URL}
 
 > Subagent: per-URL audit. Generated: <today ISO>.
-> Scope: Applied universal-rules/seo_audit_checklist_drmax_2026.md + tech/indexation checklist.
+> Scope: Applied universal-rules-pbn/seo_audit_checklist_drmax_2026.md + tech/indexation checklist.
 
 ## 0. Snapshot
 - URL (exact): {URL}

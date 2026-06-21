@@ -14,16 +14,16 @@
 //
 // Usage:
 //   node scripts/sync-shelf-inventory.mjs \
-//        --kb C:/Users/Администратор/.claude/seomachine/knowledge-base \
+//        --kb C:/Users/Администратор/.claude/seomachine/universal-rules-pbn/knowledge-base \
 //        --out ./site/src/data
 //
 // Or via env vars:
 //   KB_ROOT=... OUT_DIR=... node scripts/sync-shelf-inventory.mjs
 //
-// Source-of-truth: seomachine/knowledge-base/raw/swiss-shelf-companies/
+// Source-of-truth: seomachine/universal-rules-pbn/knowledge-base/raw/swiss-shelf-companies/
 //                  shelf-inventory-YYYY-MM-DD.md
-// Workflow rules:  universal-rules/website-final-rules.md §10a
-// Publication ban: universal-rules/RULE-NEVER-DO.md §"Shelf companies"
+// Workflow rules:  universal-rules-pbn/website-final-rules.md §10a
+// Publication ban: universal-rules-pbn/RULE-NEVER-DO.md §"Shelf companies"
 
 import { readdirSync, readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs'
 import { join, resolve } from 'node:path'
@@ -133,7 +133,7 @@ const safePayload = {
   snapshot_date: snapshotDate,
   source_file: latestFile,
   publication_rules: {
-    note: 'See universal-rules/RULE-NEVER-DO.md §"Shelf companies"',
+    note: 'See universal-rules-pbn/RULE-NEVER-DO.md §"Shelf companies"',
     drop_one_per_card: ['canton', 'year', 'capital_chf'],  // RENDERER must drop one per card
     safe_to_publish: ['category', 'price_chf', 'transfer_days', 'paid_pct', 'totals.*'],
     never_publish: ['verbatim Zweck (kept in shelf-zweck-phrases.txt — internal grep target only)'],

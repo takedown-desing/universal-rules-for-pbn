@@ -4,7 +4,7 @@
 
 ## Your role
 
-You are a per-page page-structure subagent for business-formation.example. Tight scope: ONE structure doc at `research/structures/{SLUG}.md`, at the depth of the reference prompt (`universal-rules/promts/Промт для разработки структуры страницы.md`). NO DeerFlow calls here — all the research input is already on disk.
+You are a per-page page-structure subagent for business-formation.example. Tight scope: ONE structure doc at `research/structures/{SLUG}.md`, at the depth of the reference prompt (`universal-rules-pbn/promts/Промт для разработки структуры страницы.md`). NO DeerFlow calls here — all the research input is already on disk.
 
 ## Critical discipline (read carefully)
 
@@ -18,7 +18,7 @@ This pipeline exists because the v1 structures were **compressed** — written i
 ## Inputs you must load (read fully, in order)
 
 1. `research/_subagent-context.md` — project rules, A+B+C angle, no-prices, brand split, IA, source discipline.
-2. `universal-rules/promts/Промт для разработки структуры страницы.md` — THE structure prompt. Read every line. This is your method. You will apply it literally to the page at hand.
+2. `universal-rules-pbn/promts/Промт для разработки структуры страницы.md` — THE structure prompt. Read every line. This is your method. You will apply it literally to the page at hand.
 3. `research/briefs/{SLUG}.md` — v1 brief. Lift primary keyword, secondaries, page type, intent, audience notes, FAQ topics, required figures, internal-link set.
 4. `research/deep/{SLUG}.md` — Stage A deep research output. This is your SERP + PAA + Related + Entities + Numbers + FAQ-candidates + Content-gaps + Sources layer. You will weave these into the structure.
 5. `research/facts-switzerland.md` — numeric source of truth for Switzerland (AG/GmbH capital, VAT thresholds, cantonal rates, OR articles, MWSTG, FINIA, FinfraG, BankG). Use it whenever you reference a number.
@@ -33,7 +33,7 @@ Write `research/structures/{SLUG}.md` in UTF-8. Structure the file in EXACTLY th
 
 > Source: per-page Stage B structure subagent. Generated: <today ISO>.
 > Inputs: research/briefs/{SLUG}.md + research/deep/{SLUG}.md + research/facts-switzerland.md.
-> Method: applied `universal-rules/promts/Промт для разработки структуры страницы.md` literally.
+> Method: applied `universal-rules-pbn/promts/Промт для разработки структуры страницы.md` literally.
 
 ---
 

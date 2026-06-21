@@ -110,11 +110,11 @@
 
 ### Three-stage SEO pipeline (Research → Structure → Content/HTML) — обязательный для 10+ страниц
 
-**Stage A — Research (DeerFlow, sequential).** Для каждой страницы собирается `research/deep/{slug}.md` через `lead_agent` на `localhost:2026`. Инструментарий: shared pipeline scripts в `universal-rules/scripts/deep-research/`. Sequential, не параллельно (DeerFlow dev-mode falls over при 2+ concurrent). Известные баги + обязательный `DELETE /api/memory` перед каждым call + workspace recovery — в [RULE-DEEP-RESEARCH §KNOWN BUGS / §BATCH SEO RESEARCH](RULE-DEEP-RESEARCH.md).
+**Stage A — Research (DeerFlow, sequential).** Для каждой страницы собирается `research/deep/{slug}.md` через `lead_agent` на `localhost:2026`. Инструментарий: shared pipeline scripts в `universal-rules-pbn/scripts/deep-research/`. Sequential, не параллельно (DeerFlow dev-mode falls over при 2+ concurrent). Известные баги + обязательный `DELETE /api/memory` перед каждым call + workspace recovery — в [RULE-DEEP-RESEARCH §KNOWN BUGS / §BATCH SEO RESEARCH](RULE-DEEP-RESEARCH.md).
 
-**Stage B — Structure (superpowers:dispatching-parallel-agents, батч 4–6).** Для каждой страницы dispatch'ится один subagent с **полным неурезанным** текстом промта [`universal-rules/promts/Промт для разработки структуры страницы.md`](promts/Промт%20для%20разработки%20структуры%20страницы.md) + project context + v1 бриф + Stage A deep-research. Выход: `research/structures/{slug}.md` уровня 400–900 строк (все 7 шагов промта). Template инструкции: [`universal-rules/templates/structure-subagent-prompt.md`](templates/structure-subagent-prompt.md).
+**Stage B — Structure (superpowers:dispatching-parallel-agents, батч 4–6).** Для каждой страницы dispatch'ится один subagent с **полным неурезанным** текстом промта [`universal-rules-pbn/promts/Промт для разработки структуры страницы.md`](promts/Промт%20для%20разработки%20структуры%20страницы.md) + project context + v1 бриф + Stage A deep-research. Выход: `research/structures/{slug}.md` уровня 400–900 строк (все 7 шагов промта). Template инструкции: [`universal-rules-pbn/templates/structure-subagent-prompt.md`](templates/structure-subagent-prompt.md).
 
-**Stage C — Content + HTML build (superpowers:dispatching-parallel-agents, батч 2–3).** Для каждой страницы dispatch'ится один subagent с **полным неурезанным** текстом промта [`universal-rules/templates/content-subagent-prompt.md`](templates/content-subagent-prompt.md) + project context + бриф + утверждённая структура из Stage B + deep-research + партиалы проекта. Выход: production-ready HTML-файл (обычно `public/{slug}/index.html`), 1500+ слов для commercial / 2500+ для YMYL, с полным JSON-LD @graph, FAQ слово-в-слово с FAQPage, inline citations, без em-dash.
+**Stage C — Content + HTML build (superpowers:dispatching-parallel-agents, батч 2–3).** Для каждой страницы dispatch'ится один subagent с **полным неурезанным** текстом промта [`universal-rules-pbn/templates/content-subagent-prompt.md`](templates/content-subagent-prompt.md) + project context + бриф + утверждённая структура из Stage B + deep-research + партиалы проекта. Выход: production-ready HTML-файл (обычно `public/{slug}/index.html`), 1500+ слов для commercial / 2500+ для YMYL, с полным JSON-LD @graph, FAQ слово-в-слово с FAQPage, inline citations, без em-dash.
 
 **Почему батчи Stage C меньше (2–3, не 4–6):** HTML-страница 800–1500 строк с JSON-LD тяжелее структуры, 4+ subagent'ов одновременно → поздняя truncation (обрезанная schema / FAQ / последняя H2 в конце генерации). Stage B и Stage C НЕ бьют в DeerFlow — concurrency-бага там нет, лимитирует только output budget.
 
@@ -130,7 +130,7 @@ Full recipe + antipatterns — [RULE-PAGE-CREATION-PIPELINE §ШАГ 3](RULE-PAG
 
 **Когда:** аудит существующего сайта клиента по [`seo_audit_checklist_drmax_2026.md`](seo_audit_checklist_drmax_2026.md) + [техническому чек-листу](Чек%20лист%20на%20технический,%20SEO%20аудит%20сайта%20и%20аудит%20индексации.md). 30+ URL — сиквенциальный аудит занимает часы, параллельный — минуты.
 
-**Правило:** один subagent = один URL. Каждый subagent фетчит live page, применяет секции T → E¹ → E² → A, пишет `audit/findings/{slug}.md` с severity (P0/P1/P2), evidence (HTML snippets), remediation. Template: [`universal-rules/templates/audit-subagent-prompt.md`](templates/audit-subagent-prompt.md).
+**Правило:** один subagent = один URL. Каждый subagent фетчит live page, применяет секции T → E¹ → E² → A, пишет `audit/findings/{slug}.md` с severity (P0/P1/P2), evidence (HTML snippets), remediation. Template: [`universal-rules-pbn/templates/audit-subagent-prompt.md`](templates/audit-subagent-prompt.md).
 
 **Батч 4–6 safe:** per-URL audit = read + compare, не heavy generation; output ≈150–400 строк findings; только WebFetch, без DeerFlow → без concurrency-бага. При включении Lighthouse CLI снижать до 3.
 
@@ -140,7 +140,7 @@ Full recipe + antipatterns — [RULE-PAGE-CREATION-PIPELINE §ШАГ 3](RULE-PAG
 
 **Когда:** закон изменился / данные устарели / major SERP shift → 20+ старых страниц надо переписать без перестройки архитектуры.
 
-**Правило:** один subagent = одна страница. **Reuse существующего template** [`universal-rules/templates/content-subagent-prompt.md`](templates/content-subagent-prompt.md) в §Refresh mode. Parent передаёт `REFRESH=true` + путь к существующему HTML. Subagent preserves stable `@id`, canonical, `datePublished`; обновляет `dateModified`; переписывает только изменившиеся блоки (не churn ради churn).
+**Правило:** один subagent = одна страница. **Reuse существующего template** [`universal-rules-pbn/templates/content-subagent-prompt.md`](templates/content-subagent-prompt.md) в §Refresh mode. Parent передаёт `REFRESH=true` + путь к существующему HTML. Subagent preserves stable `@id`, canonical, `datePublished`; обновляет `dateModified`; переписывает только изменившиеся блоки (не churn ради churn).
 
 **Батч 2–3:** те же ограничения что и у Stage C (HTML + JSON-LD тяжело по токенам).
 
@@ -150,7 +150,7 @@ Full recipe + antipatterns — [RULE-PAGE-CREATION-PIPELINE §ШАГ 3](RULE-PAG
 
 **Когда:** готовый сайт на source-locale (обычно EN) переводится на DE/RU/ES/FR и т.д.
 
-**Правило:** один subagent = одна пара (page × locale). Template: [`universal-rules/templates/translation-subagent-prompt.md`](templates/translation-subagent-prompt.md). Требует на вход `locales/_glossary-{locale}.md` + `locales/_locale-rules-{locale}.md` (если нет — subagent возвращает `NEEDS LOCALE SETUP`, не гадает).
+**Правило:** один subagent = одна пара (page × locale). Template: [`universal-rules-pbn/templates/translation-subagent-prompt.md`](templates/translation-subagent-prompt.md). Требует на вход `locales/_glossary-{locale}.md` + `locales/_locale-rules-{locale}.md` (если нет — subagent возвращает `NEEDS LOCALE SETUP`, не гадает).
 
 **Трансформации:** `<html lang>`, title/meta, H1/H2/H3/prose, FAQ HTML + JSON-LD parity в target language, hreflang cluster reciprocal, `inLanguage` в schema, internal links в locale path, alt texts. НЕ меняет: числа, даты, статьи закона, regulator names (если нет в glossary), global `@id`, outbound citation URLs.
 
@@ -160,7 +160,7 @@ Full recipe + antipatterns — [RULE-PAGE-CREATION-PIPELINE §ШАГ 3](RULE-PAG
 
 **Когда:** новый клиент, нужны 10+ author/reviewer pages одновременно.
 
-**Правило:** один subagent = один автор. Template: [`universal-rules/templates/author-bio-subagent-prompt.md`](templates/author-bio-subagent-prompt.md). Выход: bio HTML на `/authors/{author_id}/` + Person/ProfilePage schema + связь с `AUTHORS-MAP.md`.
+**Правило:** один subagent = один автор. Template: [`universal-rules-pbn/templates/author-bio-subagent-prompt.md`](templates/author-bio-subagent-prompt.md). Выход: bio HTML на `/authors/{author_id}/` + Person/ProfilePage schema + связь с `AUTHORS-MAP.md`.
 
 **Guardrail: NO fabrication.** Subagent не выдумывает credentials, employers, years, memberships, social links. Если `PERSONAS.md` entry DRAFT или пустой — return `NEEDS PERSONA DATA`, parent заполняет вручную с клиентом. Headshot = placeholder до реального файла от клиента.
 

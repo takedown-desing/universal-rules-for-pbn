@@ -100,12 +100,12 @@ cd &lt;project-slug&gt;</code></pre>
 <pre><code>claude</code></pre>
           <p>В сессии скажите одну из фраз:</p>
           <ul>
-            <li>"создай CLAUDE.md, перелинкуй с universal-rules"</li>
+            <li>"создай CLAUDE.md, перелинкуй с universal-rules-pbn"</li>
             <li>"подключи универсальные правила"</li>
             <li>"это новый проект, подтяни правила"</li>
             <li>"создай мастер-файл"</li>
           </ul>
-          <p>Claude скопирует <code>universal-rules\templates\CLAUDE-template.md</code> → <code>{project}/CLAUDE.md</code> и <code>templates/master-template.md</code> → <code>{project}/master.md</code>. <strong>НЕ копирует</strong> саму папку <code>universal-rules\</code> (она подключается через <code>@import</code>).</p>
+          <p>Claude скопирует <code>universal-rules-pbn\templates\CLAUDE-template.md</code> → <code>{project}/CLAUDE.md</code> и <code>templates/master-template.md</code> → <code>{project}/master.md</code>. <strong>НЕ копирует</strong> саму папку <code>universal-rules-pbn\</code> (она подключается через <code>@import</code>).</p>
         </li>
         <li>
           <h4>Заполнение <code>master.md §Client Brief</code></h4>
@@ -211,14 +211,14 @@ git push -u origin main</code></pre>
 curl http://localhost:2026/api/health
 
 # Manifest + meta-pages
-python3 "C:/Users/{user}/.claude/seomachine/universal-rules/scripts/deep-research/stage-a-manifest.py" &gt; /tmp/briefs-manifest.tsv
-python3 "C:/Users/{user}/.claude/seomachine/universal-rules/scripts/deep-research/stage-a-meta-pages.py"
+python3 "C:/Users/{user}/.claude/seomachine/universal-rules-pbn/scripts/deep-research/stage-a-manifest.py" &gt; /tmp/briefs-manifest.tsv
+python3 "C:/Users/{user}/.claude/seomachine/universal-rules-pbn/scripts/deep-research/stage-a-meta-pages.py"
 
 # v1 open-SERP — основной прогон
-bash "C:/Users/{user}/.claude/seomachine/universal-rules/scripts/deep-research/stage-a-batch.sh" slug1 slug2 slug3 ...
+bash "C:/Users/{user}/.claude/seomachine/universal-rules-pbn/scripts/deep-research/stage-a-batch.sh" slug1 slug2 slug3 ...
 
 # v2 prescribed-peer — для упавших
-bash "C:/Users/{user}/.claude/seomachine/universal-rules/scripts/deep-research/stage-a-batch-v2.sh" failed_slug1 failed_slug2</code></pre>
+bash "C:/Users/{user}/.claude/seomachine/universal-rules-pbn/scripts/deep-research/stage-a-batch-v2.sh" failed_slug1 failed_slug2</code></pre>
           <div class="card warn"><strong>Критично:</strong> строго sequential; перед каждым call — <code>curl -X DELETE http://localhost:2026/api/memory</code> (иначе memory leak). Типовое время: 5–10 мин/страница. 25 страниц ≈ 2–3 часа.</div>
         </li>
         <li>
@@ -233,7 +233,7 @@ bash "C:/Users/{user}/.claude/seomachine/universal-rules/scripts/deep-research/s
         <li>
           <h4>Gate 2.5 — Design reconnaissance</h4>
           <p>Для каждого <code>[design-reference]</code> конкурента (sequential):</p>
-<pre><code>cp -r "C:/Users/{user}/.claude/seomachine/ai-website-cloner" \
+<pre><code>cp -r "C:/Users/{user}/.claude/seomachine/universal-rules-pbn/ai-website-cloner" \
       "C:/Users/{user}/.claude/seomachine/projects/{client}-harvest-competitorA"
 cd "C:/Users/{user}/.claude/seomachine/projects/{client}-harvest-competitorA"
 npm install

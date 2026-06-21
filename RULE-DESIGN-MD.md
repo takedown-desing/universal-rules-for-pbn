@@ -24,13 +24,13 @@ DESIGN.md = **synthesis** доступных источников, с явным
 
 **Before writing the project's DESIGN.md from a blank template, pull inspiration from the curated `awesome-design-md/` collection.** Shared library of 59+ real DESIGN.md files extracted from sites like Apple, BMW, Stripe, Linear, Notion, WIRED, Sanity, Ferrari, Lamborghini, Tesla — each authored in the Stitch 9-section format.
 
-> **Shared location (NOT copied into projects):** `~/seomachine/awesome-design-md\` — single vault used by every project at bootstrap. Update via `git pull` in one place. Also fetchable online: `npx getdesign@latest add <name>`.
+> **Shared location (NOT copied into projects):** `~/seomachine/universal-rules-pbn/awesome-design-md\` — single vault used by every project at bootstrap. Update via `git pull` in one place. Also fetchable online: `npx getdesign@latest add <name>`.
 
 Without this step, every project's DESIGN.md starts from the same template and produces the same templated look. The whole point of the inspiration library is to seed each new project with a different "visual DNA" so projects don't blur together.
 
 ### Workflow
 
-1. **Read the index** at `~/seomachine/awesome-design-md\README.md` — 59+ systems grouped by category (AI, Dev Tools, Backend, Productivity, Design, Fintech, E-commerce, Media, Automotive). Browse individual systems under `~/seomachine/awesome-design-md\design-md\<name>\`.
+1. **Read the index** at `~/seomachine/universal-rules-pbn/awesome-design-md\README.md` — 59+ systems grouped by category (AI, Dev Tools, Backend, Productivity, Design, Fintech, E-commerce, Media, Automotive). Browse individual systems under `~/seomachine/universal-rules-pbn/awesome-design-md\design-md\<name>\`.
 
 2. **Pick 1–3 inspiration systems** that match the project's industry, audience, and tone. See the **Industry → Inspiration map** below.
 

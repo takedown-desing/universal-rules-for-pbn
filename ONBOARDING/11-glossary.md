@@ -6,13 +6,13 @@
 
 ## A–B
 
-**`@import` (CLAUDE.md)** — абсолютный путь к правилу из `universal-rules\`, который Claude Code автоматически подгружает в контекст при старте сессии. Позволяет обновлять правила в canonical месте, не копируя их в каждый проект.
+**`@import` (CLAUDE.md)** — абсолютный путь к правилу из `universal-rules-pbn\`, который Claude Code автоматически подгружает в контекст при старте сессии. Позволяет обновлять правила в canonical месте, не копируя их в каждый проект.
 
 **Anchor diversity** — разнообразие anchor text'ов во внутренних ссылках: exact match 10–20%, partial 30–40%, branded, generic, long-tail. Защищает от over-optimization penalty и делает ссылки естественными.
 
 **Anchor query** — якорный запрос, от которого стартует keyword research. Обычно 4–6 штук, самые типовые для ниши. По ним собирается SERP top-20, которая даёт seed-ключи для дальнейшей кластеризации.
 
-**Batch research pipeline** — shared скрипты в `universal-rules\scripts\deep-research\`, позволяющие прогнать Gate 1 research по 10–30 страницам последовательно через DeerFlow. Используется на новом проекте / SEO reboot.
+**Batch research pipeline** — shared скрипты в `universal-rules-pbn\scripts\deep-research\`, позволяющие прогнать Gate 1 research по 10–30 страницам последовательно через DeerFlow. Используется на новом проекте / SEO reboot.
 
 **Bleed-band** — единственная секция, которая может выходить за `.wrap` (max-width 1280px). Полноэкранное фото-overlay с inner max-width для текста. Все остальные секции обязаны сидеть в `.section > .wrap`.
 
@@ -26,7 +26,7 @@
 
 **Canonical** — `<link rel="canonical">` в `<head>`, указывающий на сам URL страницы (self-canonical). Защищает от дублей. Обязателен на каждой странице.
 
-**Canonical universal-rules** — master-копия правил, живёт в одном месте: `C:\...\seomachine\universal-rules\`. В проекты **не копируется**, ссылается через `@import`.
+**Canonical universal-rules-pbn** — master-копия правил, живёт в одном месте: `C:\...\seomachine\universal-rules-pbn\`. В проекты **не копируется**, ссылается через `@import`.
 
 **Checklist (SEO)** — `SEO-CHECKLIST.md`, 11 critical blockers на каждую страницу перед deploy. Проверяется pre-deploy через `seo-checklist-audit.js`.
 
@@ -126,7 +126,7 @@
 
 ## K
 
-**KB** — knowledge-base, общий wiki vault в `seomachine\knowledge-base\`.
+**KB** — knowledge-base, общий wiki vault в `seomachine\universal-rules-pbn\knowledge-base\`.
 
 **Keyword clustering (Gate 0)** — группировка keywords по SERP-overlap (обычно ≥5 общих URL в top-10 = один кластер).
 
@@ -154,7 +154,7 @@
 
 ## P
 
-**Paperclip** — open-source оркестратор AI-компаний. Source лежит в `seomachine\paperclip-master\`, **не установлен**. Будет нужен при 5+ активных клиентах или множестве recurring tasks.
+**Paperclip** — open-source оркестратор AI-компаний. Source лежит в `seomachine\universal-rules-pbn\paperclip-master\`, **не установлен**. Будет нужен при 5+ активных клиентах или множестве recurring tasks.
 
 **Partial** — shared HTML-фрагмент (header / footer / SVG sprite / head-assets). Живёт в `partials/*.html`, inline'ится в production HTML через `scripts/build-partials.js` по marker-парам `<!-- partial:NAME --> ... <!-- /partial:NAME -->`.
 
@@ -201,7 +201,7 @@
 
 ## T
 
-**Template (в universal-rules\templates\)** — готовые шаблоны: `CLAUDE-template.md`, `master-template.md`, `*-subagent-prompt.md`. Копируются / загружаются при bootstrap или при dispatch subagent'ов.
+**Template (в universal-rules-pbn\templates\)** — готовые шаблоны: `CLAUDE-template.md`, `master-template.md`, `*-subagent-prompt.md`. Копируются / загружаются при bootstrap или при dispatch subagent'ов.
 
 **Thematic design** — `RULE-THEMATIC-DESIGN.md`. Для geo-anchored проектов: flag palette + country-themed imagery + anti-pattern list.
 
@@ -225,7 +225,7 @@
 
 ## V
 
-**Vault (в olw)** — корневая папка wiki: `raw/` + `wiki/` + `wiki.toml` + `.olw/state.db`. У нас shared vault в `seomachine\knowledge-base\`.
+**Vault (в olw)** — корневая папка wiki: `raw/` + `wiki/` + `wiki.toml` + `.olw/state.db`. У нас shared vault в `seomachine\universal-rules-pbn\knowledge-base\`.
 
 **Verification (skill)** — `superpowers:verification-before-completion`. Автоматически при "готово". Требует реальной проверки (run + confirm output), не "compile passed".
 

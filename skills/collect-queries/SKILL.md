@@ -10,7 +10,7 @@ description: Этап 1 цепочки сборки сайта — сбор за
 почищенную семантику на входе.
 
 ```
-UNIVERSAL_RULES = ~/seomachine/universal-rules
+UNIVERSAL_RULES = ~/seomachine/universal-rules-pbn
 ```
 
 **Правила-источники:** `RULE-KEYWORD-CLUSTERING.md` · `promts/00-INDEX.md §Блок 0`.

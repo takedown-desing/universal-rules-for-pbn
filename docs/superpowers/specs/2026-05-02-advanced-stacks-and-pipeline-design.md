@@ -1,7 +1,7 @@
 # Spec: Advanced Stacks, QA Loop, Post-Launch Checklist, Pre-Project Semantics, DESIGN.md Tokens
 
 **Date:** 2026-05-02  
-**Scope:** 5 parallel improvements to universal-rules workflow
+**Scope:** 5 parallel improvements to universal-rules-pbn workflow
 
 ---
 

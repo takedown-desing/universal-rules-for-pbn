@@ -39,7 +39,7 @@
 ### Шаг 1.1. Проверить shared wiki
 
 ```bash
-olw query "что такое <concept>" --vault "C:/Users/{user}/.claude/seomachine/knowledge-base"
+olw query "что такое <concept>" --vault "C:/Users/{user}/.claude/seomachine/universal-rules-pbn/knowledge-base"
 ```
 
 Или прочитать `knowledge-base/wiki/<Concept>.md`. Если wiki покрывает тему — используем её как первичный контекст, но верифицируем ключевые цифры свежим WebFetch.

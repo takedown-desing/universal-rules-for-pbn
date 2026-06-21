@@ -19,9 +19,9 @@ Author pages are E²-E¹ (Expertise + Experience) assets. Fabrication here poiso
 1. `research/_subagent-context.md` — project rules: brand tone, formal register, source discipline. Source of truth.
 2. `PERSONAS.md` — draft persona entry for `AUTHOR_ID`: role, specialty, years of experience, languages, education, notable projects. This is the raw material — your job is to expand it into a bio page, not invent what's missing.
 3. `AUTHORS-MAP.md` — who this author has written / reviewed. Pull the list of their pages (both as author and as reviewer) for the bio's "Published work" section.
-4. `universal-rules/RULE-AUTHORS.md` — rules for author pages (visible byline, Person schema, reviewed-by relationships).
-5. `universal-rules/RULE-EEAT.md` — what an E² author block must contain.
-6. `universal-rules/RULE-PERSONAS.md` — what a persona profile must contain.
+4. `universal-rules-pbn/RULE-AUTHORS.md` — rules for author pages (visible byline, Person schema, reviewed-by relationships).
+5. `universal-rules-pbn/RULE-EEAT.md` — what an E² author block must contain.
+6. `universal-rules-pbn/RULE-PERSONAS.md` — what a persona profile must contain.
 7. Existing `/authors/{author_id}/` HTML (if any) — if updating, preserve stable @id URLs.
 
 ## Output contract

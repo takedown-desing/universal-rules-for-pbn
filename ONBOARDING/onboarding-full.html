@@ -524,7 +524,7 @@ blockquote p { margin: 0.3rem 0; }
       <div class="card notice">Подробнее в <a href="#04-pipeline-overview">04-pipeline-overview</a> и <a href="#06-page-creation-deepdive">06-page-creation-deepdive</a>.</div>
 
       <h2>Роль AI в процессе</h2>
-      <p>Мы используем <strong>Claude Code</strong> (CLI от Anthropic) как основной инструмент. Claude Code делает большую часть работы: читает правила, пишет код, создаёт файлы, деплоит. Но он работает <strong>по нашим правилам</strong>, которые живут в <code>universal-rules\</code>.</p>
+      <p>Мы используем <strong>Claude Code</strong> (CLI от Anthropic) как основной инструмент. Claude Code делает большую часть работы: читает правила, пишет код, создаёт файлы, деплоит. Но он работает <strong>по нашим правилам</strong>, которые живут в <code>universal-rules-pbn\</code>.</p>
       <p>Поверх Claude Code стоят:</p>
       <ul>
         <li><strong>Superpowers plugin</strong> — методологические "скиллы", которые заставляют Claude работать дисциплинированно (brainstorming перед кодом, TDD, verification перед объявлением готовности, parallel subagents для массового production).</li>
@@ -730,7 +730,7 @@ curl --version</code></pre>
 <pre><code>C:\Users\&lt;имя-пользователя&gt;\.claude\seomachine\</code></pre>
       <p>Внутри:</p>
 <pre><code>seomachine\
-├── universal-rules\
+├── universal-rules-pbn\
 ├── knowledge-base\
 ├── deer-flow-main\
 ├── ai-website-cloner\
@@ -793,7 +793,7 @@ DATAFORSEO_PASSWORD=&lt;общий-студийный&gt;</code></pre>
       <h2>Корневая структура</h2>
 <div class="tree"><span class="dir">seomachine/</span>
 │
-├── <span class="dir">universal-rules/</span>         <span class="cmt">★ правила + инструменты (не копируются в проекты)</span>
+├── <span class="dir">universal-rules-pbn/</span>         <span class="cmt">★ правила + инструменты (не копируются в проекты)</span>
 │   ├── RULE-*.md            <span class="cmt">40+ правил по всем аспектам</span>
 │   ├── NEW-SITE-CHECKLIST.md
 │   ├── SEO-CHECKLIST.md
@@ -830,7 +830,7 @@ DATAFORSEO_PASSWORD=&lt;общий-студийный&gt;</code></pre>
 ├── <span class="dir">obsidian-llm-wiki-local-master/</span>  <span class="cmt">source olw (установлен через pip)</span>
 │
 └── <span class="dir">&lt;client-project-X&gt;/</span>     <span class="cmt">папки клиентских проектов</span>
-    ├── CLAUDE.md            <span class="cmt">проектная инструкция для Claude (@imports universal-rules)</span>
+    ├── CLAUDE.md            <span class="cmt">проектная инструкция для Claude (@imports universal-rules-pbn)</span>
     ├── master.md            <span class="cmt">бриф клиента + конкуренты + deployment credentials</span>
     ├── DESIGN.md            <span class="cmt">визуальная дизайн-система проекта</span>
     ├── .env                 <span class="cmt">credentials (gitignored)</span>
@@ -845,18 +845,18 @@ DATAFORSEO_PASSWORD=&lt;общий-студийный&gt;</code></pre>
 
       <h2>Ключевые папки подробно</h2>
 
-      <h3><code>universal-rules\</code> — наш "закон"</h3>
+      <h3><code>universal-rules-pbn\</code> — наш "закон"</h3>
       <p>40+ markdown-файлов, каждый описывает один аспект работы. Названия начинаются с <code>RULE-</code> (например <code>RULE-HTML-STRUCTURE.md</code>, <code>RULE-FORMS.md</code>, <code>RULE-SCHEMA-DECISION.md</code>).</p>
       <p><strong>Мастер-правило — <code>RULE-PAGE-CREATION-PIPELINE.md</code></strong>. Оно описывает Gate 0 → Gate 4 и ссылается на все остальные. Начинайте чтение с него.</p>
       <p><strong>Правила не копируются в проекты.</strong> Клиентский проект ссылается на них через <code>@import</code> абсолютным путём в своём <code>CLAUDE.md</code>:</p>
-<pre><code>@C:\Users\{user}\.claude\seomachine\universal-rules\RULE-PAGE-CREATION-PIPELINE.md
-@C:\Users\{user}\.claude\seomachine\universal-rules\RULE-SUPERPOWERS.md
-@C:\Users\{user}\.claude\seomachine\universal-rules\NEW-SITE-CHECKLIST.md
-@C:\Users\{user}\.claude\seomachine\universal-rules\RULE-WEBSITE-CLONER.md
-@C:\Users\{user}\.claude\seomachine\universal-rules\RULE-DEEP-RESEARCH.md</code></pre>
-      <p>Это значит: обновили правило в <code>universal-rules\</code> — обновилось у всех активных проектов на следующей сессии.</p>
+<pre><code>@C:\Users\{user}\.claude\seomachine\universal-rules-pbn\RULE-PAGE-CREATION-PIPELINE.md
+@C:\Users\{user}\.claude\seomachine\universal-rules-pbn\RULE-SUPERPOWERS.md
+@C:\Users\{user}\.claude\seomachine\universal-rules-pbn\NEW-SITE-CHECKLIST.md
+@C:\Users\{user}\.claude\seomachine\universal-rules-pbn\RULE-WEBSITE-CLONER.md
+@C:\Users\{user}\.claude\seomachine\universal-rules-pbn\RULE-DEEP-RESEARCH.md</code></pre>
+      <p>Это значит: обновили правило в <code>universal-rules-pbn\</code> — обновилось у всех активных проектов на следующей сессии.</p>
 
-      <h3><code>universal-rules\templates\</code> — шаблоны</h3>
+      <h3><code>universal-rules-pbn\templates\</code> — шаблоны</h3>
       <ul>
         <li><code>CLAUDE-template.md</code> — шаблон для <code>CLAUDE.md</code> нового проекта</li>
         <li><code>master-template.md</code> — шаблон для <code>master.md</code> нового проекта</li>
@@ -869,7 +869,7 @@ DATAFORSEO_PASSWORD=&lt;общий-студийный&gt;</code></pre>
         <li><code>subagent-context-template.md</code> — skeleton для project context pack</li>
       </ul>
 
-      <h3><code>universal-rules\scripts\deep-research\</code> — pipeline для массового research</h3>
+      <h3><code>universal-rules-pbn\scripts\deep-research\</code> — pipeline для массового research</h3>
       <p>Набор bash/python скриптов для batch-запуска DeerFlow research по 20+ страницам последовательно:</p>
       <ul>
         <li><code>stage-a-manifest.py</code> — строит TSV-manifest из <code>research/briefs/</code></li>
@@ -911,7 +911,7 @@ DATAFORSEO_PASSWORD=&lt;общий-студийный&gt;</code></pre>
 
       <h2>Диаграмма связей</h2>
 <pre><code>┌─────────────────────────────────────────────────────────────┐
-│              C:\...\seomachine\universal-rules\              │
+│              C:\...\seomachine\universal-rules-pbn\              │
 │   ┌──────────┐  ┌──────────┐  ┌──────────┐  ┌────────────┐  │
 │   │ RULE-*.md│  │templates\│  │ scripts\ │  │ ONBOARDING │  │
 │   └──────────┘  └──────────┘  └──────────┘  └────────────┘  │
@@ -937,8 +937,8 @@ DATAFORSEO_PASSWORD=&lt;общий-студийный&gt;</code></pre>
       <h2>Что КАТЕГОРИЧЕСКИ нельзя делать</h2>
       <div class="card danger">
         <ol>
-          <li><strong>Копировать <code>universal-rules\</code> внутрь клиентского проекта.</strong> Старая convention, отменена. Используем только <code>@import</code>.</li>
-          <li><strong>Править <code>universal-rules\</code> под конкретного клиента.</strong> Правила одни на всех. Если нужна специфика клиента — она живёт в его <code>CLAUDE.md</code> / <code>master.md</code>.</li>
+          <li><strong>Копировать <code>universal-rules-pbn\</code> внутрь клиентского проекта.</strong> Старая convention, отменена. Используем только <code>@import</code>.</li>
+          <li><strong>Править <code>universal-rules-pbn\</code> под конкретного клиента.</strong> Правила одни на всех. Если нужна специфика клиента — она живёт в его <code>CLAUDE.md</code> / <code>master.md</code>.</li>
           <li><strong>Работать в <code>ai-website-cloner\</code> in-place.</strong> Артефакты разных клиентов перемешаются. Только scratch-копии.</li>
           <li><strong>Коммитить <code>knowledge-base\</code> в публичный git.</strong> Там могут быть материалы клиентов под NDA.</li>
           <li><strong>Менять путь <code>C:\Users\&lt;user&gt;\.claude\seomachine\</code>.</strong> Всё поломается.</li>
@@ -960,11 +960,11 @@ DATAFORSEO_PASSWORD=&lt;общий-студийный&gt;</code></pre>
             <tr><td><strong>Claude Code</strong></td><td>Главный AI-CLI, выполняет всю работу</td><td><a href="https://docs.anthropic.com/en/docs/claude-code">docs.anthropic.com</a></td><td>глобально (<code>npm -g</code>)</td><td><code>npm update -g @anthropic-ai/claude-code</code></td></tr>
             <tr><td><strong>Superpowers plugin</strong></td><td>14 скиллов дисциплины поверх Claude Code</td><td><a href="https://claude.com/plugins/superpowers">claude.com/plugins/superpowers</a></td><td>внутри Claude Code</td><td><code>/plugin update superpowers@claude-plugins-official</code></td></tr>
             <tr><td><strong>DeerFlow</strong></td><td>Autonomous research agent (deep web research)</td><td><a href="https://github.com/bytedance/deer-flow">github.com/bytedance/deer-flow</a></td><td><code>seomachine\deer-flow-main\</code></td><td><code>git pull</code> в source + <code>make docker-init</code></td></tr>
-            <tr><td><strong>ai-website-cloner</strong></td><td>Extract design language с сайтов конкурентов</td><td><a href="https://github.com/JCodesMore/ai-website-cloner-template">github.com/JCodesMore/ai-website-cloner-template</a></td><td><code>seomachine\ai-website-cloner\</code></td><td><code>git pull</code></td></tr>
-            <tr><td><strong>awesome-design-md</strong></td><td>Библиотека 66+ inspiration DESIGN.md</td><td><a href="https://github.com/VoltAgent/awesome-design-md">github.com/VoltAgent/awesome-design-md</a></td><td><code>seomachine\awesome-design-md\</code></td><td><code>git pull</code></td></tr>
+            <tr><td><strong>ai-website-cloner</strong></td><td>Extract design language с сайтов конкурентов</td><td><a href="https://github.com/JCodesMore/ai-website-cloner-template">github.com/JCodesMore/ai-website-cloner-template</a></td><td><code>seomachine\universal-rules-pbn\ai-website-cloner\</code></td><td><code>git pull</code></td></tr>
+            <tr><td><strong>awesome-design-md</strong></td><td>Библиотека 66+ inspiration DESIGN.md</td><td><a href="https://github.com/VoltAgent/awesome-design-md">github.com/VoltAgent/awesome-design-md</a></td><td><code>seomachine\universal-rules-pbn\awesome-design-md\</code></td><td><code>git pull</code></td></tr>
             <tr><td><strong>obsidian-llm-wiki (olw)</strong></td><td>Компилирует raw-заметки в cross-linked wiki</td><td><a href="https://github.com/kytmanov/obsidian-llm-wiki-local">github.com/kytmanov/obsidian-llm-wiki-local</a></td><td>pip install</td><td><code>pip install -U obsidian-llm-wiki</code></td></tr>
             <tr><td><strong>Ollama</strong></td><td>Локальная LLM (для olw, без интернета)</td><td><a href="https://ollama.com/download/windows">ollama.com</a></td><td>Windows-приложение</td><td>через сам Ollama</td></tr>
-            <tr><td><strong>Paperclip</strong> (не установлен)</td><td>Оркестратор AI-команд (tickets, budgets, heartbeats)</td><td><a href="https://github.com/paperclipai/paperclip">github.com/paperclipai/paperclip</a></td><td><code>seomachine\paperclip-master\</code></td><td><code>pnpm install</code> когда нужен</td></tr>
+            <tr><td><strong>Paperclip</strong> (не установлен)</td><td>Оркестратор AI-команд (tickets, budgets, heartbeats)</td><td><a href="https://github.com/paperclipai/paperclip">github.com/paperclipai/paperclip</a></td><td><code>seomachine\universal-rules-pbn\paperclip-master\</code></td><td><code>pnpm install</code> когда нужен</td></tr>
             <tr><td><strong>Cloudflare Pages</strong></td><td>Hosting production-сайтов</td><td><a href="https://pages.cloudflare.com/">pages.cloudflare.com</a></td><td>облако</td><td>—</td></tr>
             <tr><td><strong>Wrangler CLI</strong></td><td>Client для Cloudflare Pages / Workers</td><td><a href="https://developers.cloudflare.com/workers/wrangler/">developers.cloudflare.com/workers/wrangler</a></td><td>глобально (<code>npm -g</code>)</td><td><code>npm update -g wrangler</code></td></tr>
             <tr><td><strong>GitHub</strong></td><td>Хранение кода, CI/CD через Actions</td><td><a href="https://github.com/">github.com</a></td><td>облако</td><td>—</td></tr>
@@ -984,7 +984,7 @@ DATAFORSEO_PASSWORD=&lt;общий-студийный&gt;</code></pre>
       <h2>Что делает каждый слой</h2>
 
       <h3>Ядро: Claude Code</h3>
-      <p>Читает ваши запросы на обычном языке, применяет правила из <code>universal-rules\</code>, пишет код, создаёт файлы, запускает команды в shell, делает git commits, деплоит.</p>
+      <p>Читает ваши запросы на обычном языке, применяет правила из <code>universal-rules-pbn\</code>, пишет код, создаёт файлы, запускает команды в shell, делает git commits, деплоит.</p>
       <p><strong>Критично:</strong> Claude Code не просто "chat + терминал", это <strong>агент со многими tools</strong>. Он может читать и писать файлы, запускать WebFetch, вызывать HTTP API (например, DeerFlow на localhost:2026), запускать subagents параллельно, делать deep research. Ваша задача — <strong>правильно задавать задачу и правильно ревьюить результат</strong>.</p>
 
       <h3>Дисциплина: Superpowers plugin</h3>
@@ -1050,7 +1050,7 @@ curl http://localhost:2026/api/health   # health check</code></pre>
       <h4>Путь A — Ollama (офлайн)</h4>
 <pre><code>ollama pull gemma3:4b qwen2.5:14b
 # В wiki.toml раскомментировать [ollama], удалить [provider]
-olw run --vault C:/Users/{user}/.claude/seomachine/knowledge-base</code></pre>
+olw run --vault C:/Users/{user}/.claude/seomachine/universal-rules-pbn/knowledge-base</code></pre>
 
       <h4>Путь B — Groq API (облако, бесплатный tier)</h4>
 <pre><code># Регистрация на https://console.groq.com → получить ключ
@@ -1098,7 +1098,7 @@ DATAFORSEO_PASSWORD=...</code></pre>
       <h3>Оркестратор: Paperclip (пока не ставим)</h3>
       <p>Устанавливаем только когда: <strong>5+ активных клиентов</strong> ИЛИ <strong>много recurring tasks</strong> (daily rankings check, weekly content audit и т.д.). До этого — текущий workflow достаточен.</p>
       <p>Когда будет нужно:</p>
-<pre><code>cd "C:\Users\{user}\.claude\seomachine\paperclip-master"
+<pre><code>cd "C:\Users\{user}\.claude\seomachine\universal-rules-pbn\paperclip-master"
 pnpm install    # 300 MB deps, 3–5 мин
 pnpm dev        # API + UI на http://localhost:3100</code></pre>
       <p>Детали — <code>RULE-PAPERCLIP.md</code>.</p>
@@ -1146,7 +1146,7 @@ pnpm dev        # API + UI на http://localhost:3100</code></pre>
           </tbody>
         </table>
       </div>
-      <p><strong>universal-rules</strong> — обновляется постоянно студией, сотрудники просто делают <code>git pull</code> в этой папке раз в день.</p>
+      <p><strong>universal-rules-pbn</strong> — обновляется постоянно студией, сотрудники просто делают <code>git pull</code> в этой папке раз в день.</p>
 </section>
 
 
@@ -1210,7 +1210,7 @@ flowchart TB
         <li><strong>НЕ используем</strong> блоги конкурентов как источник правды, только как cross-reference.</li>
       </ol>
       <p><strong>Инструменты:</strong> <code>WebFetch</code>, DeerFlow (<code>http://localhost:2026/api/chat</code>), <code>olw query "..."</code>, DataForSEO.</p>
-      <p><strong>Для массовых проектов (10+ страниц):</strong> батч-пайплайн в <code>universal-rules\scripts\deep-research\</code> — один subagent на каждую страницу последовательно, выход — <code>research/deep/{slug}.md</code>.</p>
+      <p><strong>Для массовых проектов (10+ страниц):</strong> батч-пайплайн в <code>universal-rules-pbn\scripts\deep-research\</code> — один subagent на каждую страницу последовательно, выход — <code>research/deep/{slug}.md</code>.</p>
       <p><strong>Gate 1 закрыт, когда:</strong> для каждой страницы собран список первоисточников с URL и датой доступа, выписаны конкретные статьи/параграфы.</p>
 
       <h3>Gate 2 — Brief</h3>
@@ -1271,7 +1271,7 @@ flowchart TB
         <li>Special-case (pagination / search / multilang / local — если применимо)</li>
       </ol>
 
-      <p><strong>Инструмент для массового Gate 3:</strong> <code>superpowers:dispatching-parallel-agents</code>, <strong>один subagent = одна страница</strong>, батчи 4–6 параллельно. Каждый subagent получает полный (неурезанный) текст промта <code>universal-rules\promts\Промт для разработки структуры страницы.md</code>.</p>
+      <p><strong>Инструмент для массового Gate 3:</strong> <code>superpowers:dispatching-parallel-agents</code>, <strong>один subagent = одна страница</strong>, батчи 4–6 параллельно. Каждый subagent получает полный (неурезанный) текст промта <code>universal-rules-pbn\promts\Промт для разработки структуры страницы.md</code>.</p>
 
       <p><strong>Выход:</strong> <code>research/structures/{slug}.md</code> — 400–900 строк со всеми 13 элементами.</p>
 
@@ -1365,7 +1365,7 @@ flowchart LR
           </tbody>
         </table>
       </div>
-      <p>У каждого — свой шаблон subagent'а в <code>universal-rules\templates\</code>. Детали — <code>RULE-SUPERPOWERS.md</code>.</p>
+      <p>У каждого — свой шаблон subagent'а в <code>universal-rules-pbn\templates\</code>. Детали — <code>RULE-SUPERPOWERS.md</code>.</p>
 </section>
 
 
@@ -1412,12 +1412,12 @@ cd &lt;project-slug&gt;</code></pre>
 <pre><code>claude</code></pre>
           <p>В сессии скажите одну из фраз:</p>
           <ul>
-            <li>"создай CLAUDE.md, перелинкуй с universal-rules"</li>
+            <li>"создай CLAUDE.md, перелинкуй с universal-rules-pbn"</li>
             <li>"подключи универсальные правила"</li>
             <li>"это новый проект, подтяни правила"</li>
             <li>"создай мастер-файл"</li>
           </ul>
-          <p>Claude скопирует <code>universal-rules\templates\CLAUDE-template.md</code> → <code>{project}/CLAUDE.md</code> и <code>templates/master-template.md</code> → <code>{project}/master.md</code>. <strong>НЕ копирует</strong> саму папку <code>universal-rules\</code> (она подключается через <code>@import</code>).</p>
+          <p>Claude скопирует <code>universal-rules-pbn\templates\CLAUDE-template.md</code> → <code>{project}/CLAUDE.md</code> и <code>templates/master-template.md</code> → <code>{project}/master.md</code>. <strong>НЕ копирует</strong> саму папку <code>universal-rules-pbn\</code> (она подключается через <code>@import</code>).</p>
         </li>
         <li>
           <h4>Заполнение <code>master.md §Client Brief</code></h4>
@@ -1523,14 +1523,14 @@ git push -u origin main</code></pre>
 curl http://localhost:2026/api/health
 
 # Manifest + meta-pages
-python3 "C:/Users/{user}/.claude/seomachine/universal-rules/scripts/deep-research/stage-a-manifest.py" &gt; /tmp/briefs-manifest.tsv
-python3 "C:/Users/{user}/.claude/seomachine/universal-rules/scripts/deep-research/stage-a-meta-pages.py"
+python3 "C:/Users/{user}/.claude/seomachine/universal-rules-pbn/scripts/deep-research/stage-a-manifest.py" &gt; /tmp/briefs-manifest.tsv
+python3 "C:/Users/{user}/.claude/seomachine/universal-rules-pbn/scripts/deep-research/stage-a-meta-pages.py"
 
 # v1 open-SERP — основной прогон
-bash "C:/Users/{user}/.claude/seomachine/universal-rules/scripts/deep-research/stage-a-batch.sh" slug1 slug2 slug3 ...
+bash "C:/Users/{user}/.claude/seomachine/universal-rules-pbn/scripts/deep-research/stage-a-batch.sh" slug1 slug2 slug3 ...
 
 # v2 prescribed-peer — для упавших
-bash "C:/Users/{user}/.claude/seomachine/universal-rules/scripts/deep-research/stage-a-batch-v2.sh" failed_slug1 failed_slug2</code></pre>
+bash "C:/Users/{user}/.claude/seomachine/universal-rules-pbn/scripts/deep-research/stage-a-batch-v2.sh" failed_slug1 failed_slug2</code></pre>
           <div class="card warn"><strong>Критично:</strong> строго sequential; перед каждым call — <code>curl -X DELETE http://localhost:2026/api/memory</code> (иначе memory leak). Типовое время: 5–10 мин/страница. 25 страниц ≈ 2–3 часа.</div>
         </li>
         <li>
@@ -1545,7 +1545,7 @@ bash "C:/Users/{user}/.claude/seomachine/universal-rules/scripts/deep-research/s
         <li>
           <h4>Gate 2.5 — Design reconnaissance</h4>
           <p>Для каждого <code>[design-reference]</code> конкурента (sequential):</p>
-<pre><code>cp -r "C:/Users/{user}/.claude/seomachine/ai-website-cloner" \
+<pre><code>cp -r "C:/Users/{user}/.claude/seomachine/universal-rules-pbn/ai-website-cloner" \
       "C:/Users/{user}/.claude/seomachine/projects/{client}-harvest-competitorA"
 cd "C:/Users/{user}/.claude/seomachine/projects/{client}-harvest-competitorA"
 npm install
@@ -1708,7 +1708,7 @@ curl https://&lt;project-domain&gt;/contact/ -d '{"invalid":"json"}'  # долж
       <h2>Gate 1 — Research для одной страницы</h2>
 
       <h3>Шаг 1.1. Проверить shared wiki</h3>
-<pre><code>olw query "что такое &lt;concept&gt;" --vault "C:/Users/{user}/.claude/seomachine/knowledge-base"</code></pre>
+<pre><code>olw query "что такое &lt;concept&gt;" --vault "C:/Users/{user}/.claude/seomachine/universal-rules-pbn/knowledge-base"</code></pre>
       <p>Или прочитать <code>knowledge-base/wiki/&lt;Concept&gt;.md</code>. Если wiki покрывает тему — используем её как первичный контекст, но верифицируем ключевые цифры свежим WebFetch.</p>
 
       <h3>Шаг 1.2. Определить первоисточники</h3>
@@ -2022,7 +2022,7 @@ flowchart TB
       </div>
 
       <h3>Источник 1 — <code>awesome-design-md</code> (всегда применяется)</h3>
-      <p>Папка <code>seomachine\awesome-design-md\design-md\&lt;name&gt;\</code>. 66+ готовых <code>DESIGN.md</code> из реальных сайтов: Apple, BMW, Stripe, Linear, Notion, WIRED, Sanity, Claude (Anthropic), Cohere, Vercel, Framer, Airbnb, Nike, Ferrari, Lamborghini, Tesla, и т.д.</p>
+      <p>Папка <code>seomachine\universal-rules-pbn\awesome-design-md\design-md\&lt;name&gt;\</code>. 66+ готовых <code>DESIGN.md</code> из реальных сайтов: Apple, BMW, Stripe, Linear, Notion, WIRED, Sanity, Claude (Anthropic), Cohere, Vercel, Framer, Airbnb, Nike, Ferrari, Lamborghini, Tesla, и т.д.</p>
       <p><strong>Правило:</strong> на каждый проект — <strong>pick 1–3 inspiration system</strong>, blend их свойства:</p>
       <ul>
         <li>Палитру от одного (BMW — дисциплина "single accent color, interactive-only").</li>
@@ -2042,7 +2042,7 @@ npx getdesign@latest add wired
 npx getdesign@latest add sanity
 # переименовать, чтобы не затирало свой DESIGN.md:
 mv DESIGN.md inspiration-bmw.md</code></pre>
-      <p>Или просто читать напрямую <code>seomachine\awesome-design-md\design-md\&lt;name&gt;\DESIGN.md</code>.</p>
+      <p>Или просто читать напрямую <code>seomachine\universal-rules-pbn\awesome-design-md\design-md\&lt;name&gt;\DESIGN.md</code>.</p>
       <p>Git: <a href="https://github.com/VoltAgent/awesome-design-md">github.com/VoltAgent/awesome-design-md</a>.</p>
 
       <h3>Источник 2 — <code>ai-website-cloner</code> harvest</h3>
@@ -2053,7 +2053,7 @@ mv DESIGN.md inspiration-bmw.md</code></pre>
       <ol class="steps">
         <li>
           <h4>Scratch-копия template</h4>
-<pre><code>cp -r seomachine/ai-website-cloner seomachine/projects/{client}-harvest-{competitor}
+<pre><code>cp -r seomachine/universal-rules-pbn/ai-website-cloner seomachine/projects/{client}-harvest-{competitor}
 cd seomachine/projects/{client}-harvest-{competitor}
 npm install</code></pre>
         </li>
@@ -2207,7 +2207,7 @@ cp -r docs/design-references/           → &lt;client&gt;/drafts/design-harvest
 <h1>08. База знаний: olw + wiki</h1>
 
       <p>В студии есть <strong>общая база знаний</strong> (shared vault), которая живёт в:</p>
-<pre><code>C:\Users\{user}\.claude\seomachine\knowledge-base\</code></pre>
+<pre><code>C:\Users\{user}\.claude\seomachine\universal-rules-pbn\knowledge-base\</code></pre>
       <p>Одна копия на всю студию. Не копируется в проекты. Используется всеми активными проектами для research-контекста.</p>
       <p>Каноническое правило — <code>RULE-KNOWLEDGE-BASE.md</code>. Инструмент — <code>obsidian-llm-wiki</code> (olw).</p>
 
@@ -2284,17 +2284,17 @@ api_key = "gsk_..."</code></pre>
         <li><strong>Положить <code>.md</code> в нужную подпапку.</strong></li>
         <li><strong>Проверить, что модели настроены</strong> (см. <code>wiki.toml</code>).</li>
         <li><strong>Запустить pipeline:</strong>
-<pre><code>olw run --vault "C:/Users/{user}/.claude/seomachine/knowledge-base"</code></pre>
+<pre><code>olw run --vault "C:/Users/{user}/.claude/seomachine/universal-rules-pbn/knowledge-base"</code></pre>
         Эта команда делает: ingest raw файлов → extract концепты → compile в <code>wiki/</code> (как draft в <code>wiki/.drafts/</code>) → lint.</li>
         <li><strong>Ревью draft'ов:</strong>
-<pre><code>olw review --vault "C:/Users/{user}/.claude/seomachine/knowledge-base"</code></pre></li>
+<pre><code>olw review --vault "C:/Users/{user}/.claude/seomachine/universal-rules-pbn/knowledge-base"</code></pre></li>
         <li><strong>Approve:</strong> <code>olw approve --all --vault &lt;path&gt;</code> или в review-режиме.</li>
         <li><strong>Reject с feedback:</strong> если draft плохой — <code>olw reject &lt;file&gt; --feedback "reason" --vault &lt;path&gt;</code>. Следующий <code>olw run</code> учтёт feedback.</li>
       </ol>
 
       <h3>Когда нужен факт из wiki в процессе проекта</h3>
 <pre><code>olw query "какой capital threshold для &lt;licence type&gt; в &lt;jurisdiction&gt;" \
-  --vault "C:/Users/{user}/.claude/seomachine/knowledge-base"</code></pre>
+  --vault "C:/Users/{user}/.claude/seomachine/universal-rules-pbn/knowledge-base"</code></pre>
       <p>Либо читать статью напрямую — в Claude Code: <em>"Прочитай wiki/&lt;Concept&gt;.md из shared knowledge-base"</em>.</p>
 
       <h3>При старте каждой новой страницы в проекте</h3>
@@ -2350,7 +2350,7 @@ api_key = "gsk_..."</code></pre>
         <table>
           <thead><tr><th>Действие</th><th>Команда</th></tr></thead>
           <tbody>
-            <tr><td>Полный прогон</td><td><code>olw run --vault C:/Users/{user}/.claude/seomachine/knowledge-base</code></td></tr>
+            <tr><td>Полный прогон</td><td><code>olw run --vault C:/Users/{user}/.claude/seomachine/universal-rules-pbn/knowledge-base</code></td></tr>
             <tr><td>Один файл</td><td><code>olw ingest &lt;file&gt; --vault &lt;path&gt;</code></td></tr>
             <tr><td>Только compile</td><td><code>olw compile --vault &lt;path&gt;</code></td></tr>
             <tr><td>Interactive review</td><td><code>olw review --vault &lt;path&gt;</code></td></tr>
@@ -2907,17 +2907,17 @@ curl http://localhost:2026/api/health # {"status":"ok"}</code></pre>
       <p>Словарь кратких определений для терминов, которые встречаются в правилах и в ежедневной работе.</p>
 
       <h2>A–B</h2>
-      <p><strong><code>@import</code> (CLAUDE.md)</strong> — абсолютный путь к правилу из <code>universal-rules\</code>, который Claude Code автоматически подгружает в контекст при старте сессии. Позволяет обновлять правила в canonical месте, не копируя их в каждый проект.</p>
+      <p><strong><code>@import</code> (CLAUDE.md)</strong> — абсолютный путь к правилу из <code>universal-rules-pbn\</code>, который Claude Code автоматически подгружает в контекст при старте сессии. Позволяет обновлять правила в canonical месте, не копируя их в каждый проект.</p>
       <p><strong>Anchor diversity</strong> — разнообразие anchor text'ов во внутренних ссылках: exact match 10–20%, partial 30–40%, branded, generic, long-tail. Защищает от over-optimization penalty.</p>
       <p><strong>Anchor query</strong> — якорный запрос, от которого стартует keyword research. Обычно 4–6 штук, самые типовые для ниши.</p>
-      <p><strong>Batch research pipeline</strong> — shared скрипты в <code>universal-rules\scripts\deep-research\</code>, позволяющие прогнать Gate 1 research по 10–30 страницам последовательно через DeerFlow.</p>
+      <p><strong>Batch research pipeline</strong> — shared скрипты в <code>universal-rules-pbn\scripts\deep-research\</code>, позволяющие прогнать Gate 1 research по 10–30 страницам последовательно через DeerFlow.</p>
       <p><strong>Bleed-band</strong> — единственная секция, которая может выходить за <code>.wrap</code> (max-width 1280px). Полноэкранное фото-overlay с inner max-width для текста.</p>
       <p><strong>Brainstorming (skill)</strong> — <code>superpowers:brainstorming</code>. Автоматически активируется при любой creative-задаче.</p>
       <p><strong>Brief</strong> — файл <code>drafts/briefs/{slug}.md</code>, единственный источник правды по фактам для страницы.</p>
 
       <h2>C</h2>
       <p><strong>Canonical</strong> — <code>&lt;link rel="canonical"&gt;</code> в <code>&lt;head&gt;</code>, указывающий на сам URL страницы (self-canonical). Защищает от дублей.</p>
-      <p><strong>Canonical universal-rules</strong> — master-копия правил, живёт в одном месте: <code>C:\...\seomachine\universal-rules\</code>. В проекты <strong>не копируется</strong>, ссылается через <code>@import</code>.</p>
+      <p><strong>Canonical universal-rules-pbn</strong> — master-копия правил, живёт в одном месте: <code>C:\...\seomachine\universal-rules-pbn\</code>. В проекты <strong>не копируется</strong>, ссылается через <code>@import</code>.</p>
       <p><strong>Checklist (SEO)</strong> — <code>SEO-CHECKLIST.md</code>, 11 critical blockers на каждую страницу перед deploy.</p>
       <p><strong>Cluster</strong> — запись в <code>research/clusters/CLUSTERS.md</code>. Один кластер = одна страница. Содержит <code>[cluster_id, primary_kw, intent, page_type, url_slug, status]</code>.</p>
       <p><strong>Cluster_id</strong> — уникальный идентификатор кластера, используется как namespace для всех артефактов страницы.</p>
@@ -2967,7 +2967,7 @@ curl http://localhost:2026/api/health # {"status":"ok"}</code></pre>
       <p><strong>JSON-LD <code>@graph</code></strong> — массив Schema.org объектов в одном <code>&lt;script type="application/ld+json"&gt;</code>. Включает Organization + WebPage + BreadcrumbList + page-specific + ссылки через <code>@id</code>.</p>
 
       <h2>K</h2>
-      <p><strong>KB</strong> — knowledge-base, общий wiki vault в <code>seomachine\knowledge-base\</code>.</p>
+      <p><strong>KB</strong> — knowledge-base, общий wiki vault в <code>seomachine\universal-rules-pbn\knowledge-base\</code>.</p>
       <p><strong>Keyword clustering (Gate 0)</strong> — группировка keywords по SERP-overlap (обычно ≥5 общих URL в top-10 = один кластер).</p>
 
       <h2>M</h2>
@@ -2981,7 +2981,7 @@ curl http://localhost:2026/api/health # {"status":"ok"}</code></pre>
       <p><strong>Outbound auth-links</strong> — внешние ссылки на Tier-1 источники (регулятор / gov). Минимум 6–12 на YMYL-страницу, с <code>rel="nofollow noopener"</code> и deep-link.</p>
 
       <h2>P</h2>
-      <p><strong>Paperclip</strong> — open-source оркестратор AI-компаний. Source лежит в <code>seomachine\paperclip-master\</code>, <strong>не установлен</strong>. Будет нужен при 5+ клиентах.</p>
+      <p><strong>Paperclip</strong> — open-source оркестратор AI-компаний. Source лежит в <code>seomachine\universal-rules-pbn\paperclip-master\</code>, <strong>не установлен</strong>. Будет нужен при 5+ клиентах.</p>
       <p><strong>Partial</strong> — shared HTML-фрагмент (header / footer / SVG sprite / head-assets). Inline'ится в production HTML через <code>scripts/build-partials.js</code> по marker-парам.</p>
       <p><strong>PERSONAS.md</strong> — проектный файл с описанием авторов/reviewer'ов для EEAT.</p>
       <p><strong>Pre-deploy gate</strong> — <code>scripts/seo-checklist-audit.js</code>. Проверяет 11 blockers + drift. Exit !=0 — деплой не происходит.</p>
@@ -3008,7 +3008,7 @@ curl http://localhost:2026/api/health # {"status":"ok"}</code></pre>
       <p><strong>Superpowers</strong> — plugin из 14 скиллов (obra, Anthropic marketplace), срабатывает автоматически по триггерам.</p>
 
       <h2>T</h2>
-      <p><strong>Template (в universal-rules\templates\)</strong> — готовые шаблоны: <code>CLAUDE-template.md</code>, <code>master-template.md</code>, <code>*-subagent-prompt.md</code>.</p>
+      <p><strong>Template (в universal-rules-pbn\templates\)</strong> — готовые шаблоны: <code>CLAUDE-template.md</code>, <code>master-template.md</code>, <code>*-subagent-prompt.md</code>.</p>
       <p><strong>Thematic design</strong> — <code>RULE-THEMATIC-DESIGN.md</code>. Для geo-anchored проектов: flag palette + country-themed imagery.</p>
       <p><strong>Three-stage pipeline</strong> — see Stage A/B/C.</p>
       <p><strong>Tier-1 source</strong> — первичный авторитетный источник: регулятор, закон, gov-портал. Для outbound auth-links и inline citations.</p>
@@ -3043,8 +3043,8 @@ curl http://localhost:2026/api/health # {"status":"ok"}</code></pre>
 
       <h2>В начале рабочего дня</h2>
 
-      <h3>1. Обновить universal-rules (1 минута)</h3>
-<pre><code>cd "C:\Users\{user}\.claude\seomachine\universal-rules"
+      <h3>1. Обновить universal-rules-pbn (1 минута)</h3>
+<pre><code>cd "C:\Users\{user}\.claude\seomachine\universal-rules-pbn"
 git pull</code></pre>
       <p>Если кто-то из студии обновил правила — прилетят новые <code>RULE-*.md</code> или фиксы. Работать на устаревших правилах — источник bugs.</p>
 
@@ -3230,7 +3230,7 @@ make docker-init</code></pre>
 <section id="13-rules-index" class="block">
 <h1>13. Индекс всех правил</h1>
 
-      <p>Полный список <code>RULE-*.md</code> + служебных файлов из <code>universal-rules\</code>. Для каждого — краткое описание и "когда открыть".</p>
+      <p>Полный список <code>RULE-*.md</code> + служебных файлов из <code>universal-rules-pbn\</code>. Для каждого — краткое описание и "когда открыть".</p>
       <p>Основной master-файл — <code>RULE-PAGE-CREATION-PIPELINE.md</code>. В нём есть "ИНТЕГРАЦИЯ С ОСТАЛЬНЫМИ ПРАВИЛАМИ" table, которая раскидывает все правила по фазам.</p>
 
       <h2>Группа 1 — Bootstrap (при создании нового проекта)</h2>
@@ -3348,7 +3348,7 @@ make docker-init</code></pre>
         </table>
       </div>
 
-      <h2>Templates (<code>universal-rules\templates\</code>)</h2>
+      <h2>Templates (<code>universal-rules-pbn\templates\</code>)</h2>
       <div class="table-scroll">
         <table>
           <thead><tr><th>Файл</th><th>Что</th></tr></thead>
@@ -3366,7 +3366,7 @@ make docker-init</code></pre>
         </table>
       </div>
 
-      <h2>Scripts (<code>universal-rules\scripts\</code>)</h2>
+      <h2>Scripts (<code>universal-rules-pbn\scripts\</code>)</h2>
       <div class="table-scroll">
         <table>
           <thead><tr><th>Файл</th><th>Что</th></tr></thead>
@@ -3382,7 +3382,7 @@ make docker-init</code></pre>
         </table>
       </div>
 
-      <h2>Promts (<code>universal-rules\promts\</code>)</h2>
+      <h2>Promts (<code>universal-rules-pbn\promts\</code>)</h2>
       <div class="table-scroll">
         <table>
           <thead><tr><th>Файл</th><th>Что</th></tr></thead>
@@ -3417,7 +3417,7 @@ make docker-init</code></pre>
 
     <hr>
     <p style="color: var(--text-subtle); font-size: 0.85rem; text-align: center;">
-      Конец документа. Обновления — в <code>universal-rules\ONBOARDING\</code>.
+      Конец документа. Обновления — в <code>universal-rules-pbn\ONBOARDING\</code>.
     </p>
 
   </main>

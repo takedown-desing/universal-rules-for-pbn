@@ -9,7 +9,7 @@ description: Этап 2 цепочки сборки сайта — проект�
 перелинковка, мастер-файл. Дизайн здесь НЕ делается (→ `/design-site`).
 
 ```
-UNIVERSAL_RULES = ~/seomachine/universal-rules
+UNIVERSAL_RULES = ~/seomachine/universal-rules-pbn
 ```
 
 **Правила-источники:** `RULE-URL-STRUCTURE.md` · `RULE-INTERNAL-LINKING.md` ·

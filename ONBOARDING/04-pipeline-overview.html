@@ -117,7 +117,7 @@ flowchart TB
         <li><strong>НЕ используем</strong> блоги конкурентов как источник правды, только как cross-reference.</li>
       </ol>
       <p><strong>Инструменты:</strong> <code>WebFetch</code>, DeerFlow (<code>http://localhost:2026/api/chat</code>), <code>olw query "..."</code>, DataForSEO.</p>
-      <p><strong>Для массовых проектов (10+ страниц):</strong> батч-пайплайн в <code>universal-rules\scripts\deep-research\</code> — один subagent на каждую страницу последовательно, выход — <code>research/deep/{slug}.md</code>.</p>
+      <p><strong>Для массовых проектов (10+ страниц):</strong> батч-пайплайн в <code>universal-rules-pbn\scripts\deep-research\</code> — один subagent на каждую страницу последовательно, выход — <code>research/deep/{slug}.md</code>.</p>
       <p><strong>Gate 1 закрыт, когда:</strong> для каждой страницы собран список первоисточников с URL и датой доступа, выписаны конкретные статьи/параграфы.</p>
 
       <h3>Gate 2 — Brief</h3>
@@ -178,7 +178,7 @@ flowchart TB
         <li>Special-case (pagination / search / multilang / local — если применимо)</li>
       </ol>
 
-      <p><strong>Инструмент для массового Gate 3:</strong> <code>superpowers:dispatching-parallel-agents</code>, <strong>один subagent = одна страница</strong>, батчи 4–6 параллельно. Каждый subagent получает полный (неурезанный) текст промта <code>universal-rules\promts\Промт для разработки структуры страницы.md</code>.</p>
+      <p><strong>Инструмент для массового Gate 3:</strong> <code>superpowers:dispatching-parallel-agents</code>, <strong>один subagent = одна страница</strong>, батчи 4–6 параллельно. Каждый subagent получает полный (неурезанный) текст промта <code>universal-rules-pbn\promts\Промт для разработки структуры страницы.md</code>.</p>
 
       <p><strong>Выход:</strong> <code>research/structures/{slug}.md</code> — 400–900 строк со всеми 13 элементами.</p>
 
@@ -272,7 +272,7 @@ flowchart LR
           </tbody>
         </table>
       </div>
-      <p>У каждого — свой шаблон subagent'а в <code>universal-rules\templates\</code>. Детали — <code>RULE-SUPERPOWERS.md</code>.</p>
+      <p>У каждого — свой шаблон subagent'а в <code>universal-rules-pbn\templates\</code>. Детали — <code>RULE-SUPERPOWERS.md</code>.</p>
 
     </article>
 

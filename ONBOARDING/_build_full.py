@@ -147,7 +147,7 @@ def build():
 
     <hr>
     <p style="color: var(--text-subtle); font-size: 0.85rem; text-align: center;">
-      Конец документа. Обновления — в <code>universal-rules\\ONBOARDING\\</code>.
+      Конец документа. Обновления — в <code>universal-rules-pbn\\ONBOARDING\\</code>.
     </p>
 
   </main>

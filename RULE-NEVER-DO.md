@@ -115,7 +115,7 @@ These are non-negotiable. If any of these are violated, stop and fix immediately
 - **OK to publish:** aggregate counts ("29 AG companies available"), year-of-registration ranges ("1933–2023"), canton list, capital range ("CHF 50,000–1,300,000"), price range ("from CHF 17,000"), 1-day ownership transfer timeframe, broad activity categories, generic "all reconfigurable" guarantee.
 - **OK in internal CMS / drafts:** verbatim per-entry data, since it is not crawlable.
 
-When auditing a shelf-company page, the leak check reads phrases from the auto-generated file emitted by `scripts/sync-shelf-inventory.mjs` (template at `universal-rules/scripts/sync-shelf-inventory.mjs`). This way the check stays in sync with the latest inventory automatically — no hardcoded list to forget about when the offer changes.
+When auditing a shelf-company page, the leak check reads phrases from the auto-generated file emitted by `scripts/sync-shelf-inventory.mjs` (template at `universal-rules-pbn/scripts/sync-shelf-inventory.mjs`). This way the check stays in sync with the latest inventory automatically — no hardcoded list to forget about when the offer changes.
 
 ```bash
 # Pre-deploy leak check (POSIX/bash). Reads each Zweck phrase one per line.

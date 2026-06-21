@@ -106,7 +106,7 @@
 - `olw query "..."` — поиск по wiki.
 - DataForSEO — для SERP/volume данных.
 
-**Для массовых проектов (10+ страниц):** батч-пайплайн в `universal-rules\scripts\deep-research\` — один subagent на каждую страницу последовательно, выход — `research/deep/{slug}.md`.
+**Для массовых проектов (10+ страниц):** батч-пайплайн в `universal-rules-pbn\scripts\deep-research\` — один subagent на каждую страницу последовательно, выход — `research/deep/{slug}.md`.
 
 **Gate 1 закрыт, когда:** для каждой страницы собран список первоисточников с URL и датой доступа, выписаны конкретные статьи/параграфы, на которые будем ссылаться.
 
@@ -180,7 +180,7 @@
 12. Word count target (среднее топ-3 SERP + 10–20%)
 13. Special-case (pagination / search / multilang / local — если применимо)
 
-**Инструмент для массового Gate 3:** `superpowers:dispatching-parallel-agents`, **один subagent = одна страница**, батчи 4–6 параллельно. Каждый subagent получает полный (неурезанный) текст промта `universal-rules\promts\Промт для разработки структуры страницы.md` + project context + бриф + deep-research.
+**Инструмент для массового Gate 3:** `superpowers:dispatching-parallel-agents`, **один subagent = одна страница**, батчи 4–6 параллельно. Каждый subagent получает полный (неурезанный) текст промта `universal-rules-pbn\promts\Промт для разработки структуры страницы.md` + project context + бриф + deep-research.
 
 **Выход:** `research/structures/{slug}.md` — 400–900 строк со всеми 13 элементами.
 
@@ -280,7 +280,7 @@ Stage C — Content    (параллельно, батчи 2–3 subagents)
 | **Multilang translation** | Перевод готовой страницы в target locale с hreflang | 2–3 |
 | **Author bios** | Генерация 10+ страниц авторов /authors/{id}/ + Person schema | 4–6 |
 
-У каждого — свой шаблон subagent'а в `universal-rules\templates\`. Детали — `RULE-SUPERPOWERS.md`.
+У каждого — свой шаблон subagent'а в `universal-rules-pbn\templates\`. Детали — `RULE-SUPERPOWERS.md`.
 
 ---
 
