@@ -83,6 +83,7 @@ Rules are organized by concern. Each rule file is self-contained but references 
 | Rule | Purpose |
 |---|---|
 | [PAGE-CREATION-PIPELINE](RULE-PAGE-CREATION-PIPELINE.md) | **MANDATORY.** 4 gates: research → brief → structure → page |
+| [ARTICLE-PIPELINE](RULE-ARTICLE-PIPELINE.md) | Article pipeline v2: research → structure+article in one context, token budget, source order (KB → official sites → Firecrawl → write back to KB) |
 | [SERP-DRIVEN-CONTENT](RULE-SERP-DRIVEN-CONTENT.md) | SERP top-10 + competitor scrape + PAA + gap report (PIPELINE Step 3.4) |
 | [SCHEMA-DECISION](RULE-SCHEMA-DECISION.md) | Decision tree: page-type → schema-type; @graph attribution |
 | [TITLE-META](RULE-TITLE-META.md) | Title (50–60ch) / meta (140–160ch) / OG (1200×630) / Twitter cards |

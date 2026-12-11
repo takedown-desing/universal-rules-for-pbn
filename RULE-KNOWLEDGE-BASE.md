@@ -2,7 +2,7 @@
 
 Use when: нужен доменный контекст (регуляторика, индустриальная экспертиза, предыдущие клиентские брифы), а также при получении новых исходников от клиента/начальника.
 
-Related rules: [RULE-PAGE-CREATION-PIPELINE](RULE-PAGE-CREATION-PIPELINE.md) (research step), [RULE-AUTHORITY-SOURCES.md](RULE-AUTHORITY-SOURCES.md) (internal-source traceability), [RULE-DEEP-RESEARCH](RULE-DEEP-RESEARCH.md) (output DeerFlow → input olw: агент пишет отчёт в `raw/client-<slug>/` → olw компилирует в wiki).
+Related rules: [RULE-PAGE-CREATION-PIPELINE](RULE-PAGE-CREATION-PIPELINE.md) (research step), [RULE-AUTHORITY-SOURCES.md](RULE-AUTHORITY-SOURCES.md) (internal-source traceability), [RULE-DEEP-RESEARCH](RULE-DEEP-RESEARCH.md) (output DeerFlow → input olw: агент пишет отчёт в `raw/client-<slug>/` → olw компилирует в wiki), [RULE-ARTICLE-PIPELINE](RULE-ARTICLE-PIPELINE.md) (research source order: KB first, official sites next; найденное пишется обратно в `topics/`).
 
 ---
 
