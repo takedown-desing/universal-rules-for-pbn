@@ -51,6 +51,14 @@ HTML-вёрстки из §ШАГ 4 применяет `/design-site`).
 Один субагент = одна страница, батч **3–4** параллельно. Субагенту на вход: context pack +
 бриф + утверждённая структура + `research/deep/{slug}.md` + constraints.md.
 
+## Контракт с вёрсткой: формат черновика
+
+Если сайт собирается из черновиков автоматически (Astro/Eleventy + markdown), черновик пишется строго по
+`templates/content-format.md`: YAML-шапка (title, description, h1, lede, highlights, faq, related, images, service/person/case)
++ markdown-тело с директивами `:::definition`, `:::steps`, `:::stats`, `:::compare`, `:::practice`, `:::cta`, `:::cases`.
+Тогда несколько дизайнов собираются из одних и тех же текстов без ручного переноса, а FAQ и title в JSON-LD
+совпадают с HTML побайтно по построению.
+
 ## Запрещено
 
 HTML/CSS/JS (это `/design-site`). Текст без брифа/структуры. Субагент додумывает цифры.
